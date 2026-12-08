@@ -68,6 +68,11 @@ uniform vec3 emissiveColor;
 uniform float metallic;
 uniform float roughness;
 uniform float opacity;
+uniform int alphaMode;
+uniform float alphaCutoff;
+uniform float normalScale;
+uniform float occlusionStrength;
+uniform bool doubleSided;
 uniform float iblIntensity;
 
 const float PI = 3.14159265359;
@@ -90,8 +95,12 @@ vec3 FresnelSchlickRoughness(float cosTheta, vec3 F0, float roughnessValue);
 vec3 evaluateIBL(vec3 albedo, float metalness, float roughnessValue, float ao, vec3 N, vec3 V);
 
 void main() {
+    float alpha = opacity * (hasDiffuseMap ? texture(diffuseMap, fs_in.TexCoords).a : 1.0);
+    if (alphaMode == 1 && alpha < alphaCutoff) discard;
+    if (alphaMode != 2) alpha = 1.0;
     vec3 albedo = getBaseColor();
     vec3 N = getNormal();
+    if (doubleSided && !gl_FrontFacing) N = -N;
     vec3 V = normalize(viewPos - fs_in.FragPos);
     float metalness = getMetallic();
     float roughnessValue = getRoughness();
@@ -123,14 +132,14 @@ void main() {
 
     vec3 emissive = getEmissiveColor();
     color += emissive;
-    SceneColor = vec4(color, opacity);
-    BloomColor = vec4(emissive, 1.0);
+    SceneColor = vec4(color, alpha);
+    BloomColor = vec4(emissive, alpha);
 }
 
 vec3 getBaseColor() {
     vec3 baseColor = diffuseColor;
     if (hasDiffuseMap) {
-        baseColor *= pow(texture(diffuseMap, fs_in.TexCoords).rgb, vec3(2.2));
+        baseColor *= texture(diffuseMap, fs_in.TexCoords).rgb;
     }
     return baseColor;
 }
@@ -139,7 +148,11 @@ vec3 getNormal() {
 #ifdef MATERIAL_NORMAL_MAP
     if (hasNormalMap) {
         vec3 tangentNormal = texture(normalMap, fs_in.TexCoords).rgb * 2.0 - 1.0;
-        return normalize(fs_in.TBN * tangentNormal);
+        tangentNormal.xy *= normalScale;
+        vec3 N = normalize(fs_in.Normal);
+        vec3 T = normalize(fs_in.TBN[0] - N * dot(N, fs_in.TBN[0]));
+        float signB = dot(cross(N, T), fs_in.TBN[1]) < 0.0 ? -1.0 : 1.0;
+        return normalize(mat3(T, cross(N, T) * signB, N) * tangentNormal);
     }
 #endif
     return normalize(fs_in.Normal);
@@ -169,14 +182,14 @@ float getRoughness() {
 
 float getAmbientOcclusion() {
     if (hasAoMap) {
-        return texture(aoMap, fs_in.TexCoords).r;
+        return mix(1.0, texture(aoMap, fs_in.TexCoords).r, occlusionStrength);
     }
     return 1.0;
 }
 
 vec3 getEmissiveColor() {
     if (hasEmissiveMap) {
-        return pow(texture(emissiveMap, fs_in.TexCoords).rgb, vec3(2.2)) * emissiveColor;
+        return texture(emissiveMap, fs_in.TexCoords).rgb * emissiveColor;
     }
     return emissiveColor;
 }
@@ -190,7 +203,7 @@ vec3 getF0(vec3 albedo, float metalness) {
         if (hasSpecularMap) {
             dielectricF0 *= texture(specularMap, fs_in.TexCoords).rgb;
         }
-        dielectricF0 = clamp(dielectricF0, vec3(0.02), vec3(0.9));
+        dielectricF0 = clamp(dielectricF0, vec3(0.0), vec3(1.0));
     }
 
     return mix(dielectricF0, albedo, metalness);
@@ -200,7 +213,9 @@ vec3 getF0(vec3 albedo, float metalness) {
 
 
 vec3 evaluatePBRLight(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V, vec3 L, vec3 radiance) {
-    vec3 H = normalize(V + L);
+    vec3 sumVL = V + L;
+    if (dot(sumVL, sumVL) < 1e-12) return vec3(0.0);
+    vec3 H = normalize(sumVL);
     float NdotL = max(dot(N, L), 0.0);
     float NdotV = max(dot(N, V), 0.0);
     if (NdotL <= 0.0 || NdotV <= 0.0) {
@@ -213,7 +228,7 @@ vec3 evaluatePBRLight(vec3 albedo, float metalness, float roughnessValue, vec3 N
     float G = GeometrySmith(N, V, L, roughnessValue);
 
     vec3 numerator = NDF * G * F;
-    float denominator = max(4.0 * NdotV * NdotL, 0.001);
+    float denominator = max(4.0 * NdotV * NdotL, 1e-7);
     vec3 specularBRDF = numerator / denominator;
 
     vec3 kS = F;
@@ -228,8 +243,8 @@ float DistributionGGX(vec3 N, vec3 H, float roughnessValue) {
     float a2 = a * a;
     float NdotH = max(dot(N, H), 0.0);
     float NdotH2 = NdotH * NdotH;
-    float denom = (NdotH2 * (a2 - 1.0) + 1.0);
-    return a2 / max(PI * denom * denom, 0.001);
+    float denom = (1.0 - NdotH2) + NdotH2 * a2;
+    return a2 / max(PI * denom * denom, 1e-12);
 }
 
 float GeometrySchlickGGX(float NdotV, float roughnessValue) {

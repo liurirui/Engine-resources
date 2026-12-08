@@ -23,8 +23,8 @@ void main() {
     mat3 normalMatrix = mat3(transpose(inverse(model)));
 
     vec3 N = normalize(normalMatrix * aNormal);
-    vec3 rawT = normalMatrix * aTangent;
-    vec3 rawB = normalMatrix * aBitangent;
+    vec3 rawT = mat3(model) * aTangent;
+    vec3 rawB = mat3(model) * aBitangent;
     vec3 T;
     vec3 B;
 
