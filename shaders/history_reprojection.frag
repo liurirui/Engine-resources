@@ -13,7 +13,15 @@ void main()
     ivec2 size = textureSize(velocity, 0);
     ivec2 pixel = clamp(ivec2(floor((TexCoords + jitterUV) * vec2(size))), ivec2(0), size - 1);
     ivec2 stablePixel = clamp(ivec2(floor(TexCoords * vec2(size))), ivec2(0), size - 1);
-    if (texelFetch(currentHistory, stablePixel, 0).a <= 0.0 || texelFetch(validity, pixel, 0).r < 0.5) return;
+    float currentDepth = texelFetch(currentHistory, stablePixel, 0).a;
+    if (currentDepth <= 0.0) return;
+#ifdef ENGINE_FOREGROUND_MOTION
+    vec4 foreground = texelFetch(velocity, pixel, 0);
+    // 邻域前景与中心明显分层时，仅采用当前重建，避免在新露出的背景上写入前景历史。
+    if (foreground.z <= 0.0 || abs(currentDepth - foreground.w) > 0.01 + 0.01 * currentDepth) return;
+#else
+    if (texelFetch(validity, pixel, 0).r < 0.5) return;
+#endif
     // 速度是稳定坐标的当前减前帧，只在选取当前速度纹素时使用光栅抖动。
     vec2 previousUV = TexCoords - texelFetch(velocity, pixel, 0).rg;
     if (!all(greaterThanEqual(previousUV, vec2(0.0))) || !all(lessThan(previousUV, vec2(1.0)))) return;
