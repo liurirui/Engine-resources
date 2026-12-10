@@ -8,6 +8,18 @@ uniform sampler2D clippedHistory;
 uniform sampler2D velocity;
 uniform sampler2D previousFeedback;
 uniform vec2 jitterUV;
+#ifdef ENGINE_REACTIVE_HISTORY
+uniform sampler2D unfilteredHistory;
+uniform vec2 reactiveMin;
+uniform vec2 reactiveMax;
+uniform vec2 previousReactiveMin;
+uniform vec2 previousReactiveMax;
+
+bool insideBounds(vec2 uv, vec2 low, vec2 high)
+{
+    return all(greaterThanEqual(uv, low)) && all(lessThanEqual(uv, high));
+}
+#endif
 #endif
 
 void main()
@@ -28,8 +40,17 @@ void main()
     float currentY = dot(current.rgb, luma);
     float historyY = dot(history.rgb, luma);
     float relativeChange = abs(currentY - historyY) / max(0.01, max(abs(currentY), abs(historyY)));
+#ifdef ENGINE_REACTIVE_HISTORY
+    // 颜色裁剪可能已将旧高亮截到当前值。用裁剪前的历史也度量亮度突变。
+    float unfilteredY = dot(texelFetch(unfilteredHistory, pixel, 0).rgb, luma);
+    relativeChange = max(relativeChange, abs(currentY - unfilteredY) / max(0.01, max(abs(currentY), abs(unfilteredY))));
+#endif
     // 八样本窗口给静止表面最高 7/8 的反馈；运动以渲染像素计，亮度突变也降低历史所占比例。
     float weight = (samples / (samples + 1.0)) / (1.0 + length(motion * vec2(size)) / 8.0 + relativeChange);
+#ifdef ENGINE_REACTIVE_HISTORY
+    if (insideBounds(TexCoords, reactiveMin, reactiveMax) ||
+        insideBounds(TexCoords - motion, previousReactiveMin, previousReactiveMax)) weight = min(weight, 0.125);
+#endif
     resolvedHistory.rgb = mix(current.rgb, history.rgb, weight);
     feedback = vec2(weight, samples + 1.0);
 #endif
