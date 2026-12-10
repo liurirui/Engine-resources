@@ -20,7 +20,7 @@ vec3 pixelRadial(vec3 source) {
 
     float fade = radiusRangePx.y > radiusRangePx.x ? smoothstep(radiusRangePx.x, radiusRangePx.y, radius) : 1.0;
     float reachPx = min(radius * strength, maxLengthPx) * fade;
-    // The segment ends at or before the clamped center, so all taps stay inside the viewport.
+    // 采样线段最远只到已限制在视口内的中心点，因此所有采样点都落在视口内。
     vec2 reachUV = (toCenterPx / radius) * reachPx / extent;
     vec3 sum = vec3(0.0);
     for (int tap = 1; tap <= pixelTaps; ++tap) {

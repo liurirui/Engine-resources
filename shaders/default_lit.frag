@@ -295,7 +295,7 @@ float DirectionShadow(vec4 fragPosLightSpace, vec3 normal) {
         return 0.0;
     }
 
-    // Directional lights have a constant incident direction across the scene.
+    // 方向光在整个场景中的入射方向相同。
     vec3 lightDir = normalize(-light.direction);
     float bias = max(0.005 * (1.0 - dot(normal, lightDir)), 0.0005);
     float shadow = 0.0;

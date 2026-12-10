@@ -7,7 +7,7 @@ uniform vec2 pixelSize;
 
 float perceptualLuma(vec3 rgb)
 {
-    // Estimate perceptual contrast from the linear, tone-mapped RGB input.
+    // 输入是色调映射后的线性 RGB，用它估算人眼感知的对比度。
     return sqrt(max(dot(rgb, vec3(0.2126, 0.7152, 0.0722)), 0.0));
 }
 

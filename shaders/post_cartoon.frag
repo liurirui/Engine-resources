@@ -3,7 +3,7 @@ layout (location = 0) out vec4 FragColor;
 
 in vec2 TexCoords;
 
-uniform sampler2D sceneTexture; // Source scene texture
+uniform sampler2D sceneTexture; // 输入的场景颜色纹理
 
 void main()
 {

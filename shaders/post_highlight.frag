@@ -7,6 +7,6 @@ uniform sampler2D sceneBloomMask;
 
 void main()
 {
-    // 泛光来源由主场景显式写入 Mask，颜色不再经过 Rec.709 亮度阈值判断。
+    // 主场景把泛光来源写入遮罩，提取时直接读取遮罩中的颜色。
     FragColor = vec4(texture(sceneBloomMask, TexCoords).rgb, 1.0);
 }

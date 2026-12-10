@@ -35,9 +35,8 @@ void main() {
         B = normalize(cross(N, T));
     }
     else {
-        // Imported tangent/bitangent vectors are not guaranteed to remain
-        // orthogonal after a non-uniform model transform.  Rebuild an
-        // orthonormal, handed TBN basis before applying a normal map.
+        // 非均匀缩放可能破坏导入切线与副切线的正交性。
+        // 应用法线贴图前，重建正交归一的 TBN 基，并保留切线空间原有的手性。
         T = normalize(orthogonalT);
         float handedness = dot(cross(N, T), rawB) < 0.0 ? -1.0 : 1.0;
         B = normalize(cross(N, T)) * handedness;
