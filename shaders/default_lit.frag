@@ -1,7 +1,7 @@
 #version 330 core
 #ifdef ENGINE_RIGID_VELOCITY
 layout (location = 0) out vec2 SurfaceVelocity;
-layout (location = 1) out float VelocityValidity;
+layout (location = 1) out vec4 VelocityValidity;
 uniform bool hasPreviousPose;
 #elif defined(ENGINE_NORMAL_ROUGHNESS)
 layout (location = 0) out vec4 SurfaceNormalRoughness;
@@ -112,13 +112,16 @@ void main() {
     vec4 current = fs_in.currentStableClip;
     vec4 previous = fs_in.previousStableClip;
     SurfaceVelocity = vec2(0.0);
-    VelocityValidity = 0.0;
+    VelocityValidity = vec4(0.0);
     if (hasPreviousPose && current.w > 0.0 && previous.w > 0.0 && !isinf(current.w) && !isinf(previous.w)) {
         vec2 delta = 0.5 * (current.xy / current.w - previous.xy / previous.w);
         // RG16F 可表示的最大有限值为 65504；任一分量无效时保留零位移和无效标志。
         if (all(lessThanEqual(abs(delta), vec2(65504.0)))) {
             SurfaceVelocity = delta;
-            VelocityValidity = 1.0;
+            // 透视相机的 clip.w 等于正向视空间深度。复用有效位附件的三个空字节，保留指数和高 15 位尾数。
+            uint bits = floatBitsToUint(previous.w);
+            uvec3 bytes = (uvec3(bits >> 24u, bits >> 16u, bits >> 8u) & uvec3(255u));
+            VelocityValidity = vec4(1.0, vec3(bytes) / 255.0);
         }
     }
 #else
