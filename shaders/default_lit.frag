@@ -3,6 +3,8 @@
 layout (location = 0) out vec2 SurfaceVelocity;
 layout (location = 1) out float VelocityValidity;
 uniform bool hasPreviousPose;
+#elif defined(ENGINE_NORMAL_ROUGHNESS)
+layout (location = 0) out vec4 SurfaceNormalRoughness;
 #else
 layout (location = 0) out vec4 SceneColor;
 layout (location = 1) out vec4 BloomColor;
@@ -120,13 +122,24 @@ void main() {
         }
     }
 #else
-    if (alphaMode != 2) alpha = 1.0;
-    vec3 albedo = getBaseColor();
     vec3 N = getNormal();
     if (doubleSided && !gl_FrontFacing) N = -N;
+    float roughnessValue = getRoughness();
+#ifdef ENGINE_NORMAL_ROUGHNESS
+    // 投影到八面体表面，将下半球折到方形的四角。零分量选正侧，使负 Z 极点可逆。
+    float normalL1 = abs(N.x) + abs(N.y) + abs(N.z);
+    if (!(normalL1 > 0.0) || isinf(normalL1) || isnan(roughnessValue)) {
+        SurfaceNormalRoughness = vec4(0.0);
+        return;
+    }
+    vec2 oct = N.xy / normalL1;
+    if (N.z < 0.0) oct = (1.0 - abs(oct.yx)) * mix(vec2(-1.0), vec2(1.0), greaterThanEqual(oct, vec2(0.0)));
+    SurfaceNormalRoughness = vec4(oct * 0.5 + 0.5, roughnessValue, 1.0);
+#else
+    if (alphaMode != 2) alpha = 1.0;
+    vec3 albedo = getBaseColor();
     vec3 V = normalize(viewPos - fs_in.FragPos);
     float metalness = getMetallic();
-    float roughnessValue = getRoughness();
     float ao = getAmbientOcclusion();
 
     vec3 color = hasIBL ? evaluateIBL(albedo, metalness, roughnessValue, ao, N, V) : ambientColor * albedo * ao;
@@ -157,6 +170,7 @@ void main() {
     color += emissive;
     SceneColor = vec4(color, alpha);
     BloomColor = vec4(emissive, alpha);
+#endif
 #endif
 }
 
