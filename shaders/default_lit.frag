@@ -1,6 +1,12 @@
 #version 330 core
+#ifdef ENGINE_RIGID_VELOCITY
+layout (location = 0) out vec2 SurfaceVelocity;
+layout (location = 1) out float VelocityValidity;
+uniform bool hasPreviousPose;
+#else
 layout (location = 0) out vec4 SceneColor;
 layout (location = 1) out vec4 BloomColor;
+#endif
 
 in VS_OUT {
     vec3 FragPos;
@@ -8,6 +14,10 @@ in VS_OUT {
     vec2 TexCoords;
     vec4 FragPosLightSpace;
     mat3 TBN;
+#ifdef ENGINE_RIGID_VELOCITY
+    vec4 currentStableClip;
+    vec4 previousStableClip;
+#endif
 } fs_in;
 
 struct Direction_Light {
@@ -96,6 +106,20 @@ vec3 evaluateIBL(vec3 albedo, float metalness, float roughnessValue, float ao, v
 void main() {
     float alpha = opacity * (hasDiffuseMap ? texture(diffuseMap, fs_in.TexCoords).a : 1.0);
     if (alphaMode == 1 && alpha < alphaCutoff) discard;
+#ifdef ENGINE_RIGID_VELOCITY
+    vec4 current = fs_in.currentStableClip;
+    vec4 previous = fs_in.previousStableClip;
+    SurfaceVelocity = vec2(0.0);
+    VelocityValidity = 0.0;
+    if (hasPreviousPose && current.w > 0.0 && previous.w > 0.0 && !isinf(current.w) && !isinf(previous.w)) {
+        vec2 delta = 0.5 * (current.xy / current.w - previous.xy / previous.w);
+        // RG16F 可表示的最大有限值为 65504；任一分量无效时保留零位移和无效标志。
+        if (all(lessThanEqual(abs(delta), vec2(65504.0)))) {
+            SurfaceVelocity = delta;
+            VelocityValidity = 1.0;
+        }
+    }
+#else
     if (alphaMode != 2) alpha = 1.0;
     vec3 albedo = getBaseColor();
     vec3 N = getNormal();
@@ -133,6 +157,7 @@ void main() {
     color += emissive;
     SceneColor = vec4(color, alpha);
     BloomColor = vec4(emissive, alpha);
+#endif
 }
 
 vec3 getBaseColor() {

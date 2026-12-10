@@ -11,12 +11,20 @@ out VS_OUT {
     vec2 TexCoords;
     vec4 FragPosLightSpace;
     mat3 TBN;
+#ifdef ENGINE_RIGID_VELOCITY
+    vec4 currentStableClip;
+    vec4 previousStableClip;
+#endif
 } vs_out;
 
 uniform mat4 model;
 uniform mat4 view;
 uniform mat4 projection;
 uniform mat4 lightSpaceMatrix;
+#ifdef ENGINE_RIGID_VELOCITY
+uniform mat4 stableClipFromWorld;
+uniform mat4 previousClipFromLocal;
+#endif
 
 void main() {
     vec4 worldPosition = model * vec4(aPos, 1.0);
@@ -49,4 +57,9 @@ void main() {
     vs_out.TBN = mat3(T, B, N);
 
     gl_Position = projection * view * worldPosition;
+#ifdef ENGINE_RIGID_VELOCITY
+    // 先插值同一表面点的两组齐次坐标，透视除法留给片元阶段。
+    vs_out.currentStableClip = stableClipFromWorld * worldPosition;
+    vs_out.previousStableClip = previousClipFromLocal * vec4(aPos, 1.0);
+#endif
 }
