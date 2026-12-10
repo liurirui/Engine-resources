@@ -33,7 +33,6 @@ uniform vec3 viewPos;
 uniform mat4 lightSpaceMatrix;
 
 uniform sampler2D diffuseMap;
-uniform sampler2D baseTexture;
 uniform sampler2D normalMap;
 uniform sampler2D specularMap;
 uniform sampler2D reflectionMap;
