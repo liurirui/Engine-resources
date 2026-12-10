@@ -26,7 +26,7 @@ struct Point_Light {
     float quadratic;
     float range;
 };
-uniform Point_Light point[4];
+uniform Point_Light point[8];
 uniform int pointLightCount;
 
 uniform vec3 viewPos;
@@ -114,7 +114,7 @@ void main() {
         color += (1.0 - shadow) * evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance);
     }
 
-    int lightCount = clamp(pointLightCount, 0, 4);
+    int lightCount = clamp(pointLightCount, 0, point.length());
     for (int i = 0; i < lightCount; ++i) {
         vec3 lightVector = point[i].position - fs_in.FragPos;
         float distance = length(lightVector);
