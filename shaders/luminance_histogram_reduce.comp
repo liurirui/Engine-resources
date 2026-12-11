@@ -1,0 +1,23 @@
+#version 430 core
+
+layout(local_size_x = 1) in;
+layout(rgba32f, binding = 1) writeonly uniform image2D meterOutput;
+layout(std430, binding = 0) readonly buffer Histogram {
+    uint bins[ENGINE_METER_BINS];
+} histogram;
+
+void main() {
+    const float binWidth = (ENGINE_METER_MAX_LOG - ENGINE_METER_MIN_LOG) / float(ENGINE_METER_BINS);
+    float logSum = 0.0;
+    uint count = 0u;
+    for (int bucket = 0; bucket < ENGINE_METER_BINS; ++bucket) {
+        uint samples = histogram.bins[bucket];
+        float binCenter = ENGINE_METER_MIN_LOG + (float(bucket) + 0.5) * binWidth;
+        logSum += float(samples) * binCenter;
+        count += samples;
+    }
+    float meanLog = count == 0u ? ENGINE_METER_MIN_LOG : logSum / float(count);
+    // RGBA 依次为 log2 亮度均值、像素数、瞬时目标曝光和有效标志。
+    vec4 result = vec4(meanLog, float(count), ENGINE_METER_MID_GRAY / exp2(meanLog), count == 0u ? 0.0 : 1.0);
+    imageStore(meterOutput, ivec2(0), result);
+}

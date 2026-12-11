@@ -1,0 +1,32 @@
+#version 430 core
+
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(rgba32f, binding = 1) readonly uniform image2D hdrColor;
+layout(std430, binding = 0) buffer Histogram {
+    uint bins[ENGINE_METER_BINS];
+} histogram;
+shared uint localBins[ENGINE_METER_BINS];
+
+void main() {
+    uint lane = gl_LocalInvocationIndex;
+    if (lane < ENGINE_METER_BINS) localBins[lane] = 0u;
+    barrier();
+
+    ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
+    // 末组中越界的线程不取样，所有线程仍须到达两道组内屏障。
+    if (all(lessThan(pixel, imageSize(hdrColor)))) {
+        vec3 rgb = max(imageLoad(hdrColor, pixel).rgb, vec3(0.0));
+        float luminance = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
+        float low = exp2(ENGINE_METER_MIN_LOG);
+        if (isnan(luminance)) luminance = low;
+        float logValue = log2(clamp(luminance, low, exp2(ENGINE_METER_MAX_LOG)));
+        float bucketPosition = (logValue - ENGINE_METER_MIN_LOG) *
+            (float(ENGINE_METER_BINS) / (ENGINE_METER_MAX_LOG - ENGINE_METER_MIN_LOG));
+        int bucket = clamp(int(bucketPosition), 0, ENGINE_METER_BINS - 1);
+        atomicAdd(localBins[bucket], 1u);
+    }
+
+    barrier();
+    // 每组只为有贡献的亮度桶执行一次全局原子累加。
+    if (lane < ENGINE_METER_BINS && localBins[lane] != 0u) atomicAdd(histogram.bins[lane], localBins[lane]);
+}
