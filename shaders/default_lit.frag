@@ -81,6 +81,7 @@ uniform float roughness;
 uniform float opacity;
 uniform int alphaMode;
 uniform float alphaCutoff;
+uniform float materialMipBias;
 uniform float normalScale;
 uniform float occlusionStrength;
 uniform bool doubleSided;
@@ -106,7 +107,7 @@ vec3 FresnelSchlickRoughness(float cosTheta, vec3 F0, float roughnessValue);
 vec3 evaluateIBL(vec3 albedo, float metalness, float roughnessValue, float ao, vec3 N, vec3 V);
 
 void main() {
-    float alpha = opacity * (hasDiffuseMap ? texture(diffuseMap, fs_in.TexCoords).a : 1.0);
+    float alpha = opacity * (hasDiffuseMap ? texture(diffuseMap, fs_in.TexCoords, materialMipBias).a : 1.0);
     if (alphaMode == 1 && alpha < alphaCutoff) discard;
 #ifdef ENGINE_RIGID_VELOCITY
     vec4 current = fs_in.currentStableClip;
@@ -180,7 +181,7 @@ void main() {
 vec3 getBaseColor() {
     vec3 baseColor = diffuseColor;
     if (hasDiffuseMap) {
-        baseColor *= texture(diffuseMap, fs_in.TexCoords).rgb;
+        baseColor *= texture(diffuseMap, fs_in.TexCoords, materialMipBias).rgb;
     }
     return baseColor;
 }
@@ -188,7 +189,7 @@ vec3 getBaseColor() {
 vec3 getNormal() {
 #ifdef MATERIAL_NORMAL_MAP
     if (hasNormalMap) {
-        vec3 tangentNormal = texture(normalMap, fs_in.TexCoords).rgb * 2.0 - 1.0;
+        vec3 tangentNormal = texture(normalMap, fs_in.TexCoords, materialMipBias).rgb * 2.0 - 1.0;
         tangentNormal.xy *= normalScale;
         vec3 N = normalize(fs_in.Normal);
         vec3 T = normalize(fs_in.TBN[0] - N * dot(N, fs_in.TBN[0]));
@@ -202,10 +203,10 @@ vec3 getNormal() {
 float getMetallic() {
     float value = metallic;
     if (hasMetallicRoughnessMap) {
-        value *= texture(metallicRoughnessMap, fs_in.TexCoords).b;
+        value *= texture(metallicRoughnessMap, fs_in.TexCoords, materialMipBias).b;
     }
     else if (hasMetallicMap) {
-        value *= texture(metallicMap, fs_in.TexCoords).r;
+        value *= texture(metallicMap, fs_in.TexCoords, materialMipBias).r;
     }
     return clamp(value, 0.0, 1.0);
 }
@@ -213,24 +214,24 @@ float getMetallic() {
 float getRoughness() {
     float value = roughness;
     if (hasMetallicRoughnessMap) {
-        value *= texture(metallicRoughnessMap, fs_in.TexCoords).g;
+        value *= texture(metallicRoughnessMap, fs_in.TexCoords, materialMipBias).g;
     }
     else if (hasRoughnessMap) {
-        value *= texture(roughnessMap, fs_in.TexCoords).r;
+        value *= texture(roughnessMap, fs_in.TexCoords, materialMipBias).r;
     }
     return clamp(value, 0.04, 1.0);
 }
 
 float getAmbientOcclusion() {
     if (hasAoMap) {
-        return mix(1.0, texture(aoMap, fs_in.TexCoords).r, occlusionStrength);
+        return mix(1.0, texture(aoMap, fs_in.TexCoords, materialMipBias).r, occlusionStrength);
     }
     return 1.0;
 }
 
 vec3 getEmissiveColor() {
     if (hasEmissiveMap) {
-        return texture(emissiveMap, fs_in.TexCoords).rgb * emissiveColor;
+        return texture(emissiveMap, fs_in.TexCoords, materialMipBias).rgb * emissiveColor;
     }
     return emissiveColor;
 }
@@ -242,7 +243,7 @@ vec3 getF0(vec3 albedo, float metalness) {
     if (usesSpecularGlossinessWorkflow) {
         dielectricF0 = specularColor;
         if (hasSpecularMap) {
-            dielectricF0 *= texture(specularMap, fs_in.TexCoords).rgb;
+            dielectricF0 *= texture(specularMap, fs_in.TexCoords, materialMipBias).rgb;
         }
         dielectricF0 = clamp(dielectricF0, vec3(0.0), vec3(1.0));
     }
@@ -322,7 +323,7 @@ vec3 evaluateIBL(vec3 albedo, float metalness, float roughnessValue, float ao, v
     const float MAX_REFLECTION_LOD = 4.0;
     vec3 prefilteredColor = textureLod(prefilterMap, R, roughnessValue * MAX_REFLECTION_LOD).rgb;
     if (hasReflectionMap) {
-        prefilteredColor *= texture(reflectionMap, fs_in.TexCoords).rgb;
+        prefilteredColor *= texture(reflectionMap, fs_in.TexCoords, materialMipBias).rgb;
     }
     vec2 brdf = texture(brdfLUT, vec2(NdotV, roughnessValue)).rg;
     vec3 specularIBL = prefilteredColor * (F * brdf.x + brdf.y);
