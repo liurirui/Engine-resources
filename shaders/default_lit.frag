@@ -338,8 +338,18 @@ void main() {
     vec3 diffuseLighting = direct.diffuse + indirect.diffuse * indirectScale;
     vec3 specularLighting = direct.specular + indirect.specular * indirectScale;
     if (hasEngineTransmissionInput && transmission > 0.0) diffuseLighting = applyTransmission(diffuseLighting, N, V, metalness);
-    SceneColor = vec4(diffuseLighting + specularLighting + emissive, alpha);
+    vec3 rgb = diffuseLighting + specularLighting + emissive;
+#ifdef ENGINE_WEIGHTED_TRANSPARENCY
+    float coverage = clamp(alpha, 0.0, 1.0);
+    // 适合粒子的小范围重叠。权重由覆盖率决定，颜色和泛光使用同一归一化分母。
+    float contribution = coverage * max(.01, coverage * coverage);
+    SceneColor = vec4(rgb * contribution, contribution);
+    // 累加 −log(1−opacity) 后再取 exp(−累加值)，等同于各层透过率连乘。
+    BloomColor = vec4(emissive * contribution, -log(max(1.0 - coverage, .000001)));
+#else
+    SceneColor = vec4(rgb, alpha);
     BloomColor = vec4(emissive, alpha);
+#endif
 #endif
 #endif
 }
