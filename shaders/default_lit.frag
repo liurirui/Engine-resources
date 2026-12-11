@@ -37,6 +37,7 @@ struct Point_Light {
     float linear;
     float quadratic;
     float range;
+    int firstShadowTile;
 };
 uniform Point_Light point[8];
 uniform int pointLightCount;
@@ -113,6 +114,7 @@ vec3 getF0(vec3 albedo, float metalness);
 float DirectionShadow(vec4 fragPosLightSpace, vec3 normal);
 vec3 directionalCascadeColor();
 float localShadow(int tile, vec3 lightPosition);
+int pointShadowFace(vec3 fromLight);
 float localDistanceAttenuation(float distance, float range, vec3 coefficients);
 vec3 evaluatePBRLight(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V, vec3 L, vec3 radiance);
 float DistributionGGX(vec3 N, vec3 H, float roughnessValue);
@@ -185,7 +187,9 @@ void main() {
             vec3 L = lightVector / distance;
             vec3 coefficients = vec3(point[i].constant, point[i].linear, point[i].quadratic);
             vec3 radiance = point[i].color * point[i].intensity * localDistanceAttenuation(distance, range, coefficients);
-            color += evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance);
+            int firstTile = point[i].firstShadowTile;
+            float shadow = firstTile < 0 ? 0.0 : localShadow(firstTile + pointShadowFace(-lightVector), point[i].position);
+            color += (1.0 - shadow) * evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance);
         }
     }
     int spots = clamp(spotLightCount, 0, spot.length());
@@ -474,6 +478,14 @@ float localDistanceAttenuation(float distance, float range, vec3 coefficients) {
     float attenuationDenom = max(coefficients.x + coefficients.y * distance + coefficients.z * distance * distance, 0.001);
     float fade = clamp(1.0 - pow(distance / range, 4.0), 0.0, 1.0);
     return fade * fade / attenuationDenom;
+}
+
+int pointShadowFace(vec3 fromLight) {
+    // 选取主轴朝向的面。顺序与 CPU 图集 +X、-X、+Y、-Y、+Z、-Z 一致。
+    vec3 absoluteDirection = abs(fromLight);
+    if (absoluteDirection.x >= max(absoluteDirection.y, absoluteDirection.z)) return fromLight.x >= 0.0 ? 0 : 1;
+    if (absoluteDirection.y >= absoluteDirection.z) return fromLight.y >= 0.0 ? 2 : 3;
+    return fromLight.z >= 0.0 ? 4 : 5;
 }
 
 float localShadow(int tile, vec3 lightPosition) {
