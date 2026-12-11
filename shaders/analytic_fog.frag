@@ -1,16 +1,44 @@
 #version 420 core
 
-#include "analytic_fog.glsl"
-
 layout(location = 0) out vec4 sceneFog;
 layout(location = 1) out vec4 emissiveFog;
 uniform sampler2D sceneDepth;
 uniform mat4 inverseProjection;
+uniform float maxDistance;
+
+#ifdef ENGINE_FROXEL_FOG
+#include "froxel_fog_depth.glsl"
+uniform sampler3D integratedFog;
+uniform sampler3D fogMedium;
+uniform float nearDistance;
+uniform int tileSize;
+
+vec4 sampleIntegratedFog(ivec2 pixel, float viewDepth) {
+    int levels = textureSize(integratedFog, 0).z;
+    ivec2 xy = pixel / tileSize;
+    vec3 columnRay = fogRayPerViewDepth(inverseProjection, uvec2(xy), uvec2(textureSize(sceneDepth, 0)), uint(tileSize));
+    float lengthPerDepth = length(columnRay);
+    float rayLimit = maxDistance / lengthPerDepth;
+    if (viewDepth >= rayLimit) return texelFetch(integratedFog, ivec3(xy, levels - 1), 0);
+    float position = log(max(viewDepth, nearDistance) / nearDistance) / log(maxDistance / nearDistance);
+    int boundary = clamp(int(ceil(position * float(levels))), 1, levels);
+    vec4 start = boundary == 1 ? vec4(0.0, 0.0, 0.0, 1.0) : texelFetch(integratedFog, ivec3(xy, boundary - 2), 0);
+    vec4 medium = texelFetch(fogMedium, ivec3(xy, boundary - 1), 0);
+    float startDepth = fogSegmentStart(boundary - 1, levels, nearDistance, maxDistance);
+    float endDepth = min(rayLimit, fogSliceFar(boundary, levels, nearDistance, maxDistance));
+    float distance = (clamp(viewDepth, startDepth, endDepth) - startDepth) * lengthPerDepth;
+    // 以上一层累计结果为起点，按实际消光积分段内距离。段末的半精度透射可以下溢为零。
+    float opticalDepth = medium.a * distance;
+    return vec4(start.rgb + start.a * medium.rgb * fogOpacityFromOpticalDepth(opticalDepth),
+        start.a * exp(-opticalDepth));
+}
+#else
+#include "analytic_fog.glsl"
 uniform mat4 worldFromView;
 uniform vec3 fogColor;
 uniform float logEyeExtinction;
 uniform float heightFalloff;
-uniform float maxDistance;
+#endif
 
 void main() {
     float depth = texelFetch(sceneDepth, ivec2(gl_FragCoord.xy), 0).r;
@@ -18,6 +46,12 @@ void main() {
     vec2 ndc = 2.0 * gl_FragCoord.xy / vec2(textureSize(sceneDepth, 0)) - 1.0;
     vec4 viewPoint = inverseProjection * vec4(ndc, surface ? 2.0 * depth - 1.0 : 0.0, 1.0);
     vec3 viewRay = viewPoint.xyz / viewPoint.w;
+#ifdef ENGINE_FROXEL_FOG
+    float viewDepth = surface ? clamp(-viewRay.z, 0.0, maxDistance) : maxDistance;
+    vec4 integrated = sampleIntegratedFog(ivec2(gl_FragCoord.xy), viewDepth);
+    float opacity = 1.0 - integrated.a;
+    sceneFog = vec4(integrated.rgb, opacity);
+#else
     float distance = length(viewRay);
     float opacity = 0.0;
     if (distance > 0.0 && !isinf(distance)) {
@@ -27,5 +61,6 @@ void main() {
             worldDirectionY, logEyeExtinction, heightFalloff);
     }
     sceneFog = vec4(fogColor * opacity, opacity);
+#endif
     emissiveFog = vec4(0.0, 0.0, 0.0, opacity);
 }
