@@ -81,8 +81,9 @@ uniform samplerCube irradianceMap;
 uniform samplerCube prefilterMap;
 uniform sampler2D brdfLUT;
 #if !defined(ENGINE_RIGID_VELOCITY) && !defined(ENGINE_NORMAL_ROUGHNESS) && !defined(ENGINE_REFLECTION_TERMS)
-uniform sampler2D engineScreenSpaceAo;
+uniform sampler2D engineScreenSpaceInput;
 uniform bool hasEngineScreenSpaceAo;
+uniform bool hasEngineTransmissionInput;
 #endif
 
 uniform bool hasIBL;
@@ -112,6 +113,10 @@ layout(std140, binding = 1) uniform Material {
     bool hasMetallicRoughnessMap;
     bool hasAoMap;
     bool hasEmissiveMap;
+    float transmission;
+    float transmissionIor;
+    float transmissionThickness;
+    vec3 transmissionAbsorption;
 };
 
 const float PI = 3.14159265359;
@@ -129,36 +134,92 @@ vec3 directionalCascadeColor();
 float localShadow(int tile, vec3 lightPosition);
 int pointShadowFace(vec3 fromLight);
 float localDistanceAttenuation(float distance, float range, vec3 coefficients);
-vec3 evaluatePBRLight(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V, vec3 L, vec3 radiance);
+struct PbrLighting {
+    vec3 diffuse;
+    vec3 specular;
+};
+PbrLighting evaluatePBRLight(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V, vec3 L, vec3 radiance);
 float DistributionGGX(vec3 N, vec3 H, float roughnessValue);
 float GeometrySchlickGGX(float NdotV, float roughnessValue);
 float GeometrySmith(vec3 N, vec3 V, vec3 L, float roughnessValue);
 vec3 FresnelSchlick(float cosTheta, vec3 F0);
 vec3 FresnelSchlickRoughness(float cosTheta, vec3 F0, float roughnessValue);
 
-struct IndirectLighting {
-    vec3 diffuse;
-    vec3 specular;
-};
+#if !defined(ENGINE_RIGID_VELOCITY) && !defined(ENGINE_NORMAL_ROUGHNESS) && !defined(ENGINE_REFLECTION_TERMS)
+bool validTransmissionSample(vec4 value, float exitDepth) {
+    return value.a == 0.0 || value.a >= exitDepth;
+}
+
+vec3 sampleTransmissionBackground(vec4 exitClip, float exitDepth) {
+    ivec2 extent = textureSize(engineScreenSpaceInput, 0);
+    vec4 center = texelFetch(engineScreenSpaceInput, ivec2(gl_FragCoord.xy), 0);
+    vec3 fallback = validTransmissionSample(center, exitDepth) ? center.rgb : vec3(0.0);
+    if (!(exitClip.w > 0.0) || isinf(exitClip.w)) return fallback;
+    vec2 uv = exitClip.xy / exitClip.w * .5 + .5;
+    if (any(isnan(uv)) || any(lessThan(uv, vec2(0.0))) || any(greaterThanEqual(uv, vec2(1.0)))) return fallback;
+    vec2 texel = uv * vec2(extent) - .5;
+    ivec2 lower = ivec2(floor(texel));
+    vec2 blend = fract(texel);
+    vec3 total = vec3(0.0);
+    float totalWeight = 0.0;
+    for (int y = 0; y < 2; ++y) {
+        for (int x = 0; x < 2; ++x) {
+            ivec2 pixel = clamp(lower + ivec2(x, y), ivec2(0), extent - 1);
+            vec4 sampleData = texelFetch(engineScreenSpaceInput, pixel, 0);
+            // 折射偏移跨过轮廓时跳过出口前的不透明表面，剩余样本重新归一。
+            if (!validTransmissionSample(sampleData, exitDepth)) continue;
+            float weight = (x == 0 ? 1.0 - blend.x : blend.x) * (y == 0 ? 1.0 - blend.y : blend.y);
+            total += sampleData.rgb * weight;
+            totalWeight += weight;
+        }
+    }
+    return totalWeight > 0.0 ? total / totalWeight : fallback;
+}
+
+vec3 applyTransmission(vec3 diffuseLighting, vec3 N, vec3 V, float metalness) {
+    vec3 inside = refract(-V, N, 1.0 / transmissionIor);
+    float cosineInside = -dot(inside, N);
+    if (!(cosineInside > 0.0)) return diffuseLighting;
+    // 以平行界面近似玻璃，世界单位法向厚度换算为介质中的行进距离。
+    float path = min(transmissionThickness, 1000.0) / max(cosineInside, .05);
+    vec4 surfaceView = view * vec4(fs_in.FragPos, 1.0);
+    vec4 exitView = surfaceView + view * vec4(inside * path, 0.0);
+    float exitDepth = max(-surfaceView.z, -exitView.z);
+    float depthTolerance = max(.002, exitDepth * .001);
+    vec3 background = sampleTransmissionBackground(projection * exitView, exitDepth - depthTolerance);
+    vec3 transmitted = background * exp(-transmissionAbsorption * path);
+    float iorRatio = (transmissionIor - 1.0) / (transmissionIor + 1.0);
+    float fresnel = transmissionIor > 1.0 ? FresnelSchlick(max(dot(N, V), 0.0), vec3(iorRatio * iorRatio)).r : 0.0;
+    // 反射份额已由原镜面 BRDF 加权。透射只替换漫反射，出射光另乘界面透射率。
+    float transmittedFraction = transmission * (1.0 - metalness);
+    return mix(diffuseLighting, transmitted * (1.0 - fresnel), transmittedFraction);
+}
+#endif
+
 struct EnvironmentSpecular {
     vec3 probe;
     vec3 response;
 };
-IndirectLighting evaluateIBL(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V);
+PbrLighting evaluateIBL(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V);
 EnvironmentSpecular evaluateEnvironmentSpecular(vec3 fresnel, float roughnessValue, vec3 N, vec3 V);
 
-vec3 evaluateLocalLight(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V,
+void addDirectLight(inout PbrLighting total, PbrLighting light) {
+    total.diffuse += light.diffuse;
+    total.specular += light.specular;
+}
+
+PbrLighting evaluateLocalLight(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V,
     vec4 positionRange, vec4 colorIntensity, vec4 attenuationInnerCos, vec4 directionOuterCos,
     int shadowTile, bool isSpot) {
     vec3 toLight = positionRange.xyz - fs_in.FragPos;
     float distance = length(toLight);
     float range = isSpot ? positionRange.w : max(positionRange.w, 0.01);
-    if (!(distance > 0.001 && distance < range && colorIntensity.w > 0.0)) return vec3(0.0);
+    if (!(distance > 0.001 && distance < range && colorIntensity.w > 0.0)) return PbrLighting(vec3(0.0), vec3(0.0));
     vec3 L = toLight / distance;
     float cone = 1.0;
     if (isSpot) {
         float coneCos = dot(-L, directionOuterCos.xyz);
-        if (coneCos < directionOuterCos.w) return vec3(0.0);
+        if (coneCos < directionOuterCos.w) return PbrLighting(vec3(0.0), vec3(0.0));
         if (attenuationInnerCos.w > directionOuterCos.w)
             cone = smoothstep(directionOuterCos.w, attenuationInnerCos.w, coneCos);
     } else if (shadowTile >= 0) {
@@ -166,7 +227,7 @@ vec3 evaluateLocalLight(vec3 albedo, float metalness, float roughnessValue, vec3
     }
     vec3 radiance = colorIntensity.rgb * colorIntensity.w * cone * localDistanceAttenuation(distance, range, attenuationInnerCos.xyz);
     float shadow = localShadow(shadowTile, positionRange.xyz);
-    return (1.0 - shadow) * evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance);
+    return evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance * (1.0 - shadow));
 }
 
 #ifdef ENGINE_CLUSTERED_LIGHTS
@@ -235,47 +296,49 @@ void main() {
     float metalness = getMetallic();
     float ao = getAmbientOcclusion();
 
-    IndirectLighting indirect = hasIBL ? evaluateIBL(albedo, metalness, roughnessValue, N, V)
-        : IndirectLighting(ambientColor * albedo, vec3(0.0));
-    if (hasEngineScreenSpaceAo) indirect.diffuse *= texelFetch(engineScreenSpaceAo, ivec2(gl_FragCoord.xy), 0).r;
+    PbrLighting indirect = hasIBL ? evaluateIBL(albedo, metalness, roughnessValue, N, V)
+        : PbrLighting(ambientColor * albedo, vec3(0.0));
+    if (hasEngineScreenSpaceAo) indirect.diffuse *= texelFetch(engineScreenSpaceInput, ivec2(gl_FragCoord.xy), 0).r;
     // 材质 AO 继续作用于两项环境光照。分出的漫反射与镜面项可独立参与屏幕空间合成。
-    vec3 indirectColor = (indirect.diffuse + indirect.specular) * ao;
-    if (hasIBL) indirectColor *= iblIntensity;
-    vec3 directColor = vec3(0.0);
+    float indirectScale = ao * (hasIBL ? iblIntensity : 1.0);
+    PbrLighting direct = PbrLighting(vec3(0.0), vec3(0.0));
 
     if (light.intensity > 0.0) {
         vec3 L = normalize(-light.direction);
         vec3 radiance = light.color * light.intensity;
         float shadow = receiveShadows ? DirectionShadow(fs_in.FragPosLightSpace, N) : 0.0;
-        directColor += (1.0 - shadow) * evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance);
+        addDirectLight(direct, evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance * (1.0 - shadow)));
     }
 
 #ifdef ENGINE_CLUSTERED_LIGHTS
     uvec2 span = fragmentLightSpan();
     for (uint i = 0u; i < span.y; ++i) {
         LocalLightData entry = clusterLights.values[clusterIndices.values[span.x + i]];
-        directColor += evaluateLocalLight(albedo, metalness, roughnessValue, N, V, entry.positionRange, entry.colorIntensity,
-            entry.attenuationInnerCos, entry.directionOuterCos, entry.firstShadowTile, entry.kind != 0);
+        addDirectLight(direct, evaluateLocalLight(albedo, metalness, roughnessValue, N, V, entry.positionRange, entry.colorIntensity,
+            entry.attenuationInnerCos, entry.directionOuterCos, entry.firstShadowTile, entry.kind != 0));
     }
 #else
     int lightCount = clamp(pointLightCount, 0, point.length());
     for (int i = 0; i < lightCount; ++i) {
         Point_Light entry = point[i];
-        directColor += evaluateLocalLight(albedo, metalness, roughnessValue, N, V, vec4(entry.position, entry.range),
+        addDirectLight(direct, evaluateLocalLight(albedo, metalness, roughnessValue, N, V, vec4(entry.position, entry.range),
             vec4(entry.color, entry.intensity), vec4(entry.constant, entry.linear, entry.quadratic, 0.0),
-            vec4(0.0), entry.firstShadowTile, false);
+            vec4(0.0), entry.firstShadowTile, false));
     }
     int spots = clamp(spotLightCount, 0, spot.length());
     for (int i = 0; i < spots; ++i) {
         Spot_Light entry = spot[i];
-        directColor += evaluateLocalLight(albedo, metalness, roughnessValue, N, V, vec4(entry.position, entry.range),
+        addDirectLight(direct, evaluateLocalLight(albedo, metalness, roughnessValue, N, V, vec4(entry.position, entry.range),
             vec4(entry.color, entry.intensity), vec4(entry.attenuation, entry.innerCos),
-            vec4(entry.direction, entry.outerCos), entry.shadowTile, true);
+            vec4(entry.direction, entry.outerCos), entry.shadowTile, true));
     }
 #endif
 
     vec3 emissive = getEmissiveColor();
-    SceneColor = vec4(indirectColor + directColor + emissive, alpha);
+    vec3 diffuseLighting = direct.diffuse + indirect.diffuse * indirectScale;
+    vec3 specularLighting = direct.specular + indirect.specular * indirectScale;
+    if (hasEngineTransmissionInput && transmission > 0.0) diffuseLighting = applyTransmission(diffuseLighting, N, V, metalness);
+    SceneColor = vec4(diffuseLighting + specularLighting + emissive, alpha);
     BloomColor = vec4(emissive, alpha);
 #endif
 #endif
@@ -357,14 +420,14 @@ vec3 getF0(vec3 albedo, float metalness) {
 
 
 
-vec3 evaluatePBRLight(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V, vec3 L, vec3 radiance) {
+PbrLighting evaluatePBRLight(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V, vec3 L, vec3 radiance) {
     vec3 sumVL = V + L;
-    if (dot(sumVL, sumVL) < 1e-12) return vec3(0.0);
+    if (dot(sumVL, sumVL) < 1e-12) return PbrLighting(vec3(0.0), vec3(0.0));
     vec3 H = normalize(sumVL);
     float NdotL = max(dot(N, L), 0.0);
     float NdotV = max(dot(N, V), 0.0);
     if (NdotL <= 0.0 || NdotV <= 0.0) {
-        return vec3(0.0);
+        return PbrLighting(vec3(0.0), vec3(0.0));
     }
 
     vec3 F0 = getF0(albedo, metalness);
@@ -380,7 +443,8 @@ vec3 evaluatePBRLight(vec3 albedo, float metalness, float roughnessValue, vec3 N
     vec3 kD = (vec3(1.0) - kS) * (1.0 - metalness);
     vec3 diffuseBRDF = kD * albedo / PI;
 
-    return (diffuseBRDF + specularBRDF) * radiance * NdotL;
+    vec3 incidentLight = radiance * NdotL;
+    return PbrLighting(diffuseBRDF * incidentLight, specularBRDF * incidentLight);
 }
 
 float DistributionGGX(vec3 N, vec3 H, float roughnessValue) {
@@ -423,12 +487,12 @@ EnvironmentSpecular evaluateEnvironmentSpecular(vec3 fresnel, float roughnessVal
     return EnvironmentSpecular(prefilteredColor * scale, tint * scale);
 }
 
-IndirectLighting evaluateIBL(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V) {
+PbrLighting evaluateIBL(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V) {
     vec3 fresnel = FresnelSchlickRoughness(max(dot(N, V), 0.0), getF0(albedo, metalness), roughnessValue);
     vec3 diffuseWeight = (vec3(1.0) - fresnel) * (1.0 - metalness);
     vec3 diffuse = texture(irradianceMap, N).rgb * albedo;
     EnvironmentSpecular specular = evaluateEnvironmentSpecular(fresnel, roughnessValue, N, V);
-    return IndirectLighting(diffuseWeight * diffuse, specular.probe);
+    return PbrLighting(diffuseWeight * diffuse, specular.probe);
 }
 vec2 directionalReceiverDepthGradient(mat4 clipFromWorld) {
     vec3 x = vec3(clipFromWorld[0].x, clipFromWorld[1].x, clipFromWorld[2].x);
