@@ -77,6 +77,10 @@ uniform sampler2D localShadowAtlas;
 uniform samplerCube irradianceMap;
 uniform samplerCube prefilterMap;
 uniform sampler2D brdfLUT;
+#if !defined(ENGINE_RIGID_VELOCITY) && !defined(ENGINE_NORMAL_ROUGHNESS)
+uniform sampler2D engineScreenSpaceAo;
+uniform bool hasEngineScreenSpaceAo;
+#endif
 
 uniform bool hasIBL;
 uniform float iblIntensity;
@@ -216,6 +220,7 @@ void main() {
 
     IndirectLighting indirect = hasIBL ? evaluateIBL(albedo, metalness, roughnessValue, N, V)
         : IndirectLighting(ambientColor * albedo, vec3(0.0));
+    if (hasEngineScreenSpaceAo) indirect.diffuse *= texelFetch(engineScreenSpaceAo, ivec2(gl_FragCoord.xy), 0).r;
     // 材质 AO 继续作用于两项环境光照。分出的漫反射与镜面项可独立参与屏幕空间合成。
     vec3 indirectColor = (indirect.diffuse + indirect.specular) * ao;
     if (hasIBL) indirectColor *= iblIntensity;
