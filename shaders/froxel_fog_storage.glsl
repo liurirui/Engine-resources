@@ -1,0 +1,23 @@
+// 对应 CPU 的 FogGridParameters 与 FroxelMediumData。矩阵均按列存放。
+layout(std430, column_major, binding = 0) readonly buffer FogGrid {
+    mat4 inverseProjection;
+    mat4 worldFromView;
+    vec4 extinction;
+    vec4 fogColor;
+    uvec4 raster;
+} grid;
+
+#ifdef ENGINE_FOG_INJECT
+struct LocalMedium {
+    mat4 localFromWorld;
+    vec4 albedoExtinction;
+    vec4 shapeNoise;
+};
+
+layout(std430, column_major, binding = 3) readonly buffer LocalMedia {
+    LocalMedium media[];
+};
+layout(std430, binding = 4) readonly buffer LocalTileTable {
+    uint tileTable[];
+};
+#endif
