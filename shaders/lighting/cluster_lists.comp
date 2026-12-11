@@ -1,0 +1,86 @@
+#version 430 core
+#include "cluster_common.glsl"
+
+layout(local_size_x = 64) in;
+
+#if defined(ENGINE_CLUSTER_COUNT)
+layout(std430, binding = 1) readonly buffer Lights { LocalLightData values[]; } lights;
+layout(std430, binding = 2) writeonly buffer Counts { uint values[]; } counts;
+
+void main() {
+    uint index = gl_GlobalInvocationID.x;
+    if (index >= totalClusters()) return;
+    ClusterBounds bounds = clusterBounds(index);
+    uint count = 0u;
+    for (uint light = 0u; light < cluster.viewportTileLightCount.w; ++light) {
+        if (intersectsCluster(bounds, lights.values[light])) ++count;
+    }
+    counts.values[index] = count;
+}
+
+#elif defined(ENGINE_CLUSTER_PREFIX)
+layout(std430, binding = 1) readonly buffer Counts { uint values[]; } counts;
+layout(std430, binding = 2) writeonly buffer Spans { uvec2 values[]; } spans;
+layout(std430, binding = 3) writeonly buffer Metrics { uvec4 totals; } metrics;
+
+shared uint sums[64];
+shared uint peaks[64];
+
+void main() {
+    uint lane = gl_LocalInvocationID.x;
+    uint total = totalClusters();
+    // 工作组分成连续区间，先累加区间长度，再在组内扫描得到区间起始偏移。
+    uint chunk = total / gl_WorkGroupSize.x + uint(total % gl_WorkGroupSize.x != 0u);
+    uint first = lane * chunk;
+    uint last = min(first + chunk, total);
+    uint sum = 0u;
+    uint peak = 0u;
+    for (uint index = first; index < last; ++index) {
+        sum += counts.values[index];
+        peak = max(peak, counts.values[index]);
+    }
+    sums[lane] = sum;
+    peaks[lane] = peak;
+    barrier();
+    for (uint offset = 1u; offset < gl_WorkGroupSize.x; offset *= 2u) {
+        uint previousSum = lane >= offset ? sums[lane - offset] : 0u;
+        uint previousPeak = lane >= offset ? peaks[lane - offset] : 0u;
+        barrier();
+        sums[lane] += previousSum;
+        peaks[lane] = max(peaks[lane], previousPeak);
+        barrier();
+    }
+    uint capacity = cluster.dimensionsCapacity.w;
+    uint next = sums[lane] - sum;
+    for (uint index = first; index < last; ++index) {
+        uint offset = min(next, capacity);
+        uint count = counts.values[index];
+        spans.values[index] = uvec2(offset, min(count, capacity - offset));
+        next += count;
+    }
+    if (lane + 1u == gl_WorkGroupSize.x) {
+        uint stored = min(sums[lane], capacity);
+        metrics.totals = uvec4(sums[lane], stored, sums[lane] - stored, peaks[lane]);
+    }
+}
+
+#elif defined(ENGINE_CLUSTER_FILL)
+layout(std430, binding = 1) readonly buffer Lights { LocalLightData values[]; } lights;
+layout(std430, binding = 2) readonly buffer Spans { uvec2 values[]; } spans;
+layout(std430, binding = 3) writeonly buffer Indices { uint values[]; } indices;
+
+void main() {
+    uint index = gl_GlobalInvocationID.x;
+    if (index >= totalClusters()) return;
+    uvec2 span = spans.values[index];
+    if (span.y == 0u) return;
+    ClusterBounds bounds = clusterBounds(index);
+    uint written = 0u;
+    for (uint light = 0u; light < cluster.viewportTileLightCount.w && written < span.y; ++light) {
+        if (intersectsCluster(bounds, lights.values[light])) {
+            indices.values[span.x + written] = light;
+            ++written;
+        }
+    }
+}
+#endif
