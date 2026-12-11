@@ -1,4 +1,8 @@
 #version 420 core
+#ifdef ENGINE_CLUSTERED_LIGHTS
+#extension GL_ARB_shader_storage_buffer_object : require
+#include "lighting/cluster_data.glsl"
+#endif
 #include "default_lit_blocks.glsl"
 #ifdef ENGINE_RIGID_VELOCITY
 layout (location = 0) out vec2 SurfaceVelocity;
@@ -29,6 +33,7 @@ struct Direction_Light {
 };
 uniform Direction_Light light;
 
+#ifndef ENGINE_CLUSTERED_LIGHTS
 struct Point_Light {
     vec3 position;
     vec3 color;
@@ -55,6 +60,7 @@ struct Spot_Light {
 };
 uniform Spot_Light spot[8];
 uniform int spotLightCount;
+#endif
 
 uniform sampler2D diffuseMap;
 uniform sampler2D normalMap;
@@ -124,6 +130,40 @@ vec3 FresnelSchlick(float cosTheta, vec3 F0);
 vec3 FresnelSchlickRoughness(float cosTheta, vec3 F0, float roughnessValue);
 vec3 evaluateIBL(vec3 albedo, float metalness, float roughnessValue, float ao, vec3 N, vec3 V);
 
+vec3 evaluateLocalLight(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V,
+    vec4 positionRange, vec4 colorIntensity, vec4 attenuationInnerCos, vec4 directionOuterCos,
+    int shadowTile, bool isSpot) {
+    vec3 toLight = positionRange.xyz - fs_in.FragPos;
+    float distance = length(toLight);
+    float range = isSpot ? positionRange.w : max(positionRange.w, 0.01);
+    if (!(distance > 0.001 && distance < range && colorIntensity.w > 0.0)) return vec3(0.0);
+    vec3 L = toLight / distance;
+    float cone = 1.0;
+    if (isSpot) {
+        float coneCos = dot(-L, directionOuterCos.xyz);
+        if (coneCos < directionOuterCos.w) return vec3(0.0);
+        if (attenuationInnerCos.w > directionOuterCos.w)
+            cone = smoothstep(directionOuterCos.w, attenuationInnerCos.w, coneCos);
+    } else if (shadowTile >= 0) {
+        shadowTile += pointShadowFace(-toLight);
+    }
+    vec3 radiance = colorIntensity.rgb * colorIntensity.w * cone * localDistanceAttenuation(distance, range, attenuationInnerCos.xyz);
+    float shadow = localShadow(shadowTile, positionRange.xyz);
+    return (1.0 - shadow) * evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance);
+}
+
+#ifdef ENGINE_CLUSTERED_LIGHTS
+uvec2 fragmentLightSpan() {
+    // 两后端的场景附件都以左下角为引擎原点。深度取片元自身的正向视距，透明与不透明共用网格。
+    uvec3 dimensions = cluster.dimensionsCapacity.xyz;
+    uvec2 tile = min(uvec2(gl_FragCoord.xy) / cluster.viewportTileLightCount.z, dimensions.xy - 1u);
+    float depth = max(-(cluster.viewFromWorld * vec4(fs_in.FragPos, 1.0)).z, cluster.depthRange.x);
+    float logarithmicDepth = (log(depth) - cluster.depthRange.w) / cluster.depthRange.z;
+    uint slice = min(uint(max(logarithmicDepth, 0.0) * float(dimensions.z)), dimensions.z - 1u);
+    return clusterSpans.values[(slice * dimensions.y + tile.y) * dimensions.x + tile.x];
+}
+#endif
+
 void main() {
     float alpha = opacity * (hasDiffuseMap ? texture(diffuseMap, fs_in.TexCoords, materialMipBias).a : 1.0);
     if (alphaMode == 1 && alpha < alphaCutoff) discard;
@@ -178,34 +218,29 @@ void main() {
         color += (1.0 - shadow) * evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance);
     }
 
+#ifdef ENGINE_CLUSTERED_LIGHTS
+    uvec2 span = fragmentLightSpan();
+    for (uint i = 0u; i < span.y; ++i) {
+        LocalLightData entry = clusterLights.values[clusterIndices.values[span.x + i]];
+        color += evaluateLocalLight(albedo, metalness, roughnessValue, N, V, entry.positionRange, entry.colorIntensity,
+            entry.attenuationInnerCos, entry.directionOuterCos, entry.firstShadowTile, entry.kind != 0);
+    }
+#else
     int lightCount = clamp(pointLightCount, 0, point.length());
     for (int i = 0; i < lightCount; ++i) {
-        vec3 lightVector = point[i].position - fs_in.FragPos;
-        float distance = length(lightVector);
-        float range = max(point[i].range, 0.01);
-        if (distance > 0.001 && distance < range && point[i].intensity > 0.0) {
-            vec3 L = lightVector / distance;
-            vec3 coefficients = vec3(point[i].constant, point[i].linear, point[i].quadratic);
-            vec3 radiance = point[i].color * point[i].intensity * localDistanceAttenuation(distance, range, coefficients);
-            int firstTile = point[i].firstShadowTile;
-            float shadow = firstTile < 0 ? 0.0 : localShadow(firstTile + pointShadowFace(-lightVector), point[i].position);
-            color += (1.0 - shadow) * evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance);
-        }
+        Point_Light entry = point[i];
+        color += evaluateLocalLight(albedo, metalness, roughnessValue, N, V, vec4(entry.position, entry.range),
+            vec4(entry.color, entry.intensity), vec4(entry.constant, entry.linear, entry.quadratic, 0.0),
+            vec4(0.0), entry.firstShadowTile, false);
     }
     int spots = clamp(spotLightCount, 0, spot.length());
     for (int i = 0; i < spots; ++i) {
-        vec3 toLight = spot[i].position - fs_in.FragPos;
-        float distance = length(toLight);
-        float range = spot[i].range;
-        if (distance <= 0.001 || distance >= range || spot[i].intensity <= 0.0) continue;
-        vec3 L = toLight / distance;
-        float coneCos = dot(-L, spot[i].direction);
-        if (coneCos < spot[i].outerCos) continue;
-        float cone = spot[i].innerCos > spot[i].outerCos ? smoothstep(spot[i].outerCos, spot[i].innerCos, coneCos) : 1.0;
-        vec3 radiance = spot[i].color * spot[i].intensity * cone * localDistanceAttenuation(distance, range, spot[i].attenuation);
-        float shadow = localShadow(spot[i].shadowTile, spot[i].position);
-        color += (1.0 - shadow) * evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance);
+        Spot_Light entry = spot[i];
+        color += evaluateLocalLight(albedo, metalness, roughnessValue, N, V, vec4(entry.position, entry.range),
+            vec4(entry.color, entry.intensity), vec4(entry.attenuation, entry.innerCos),
+            vec4(entry.direction, entry.outerCos), entry.shadowTile, true);
     }
+#endif
 
     vec3 emissive = getEmissiveColor();
     color += emissive;

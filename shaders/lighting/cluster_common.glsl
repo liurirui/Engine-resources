@@ -1,22 +1,4 @@
-// 与 Renderer 的 LocalLightData 共享 std430 布局，位置与方向使用世界坐标。
-struct LocalLightData {
-    vec4 positionRange;
-    vec4 colorIntensity;
-    vec4 directionOuterCos;
-    vec4 attenuationInnerCos;
-    int kind;
-    int castShadows;
-    int firstShadowTile;
-    float outerHalfAngleDegrees;
-};
-
-layout(std430, binding = 0) readonly buffer ClusterParameters {
-    mat4 viewFromWorld;
-    vec4 projectionScaleOffset;
-    vec4 depthRange;
-    uvec4 viewportTileLightCount;
-    uvec4 dimensionsCapacity;
-} cluster;
+#include "cluster_data.glsl"
 
 uint totalClusters() {
     return cluster.dimensionsCapacity.x * cluster.dimensionsCapacity.y * cluster.dimensionsCapacity.z;
