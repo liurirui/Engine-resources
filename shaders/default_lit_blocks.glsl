@@ -7,8 +7,13 @@ layout(std140, binding = 0) uniform View {
     mat4 directionalCascadeClip[4];
     float directionalCascadeEnd[4];
     float directionalCascadeBlendStart[4];
+    float directionalCascadeDepthPerTexel[4];
     int directionalCascadeCount;
     bool visualizeDirectionalCascades;
+    int directionalShadowFilterRadius;
+    float directionalShadowConstantBias;
+    float directionalShadowSlopeBias;
+    float directionalShadowDepthPerTexel;
 };
 
 layout(std140, binding = 2) uniform Draw {

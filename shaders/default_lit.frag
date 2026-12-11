@@ -334,7 +334,22 @@ vec3 evaluateIBL(vec3 albedo, float metalness, float roughnessValue, float ao, v
 
     return (kD * diffuseIBL + specularIBL) * ao * iblIntensity;
 }
-float sampleDirectionalShadow(sampler2D depthMap, vec4 fragPosLightSpace, vec3 normal, vec2 tileOrigin, float tileScale) {
+vec2 directionalReceiverDepthGradient(mat4 clipFromWorld) {
+    vec3 x = vec3(clipFromWorld[0].x, clipFromWorld[1].x, clipFromWorld[2].x);
+    vec3 y = vec3(clipFromWorld[0].y, clipFromWorld[1].y, clipFromWorld[2].y);
+    vec3 z = vec3(clipFromWorld[0].z, clipFromWorld[1].z, clipFromWorld[2].z);
+    vec3 scale = vec3(length(x), length(y), length(z));
+    if (any(lessThanEqual(scale, vec3(0.0)))) return vec2(0.0);
+    vec3 surface = normalize(fs_in.Normal);
+    float zNormal = dot(surface, z / scale.z);
+    if (abs(zNormal) < .15) return vec2(0.0);
+    // 以接收面的插值顶点法线近似局部平面，换算各 XY 取样位移对应的深度增量。
+    vec2 slope = -vec2(dot(surface, x / scale.x), dot(surface, y / scale.y)) / zNormal;
+    return clamp(slope, vec2(-4.0), vec2(4.0)) * scale.z / scale.xy;
+}
+
+float sampleDirectionalShadow(sampler2D depthMap, vec4 fragPosLightSpace, mat4 clipFromWorld, vec3 normal,
+    vec2 tileOrigin, float tileScale, float depthPerTexel) {
     vec3 projCoords = fragPosLightSpace.xyz / fragPosLightSpace.w;
     projCoords = projCoords * 0.5 + 0.5;
 
@@ -343,30 +358,46 @@ float sampleDirectionalShadow(sampler2D depthMap, vec4 fragPosLightSpace, vec3 n
         return 0.0;
     }
 
-    // 方向光在整个场景中的入射方向相同。
-    vec3 lightDir = normalize(-light.direction);
-    float bias = max(0.005 * (1.0 - dot(normal, lightDir)), 0.0005);
+    // 以世界纹素为单位增加斜面余量。限制掠射角的斜率，避免偏置从接触边缘拉开阴影。
+    float cosine = clamp(dot(normal, normalize(-light.direction)), 0.0, 1.0);
+    float slope = min(sqrt(max(1.0 - cosine * cosine, 0.0)) / max(cosine, .1), 4.0);
+    float bias = depthPerTexel * (directionalShadowConstantBias + directionalShadowSlopeBias * slope);
     float shadow = 0.0;
-    vec2 texelSize = 1.0 / textureSize(depthMap, 0);
+    ivec2 extent = textureSize(depthMap, 0);
+    vec2 texelSize = 1.0 / vec2(extent);
     vec2 atlasUV = tileOrigin + projCoords.xy * tileScale;
-    for (int x = -1; x <= 1; ++x) {
-        for (int y = -1; y <= 1; ++y) {
-            vec2 tapUV = atlasUV + vec2(x, y) * texelSize;
-            // 每个瓦片独立滤波，防止相邻级联的深度影响当前边缘。
+    ivec2 tileFirst = ivec2(tileOrigin * vec2(extent));
+    ivec2 tileLast = tileFirst + ivec2(tileScale * vec2(extent)) - ivec2(1);
+    ivec2 centerTexel = clamp(ivec2(floor(atlasUV * vec2(extent))), tileFirst, tileLast);
+    int radius = clamp(directionalShadowFilterRadius, 0, 2);
+    vec2 depthGradient = directionalReceiverDepthGradient(clipFromWorld);
+    for (int x = -radius; x <= radius; ++x) {
+        for (int y = -radius; y <= radius; ++y) {
+            ivec2 tap = centerTexel + ivec2(x, y);
+            // 级联不跨瓦片。独立深度图之外的采样沿用无阴影边界。
             if (tileScale < 1.0) {
-                tapUV = clamp(tapUV, tileOrigin + .5 * texelSize, tileOrigin + tileScale - .5 * texelSize);
+                tap = clamp(tap, tileFirst, tileLast);
+            } else if (any(lessThan(tap, tileFirst)) || any(greaterThan(tap, tileLast))) {
+                continue;
             }
-            float pcfDepth = texture(depthMap, tapUV).r;
-            shadow += projCoords.z - bias > pcfDepth ? 1.0 : 0.0;
+            // 接收深度与被读深度必须对应同一纹素中心。越过裁剪面的采样按无遮挡计入核。
+            vec2 sampleCenter = (vec2(tap) + .5) * texelSize;
+            float receiverDepth = projCoords.z + dot(depthGradient, (sampleCenter - atlasUV) / tileScale);
+            if (receiverDepth < 0.0 || receiverDepth > 1.0) continue;
+            float storedDepth = texelFetch(depthMap, tap, 0).r;
+            shadow += receiverDepth - bias > storedDepth ? 1.0 : 0.0;
         }
     }
-    return shadow / 9.0;
+    int tapsAcross = 2 * radius + 1;
+    return shadow / float(tapsAcross * tapsAcross);
 }
 
 float sampleCascadeShadow(int index, vec3 normal) {
     vec2 tileOrigin = vec2(index % 2, index / 2) * .5;
-    vec4 clip = directionalCascadeClip[index] * vec4(fs_in.FragPos, 1.0);
-    return sampleDirectionalShadow(directionalCascadeAtlas, clip, normal, tileOrigin, .5);
+    mat4 clipFromWorld = directionalCascadeClip[index];
+    vec4 clip = clipFromWorld * vec4(fs_in.FragPos, 1.0);
+    return sampleDirectionalShadow(directionalCascadeAtlas, clip, clipFromWorld, normal,
+        tileOrigin, .5, directionalCascadeDepthPerTexel[index]);
 }
 
 int findDirectionalCascade(float distance) {
@@ -398,7 +429,8 @@ vec3 directionalCascadeColor() {
 
 float DirectionShadow(vec4 fragPosLightSpace, vec3 normal) {
     if (directionalCascadeCount < 2) {
-        return sampleDirectionalShadow(shadowMap, fragPosLightSpace, normal, vec2(0.0), 1.0);
+        return sampleDirectionalShadow(shadowMap, fragPosLightSpace, lightSpaceMatrix, normal,
+            vec2(0.0), 1.0, directionalShadowDepthPerTexel);
     }
 
     float distance = directionalReceiverDistance();
