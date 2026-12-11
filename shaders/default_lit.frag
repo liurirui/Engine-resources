@@ -9,6 +9,9 @@ layout (location = 0) out vec2 SurfaceVelocity;
 layout (location = 1) out vec4 VelocityValidity;
 #elif defined(ENGINE_NORMAL_ROUGHNESS)
 layout (location = 0) out vec4 SurfaceNormalRoughness;
+#elif defined(ENGINE_REFLECTION_TERMS)
+layout (location = 0) out vec4 SurfaceProbeSpecular;
+layout (location = 1) out vec4 SurfaceReflectionResponse;
 #else
 layout (location = 0) out vec4 SceneColor;
 layout (location = 1) out vec4 BloomColor;
@@ -77,7 +80,7 @@ uniform sampler2D localShadowAtlas;
 uniform samplerCube irradianceMap;
 uniform samplerCube prefilterMap;
 uniform sampler2D brdfLUT;
-#if !defined(ENGINE_RIGID_VELOCITY) && !defined(ENGINE_NORMAL_ROUGHNESS)
+#if !defined(ENGINE_RIGID_VELOCITY) && !defined(ENGINE_NORMAL_ROUGHNESS) && !defined(ENGINE_REFLECTION_TERMS)
 uniform sampler2D engineScreenSpaceAo;
 uniform bool hasEngineScreenSpaceAo;
 #endif
@@ -137,7 +140,12 @@ struct IndirectLighting {
     vec3 diffuse;
     vec3 specular;
 };
+struct EnvironmentSpecular {
+    vec3 probe;
+    vec3 response;
+};
 IndirectLighting evaluateIBL(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V);
+EnvironmentSpecular evaluateEnvironmentSpecular(vec3 fresnel, float roughnessValue, vec3 N, vec3 V);
 
 vec3 evaluateLocalLight(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V,
     vec4 positionRange, vec4 colorIntensity, vec4 attenuationInnerCos, vec4 directionOuterCos,
@@ -206,6 +214,15 @@ void main() {
     vec2 oct = N.xy / normalL1;
     if (N.z < 0.0) oct = (1.0 - abs(oct.yx)) * mix(vec2(-1.0), vec2(1.0), greaterThanEqual(oct, vec2(0.0)));
     SurfaceNormalRoughness = vec4(oct * 0.5 + 0.5, roughnessValue, 1.0);
+#elif defined(ENGINE_REFLECTION_TERMS)
+    vec3 V = normalize(viewPos - fs_in.FragPos);
+    vec3 f0 = getF0(getBaseColor(), getMetallic());
+    vec3 fresnel = FresnelSchlickRoughness(max(dot(N, V), 0.0), f0, roughnessValue);
+    EnvironmentSpecular specular = evaluateEnvironmentSpecular(fresnel, roughnessValue, N, V);
+    // 材质 AO 同时作用于已有探针照明和替换它的屏幕镜面光。
+    float scale = getAmbientOcclusion() * (hasIBL ? iblIntensity : 1.0);
+    SurfaceProbeSpecular = vec4(specular.probe * scale, 0.0);
+    SurfaceReflectionResponse = vec4(specular.response * scale, 0.0);
 #else
     if (alphaMode != 2) alpha = 1.0;
     if (visualizeDirectionalCascades) {
@@ -394,27 +411,24 @@ vec3 FresnelSchlickRoughness(float cosTheta, vec3 F0, float roughnessValue) {
     return F0 + (max(vec3(1.0 - roughnessValue), F0) - F0) * pow(clamp(1.0 - cosTheta, 0.0, 1.0), 5.0);
 }
 
-IndirectLighting evaluateIBL(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V) {
-    vec3 F0 = getF0(albedo, metalness);
-    float NdotV = max(dot(N, V), 0.0);
-    vec3 F = FresnelSchlickRoughness(NdotV, F0, roughnessValue);
-
-    vec3 kS = F;
-    vec3 kD = (vec3(1.0) - kS) * (1.0 - metalness);
-
-    vec3 irradiance = texture(irradianceMap, N).rgb;
-    vec3 diffuseIBL = irradiance * albedo;
-
+EnvironmentSpecular evaluateEnvironmentSpecular(vec3 fresnel, float roughnessValue, vec3 N, vec3 V) {
+    vec3 tint = hasReflectionMap ? texture(reflectionMap, fs_in.TexCoords, materialMipBias).rgb : vec3(1.0);
+    // 缺少探针与 BRDF 查找表时，使用同一 Fresnel 项估计已命中的镜面响应。
+    if (!hasIBL) return EnvironmentSpecular(vec3(0.0), tint * fresnel);
     vec3 R = reflect(-V, N);
     const float MAX_REFLECTION_LOD = 4.0;
-    vec3 prefilteredColor = textureLod(prefilterMap, R, roughnessValue * MAX_REFLECTION_LOD).rgb;
-    if (hasReflectionMap) {
-        prefilteredColor *= texture(reflectionMap, fs_in.TexCoords, materialMipBias).rgb;
-    }
-    vec2 brdf = texture(brdfLUT, vec2(NdotV, roughnessValue)).rg;
-    vec3 specularIBL = prefilteredColor * (F * brdf.x + brdf.y);
+    vec3 prefilteredColor = textureLod(prefilterMap, R, roughnessValue * MAX_REFLECTION_LOD).rgb * tint;
+    vec2 brdf = texture(brdfLUT, vec2(max(dot(N, V), 0.0), roughnessValue)).rg;
+    vec3 scale = fresnel * brdf.x + brdf.y;
+    return EnvironmentSpecular(prefilteredColor * scale, tint * scale);
+}
 
-    return IndirectLighting(kD * diffuseIBL, specularIBL);
+IndirectLighting evaluateIBL(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V) {
+    vec3 fresnel = FresnelSchlickRoughness(max(dot(N, V), 0.0), getF0(albedo, metalness), roughnessValue);
+    vec3 diffuseWeight = (vec3(1.0) - fresnel) * (1.0 - metalness);
+    vec3 diffuse = texture(irradianceMap, N).rgb * albedo;
+    EnvironmentSpecular specular = evaluateEnvironmentSpecular(fresnel, roughnessValue, N, V);
+    return IndirectLighting(diffuseWeight * diffuse, specular.probe);
 }
 vec2 directionalReceiverDepthGradient(mat4 clipFromWorld) {
     vec3 x = vec3(clipFromWorld[0].x, clipFromWorld[1].x, clipFromWorld[2].x);
