@@ -41,6 +41,20 @@ struct Point_Light {
 uniform Point_Light point[8];
 uniform int pointLightCount;
 
+struct Spot_Light {
+    vec3 position;
+    vec3 direction;
+    vec3 color;
+    vec3 attenuation;
+    float intensity;
+    float range;
+    float innerCos;
+    float outerCos;
+    int shadowTile;
+};
+uniform Spot_Light spot[8];
+uniform int spotLightCount;
+
 uniform sampler2D diffuseMap;
 uniform sampler2D normalMap;
 uniform sampler2D specularMap;
@@ -52,6 +66,7 @@ uniform sampler2D aoMap;
 uniform sampler2D emissiveMap;
 uniform sampler2D shadowMap;
 uniform sampler2D directionalCascadeAtlas;
+uniform sampler2D localShadowAtlas;
 uniform samplerCube irradianceMap;
 uniform samplerCube prefilterMap;
 uniform sampler2D brdfLUT;
@@ -97,6 +112,8 @@ vec3 getEmissiveColor();
 vec3 getF0(vec3 albedo, float metalness);
 float DirectionShadow(vec4 fragPosLightSpace, vec3 normal);
 vec3 directionalCascadeColor();
+float localShadow(int tile, vec3 lightPosition);
+float localDistanceAttenuation(float distance, float range, vec3 coefficients);
 vec3 evaluatePBRLight(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V, vec3 L, vec3 radiance);
 float DistributionGGX(vec3 N, vec3 H, float roughnessValue);
 float GeometrySchlickGGX(float NdotV, float roughnessValue);
@@ -166,12 +183,24 @@ void main() {
         float range = max(point[i].range, 0.01);
         if (distance > 0.001 && distance < range && point[i].intensity > 0.0) {
             vec3 L = lightVector / distance;
-            float attenuationDenom = max(point[i].constant + point[i].linear * distance + point[i].quadratic * distance * distance, 0.001);
-            float rangeFade = clamp(1.0 - pow(distance / range, 4.0), 0.0, 1.0);
-            rangeFade *= rangeFade;
-            vec3 radiance = point[i].color * point[i].intensity * rangeFade / attenuationDenom;
+            vec3 coefficients = vec3(point[i].constant, point[i].linear, point[i].quadratic);
+            vec3 radiance = point[i].color * point[i].intensity * localDistanceAttenuation(distance, range, coefficients);
             color += evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance);
         }
+    }
+    int spots = clamp(spotLightCount, 0, spot.length());
+    for (int i = 0; i < spots; ++i) {
+        vec3 toLight = spot[i].position - fs_in.FragPos;
+        float distance = length(toLight);
+        float range = spot[i].range;
+        if (distance <= 0.001 || distance >= range || spot[i].intensity <= 0.0) continue;
+        vec3 L = toLight / distance;
+        float coneCos = dot(-L, spot[i].direction);
+        if (coneCos < spot[i].outerCos) continue;
+        float cone = spot[i].innerCos > spot[i].outerCos ? smoothstep(spot[i].outerCos, spot[i].innerCos, coneCos) : 1.0;
+        vec3 radiance = spot[i].color * spot[i].intensity * cone * localDistanceAttenuation(distance, range, spot[i].attenuation);
+        float shadow = localShadow(spot[i].shadowTile, spot[i].position);
+        color += (1.0 - shadow) * evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance);
     }
 
     vec3 emissive = getEmissiveColor();
@@ -439,4 +468,55 @@ float DirectionShadow(vec4 fragPosLightSpace, vec3 normal) {
     float result = sampleCascadeShadow(index, normal);
     float blend = directionalCascadeWeight(index, distance);
     return blend > 0.0 ? mix(result, sampleCascadeShadow(index + 1, normal), blend) : result;
+}
+
+float localDistanceAttenuation(float distance, float range, vec3 coefficients) {
+    float attenuationDenom = max(coefficients.x + coefficients.y * distance + coefficients.z * distance * distance, 0.001);
+    float fade = clamp(1.0 - pow(distance / range, 4.0), 0.0, 1.0);
+    return fade * fade / attenuationDenom;
+}
+
+float localShadow(int tile, vec3 lightPosition) {
+    if (!receiveLocalShadows || tile < 0 || tile >= localShadowClip.length() || localShadowColumns <= 0) return 0.0;
+    mat4 clipFromWorld = localShadowClip[tile];
+    vec4 clip = clipFromWorld * vec4(fs_in.FragPos, 1.0);
+    if (clip.w <= 0.0) return 0.0;
+    vec3 projected = clip.xyz / clip.w * .5 + .5;
+    if (any(lessThan(projected, vec3(0.0))) || any(greaterThan(projected, vec3(1.0)))) return 0.0;
+
+    ivec2 size = textureSize(localShadowAtlas, 0) / localShadowColumns;
+    ivec2 first = ivec2(tile % localShadowColumns, tile / localShadowColumns) * size;
+    ivec2 last = first + size - ivec2(1);
+    ivec2 center = clamp(first + ivec2(floor(projected.xy * vec2(size))), first, last);
+    vec3 clipX = vec3(clipFromWorld[0].x, clipFromWorld[1].x, clipFromWorld[2].x);
+    vec3 clipY = vec3(clipFromWorld[0].y, clipFromWorld[1].y, clipFromWorld[2].y);
+    vec2 focal = vec2(length(clipX), length(clipY));
+    float depthScale = localShadowDepthScale[tile];
+    if (any(lessThanEqual(focal, vec2(0.0))) || depthScale <= 0.0) return 0.0;
+    vec3 surface = normalize(fs_in.Normal);
+    vec3 fromLight = fs_in.FragPos - lightPosition;
+    float planeDistance = dot(surface, fromLight);
+    vec2 depthGradient = vec2(0.0);
+    if (abs(planeDistance) > .05 * length(fromLight)) {
+        // 透视深度为 A-B/视距。平面与各纹素射线相交后，倒数视距随瓦片 UV 线性变化。
+        depthGradient = -2.0 * depthScale / planeDistance *
+            vec2(dot(surface, clipX), dot(surface, clipY)) / (focal * focal);
+    }
+    // 将四分之一纹素从光源视空间换算成比较深度。透视深度的导数为 B/视距²。
+    vec2 samplesPerViewUnit = vec2(size) * focal;
+    float viewBias = .5 * clip.w / min(samplesPerViewUnit.x, samplesPerViewUnit.y);
+    float bias = depthScale * viewBias / (clip.w * clip.w);
+    float occluded = 0.0;
+    for (int y = -1; y <= 1; ++y) {
+        for (int x = -1; x <= 1; ++x) {
+            // 局部光只在分配到的瓦片采样，预算不足的光源仍由前向光照处理。
+            ivec2 tap = clamp(center + ivec2(x, y), first, last);
+            vec2 sampleCenter = (vec2(tap - first) + .5) / vec2(size);
+            float receiverDepth = projected.z + dot(depthGradient, sampleCenter - projected.xy);
+            if (receiverDepth < 0.0 || receiverDepth > 1.0) continue;
+            float storedDepth = texelFetch(localShadowAtlas, tap, 0).r;
+            occluded += receiverDepth - bias > storedDepth ? 1.0 : 0.0;
+        }
+    }
+    return occluded / 9.0;
 }

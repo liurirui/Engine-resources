@@ -14,11 +14,15 @@ layout(std140, binding = 0) uniform View {
     float directionalShadowConstantBias;
     float directionalShadowSlopeBias;
     float directionalShadowDepthPerTexel;
+    mat4 localShadowClip[16];
+    float localShadowDepthScale[16];
+    int localShadowColumns;
 };
 
 layout(std140, binding = 2) uniform Draw {
     mat4 model;
     bool receiveShadows;
+    bool receiveLocalShadows;
 #ifdef ENGINE_RIGID_VELOCITY
     mat4 stableClipFromWorld;
     mat4 previousClipFromLocal;
