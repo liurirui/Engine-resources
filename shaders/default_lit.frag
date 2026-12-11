@@ -1,8 +1,8 @@
-#version 330 core
+#version 420 core
+#include "default_lit_blocks.glsl"
 #ifdef ENGINE_RIGID_VELOCITY
 layout (location = 0) out vec2 SurfaceVelocity;
 layout (location = 1) out vec4 VelocityValidity;
-uniform bool hasPreviousPose;
 #elif defined(ENGINE_NORMAL_ROUGHNESS)
 layout (location = 0) out vec4 SurfaceNormalRoughness;
 #else
@@ -41,9 +41,6 @@ struct Point_Light {
 uniform Point_Light point[8];
 uniform int pointLightCount;
 
-uniform vec3 viewPos;
-uniform mat4 lightSpaceMatrix;
-
 uniform sampler2D diffuseMap;
 uniform sampler2D normalMap;
 uniform sampler2D specularMap;
@@ -58,34 +55,34 @@ uniform samplerCube irradianceMap;
 uniform samplerCube prefilterMap;
 uniform sampler2D brdfLUT;
 
-uniform bool hasDiffuseMap;
-uniform bool hasNormalMap;
-uniform bool hasSpecularMap;
-uniform bool hasReflectionMap;
-uniform bool hasMetallicMap;
-uniform bool hasRoughnessMap;
-uniform bool hasMetallicRoughnessMap;
-uniform bool hasAoMap;
-uniform bool hasEmissiveMap;
-uniform bool receiveShadows;
-
-uniform bool usesSpecularGlossinessWorkflow;
 uniform bool hasIBL;
-
-uniform vec3 ambientColor;
-uniform vec3 diffuseColor;
-uniform vec3 specularColor;
-uniform vec3 emissiveColor;
-uniform float metallic;
-uniform float roughness;
-uniform float opacity;
-uniform int alphaMode;
-uniform float alphaCutoff;
-uniform float materialMipBias;
-uniform float normalScale;
-uniform float occlusionStrength;
-uniform bool doubleSided;
 uniform float iblIntensity;
+
+layout(std140, binding = 1) uniform Material {
+    vec3 ambientColor;
+    vec3 diffuseColor;
+    vec3 specularColor;
+    vec3 emissiveColor;
+    float metallic;
+    float roughness;
+    float opacity;
+    int alphaMode;
+    float alphaCutoff;
+    float materialMipBias;
+    float normalScale;
+    float occlusionStrength;
+    bool doubleSided;
+    bool usesSpecularGlossinessWorkflow;
+    bool hasDiffuseMap;
+    bool hasNormalMap;
+    bool hasSpecularMap;
+    bool hasReflectionMap;
+    bool hasMetallicMap;
+    bool hasRoughnessMap;
+    bool hasMetallicRoughnessMap;
+    bool hasAoMap;
+    bool hasEmissiveMap;
+};
 
 const float PI = 3.14159265359;
 

@@ -1,0 +1,17 @@
+// 两个着色阶段共用同一布局。速度变体的逐物数据包含前一帧姿态。
+layout(std140, binding = 0) uniform View {
+    mat4 view;
+    mat4 projection;
+    mat4 lightSpaceMatrix;
+    vec3 viewPos;
+};
+
+layout(std140, binding = 2) uniform Draw {
+    mat4 model;
+    bool receiveShadows;
+#ifdef ENGINE_RIGID_VELOCITY
+    mat4 stableClipFromWorld;
+    mat4 previousClipFromLocal;
+    bool hasPreviousPose;
+#endif
+};
