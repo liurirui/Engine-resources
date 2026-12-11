@@ -1,0 +1,29 @@
+#version 430 core
+
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(rgba32f, binding = 0) readonly uniform image2D previousLevel;
+layout(rgba32f, binding = 1) writeonly uniform image2D currentLevel;
+
+void main() {
+    ivec2 coordinate = ivec2(gl_GlobalInvocationID.xy);
+    ivec2 extent = imageSize(currentLevel);
+    if (any(greaterThanEqual(coordinate, extent))) return;
+
+    ivec2 sourceExtent = imageSize(previousLevel);
+    ivec2 first = coordinate * 2;
+    ivec2 end = min(first + 2, sourceExtent);
+    // mip 尺寸向下取整，最末格吸收奇数尺寸的最后一行或列，保留边缘表面。
+    if (coordinate.x == extent.x - 1) end.x = sourceExtent.x;
+    if (coordinate.y == extent.y - 1) end.y = sourceExtent.y;
+
+    vec2 bounds = vec2(0.0);
+    for (int y = first.y; y < end.y; ++y) {
+        for (int x = first.x; x < end.x; ++x) {
+            vec2 tap = imageLoad(previousLevel, ivec2(x, y)).rg;
+            if (tap.x <= 0.0) continue;
+            bounds.x = bounds.x > 0.0 ? min(bounds.x, tap.x) : tap.x;
+            bounds.y = max(bounds.y, tap.y);
+        }
+    }
+    imageStore(currentLevel, coordinate, vec4(bounds, 0.0, 0.0));
+}
