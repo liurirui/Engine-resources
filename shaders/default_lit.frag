@@ -51,6 +51,7 @@ uniform sampler2D metallicRoughnessMap;
 uniform sampler2D aoMap;
 uniform sampler2D emissiveMap;
 uniform sampler2D shadowMap;
+uniform sampler2D directionalCascadeAtlas;
 uniform samplerCube irradianceMap;
 uniform samplerCube prefilterMap;
 uniform sampler2D brdfLUT;
@@ -95,6 +96,7 @@ vec3 getEmissiveColor();
 
 vec3 getF0(vec3 albedo, float metalness);
 float DirectionShadow(vec4 fragPosLightSpace, vec3 normal);
+vec3 directionalCascadeColor();
 vec3 evaluatePBRLight(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V, vec3 L, vec3 radiance);
 float DistributionGGX(vec3 N, vec3 H, float roughnessValue);
 float GeometrySchlickGGX(float NdotV, float roughnessValue);
@@ -138,6 +140,11 @@ void main() {
     SurfaceNormalRoughness = vec4(oct * 0.5 + 0.5, roughnessValue, 1.0);
 #else
     if (alphaMode != 2) alpha = 1.0;
+    if (visualizeDirectionalCascades) {
+        SceneColor = vec4(directionalCascadeColor(), alpha);
+        BloomColor = vec4(0.0, 0.0, 0.0, alpha);
+        return;
+    }
     vec3 albedo = getBaseColor();
     vec3 V = normalize(viewPos - fs_in.FragPos);
     float metalness = getMetallic();
@@ -327,11 +334,12 @@ vec3 evaluateIBL(vec3 albedo, float metalness, float roughnessValue, float ao, v
 
     return (kD * diffuseIBL + specularIBL) * ao * iblIntensity;
 }
-float DirectionShadow(vec4 fragPosLightSpace, vec3 normal) {
+float sampleDirectionalShadow(sampler2D depthMap, vec4 fragPosLightSpace, vec3 normal, vec2 tileOrigin, float tileScale) {
     vec3 projCoords = fragPosLightSpace.xyz / fragPosLightSpace.w;
     projCoords = projCoords * 0.5 + 0.5;
 
-    if (projCoords.z > 1.0 || projCoords.x < 0.0 || projCoords.x > 1.0 || projCoords.y < 0.0 || projCoords.y > 1.0) {
+    if (projCoords.z < 0.0 || projCoords.z > 1.0 || any(lessThan(projCoords.xy, vec2(0.0))) ||
+        any(greaterThan(projCoords.xy, vec2(1.0)))) {
         return 0.0;
     }
 
@@ -339,12 +347,64 @@ float DirectionShadow(vec4 fragPosLightSpace, vec3 normal) {
     vec3 lightDir = normalize(-light.direction);
     float bias = max(0.005 * (1.0 - dot(normal, lightDir)), 0.0005);
     float shadow = 0.0;
-    vec2 texelSize = 1.0 / textureSize(shadowMap, 0);
+    vec2 texelSize = 1.0 / textureSize(depthMap, 0);
+    vec2 atlasUV = tileOrigin + projCoords.xy * tileScale;
     for (int x = -1; x <= 1; ++x) {
         for (int y = -1; y <= 1; ++y) {
-            float pcfDepth = texture(shadowMap, projCoords.xy + vec2(x, y) * texelSize).r;
+            vec2 tapUV = atlasUV + vec2(x, y) * texelSize;
+            // 每个瓦片独立滤波，防止相邻级联的深度影响当前边缘。
+            if (tileScale < 1.0) {
+                tapUV = clamp(tapUV, tileOrigin + .5 * texelSize, tileOrigin + tileScale - .5 * texelSize);
+            }
+            float pcfDepth = texture(depthMap, tapUV).r;
             shadow += projCoords.z - bias > pcfDepth ? 1.0 : 0.0;
         }
     }
     return shadow / 9.0;
+}
+
+float sampleCascadeShadow(int index, vec3 normal) {
+    vec2 tileOrigin = vec2(index % 2, index / 2) * .5;
+    vec4 clip = directionalCascadeClip[index] * vec4(fs_in.FragPos, 1.0);
+    return sampleDirectionalShadow(directionalCascadeAtlas, clip, normal, tileOrigin, .5);
+}
+
+int findDirectionalCascade(float distance) {
+    for (int index = 0; index < directionalCascadeCount; ++index) {
+        if (distance <= directionalCascadeEnd[index]) return index;
+    }
+    return -1;
+}
+
+float directionalCascadeWeight(int index, float distance) {
+    if (index + 1 >= directionalCascadeCount) return 0.0;
+    float endDistance = directionalCascadeEnd[index];
+    float blendStart = directionalCascadeBlendStart[index];
+    return endDistance > blendStart ? smoothstep(blendStart, endDistance, distance) : 0.0;
+}
+
+float directionalReceiverDistance() {
+    return -(view * vec4(fs_in.FragPos, 1.0)).z;
+}
+
+vec3 directionalCascadeColor() {
+    const vec3 colors[4] = vec3[4](vec3(.9, .15, .15), vec3(.15, .9, .15), vec3(.15, .15, .9), vec3(.9, .75, .15));
+    float distance = directionalReceiverDistance();
+    int index = findDirectionalCascade(distance);
+    if (index < 0) return vec3(.1);
+    float blend = directionalCascadeWeight(index, distance);
+    return blend > 0.0 ? mix(colors[index], colors[index + 1], blend) : colors[index];
+}
+
+float DirectionShadow(vec4 fragPosLightSpace, vec3 normal) {
+    if (directionalCascadeCount < 2) {
+        return sampleDirectionalShadow(shadowMap, fragPosLightSpace, normal, vec2(0.0), 1.0);
+    }
+
+    float distance = directionalReceiverDistance();
+    int index = findDirectionalCascade(distance);
+    if (index < 0) return 0.0;
+    float result = sampleCascadeShadow(index, normal);
+    float blend = directionalCascadeWeight(index, distance);
+    return blend > 0.0 ? mix(result, sampleCascadeShadow(index + 1, normal), blend) : result;
 }

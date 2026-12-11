@@ -4,6 +4,11 @@ layout(std140, binding = 0) uniform View {
     mat4 projection;
     mat4 lightSpaceMatrix;
     vec3 viewPos;
+    mat4 directionalCascadeClip[4];
+    float directionalCascadeEnd[4];
+    float directionalCascadeBlendStart[4];
+    int directionalCascadeCount;
+    bool visualizeDirectionalCascades;
 };
 
 layout(std140, binding = 2) uniform Draw {
