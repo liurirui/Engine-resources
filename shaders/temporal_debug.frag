@@ -11,25 +11,32 @@ uniform sampler2D secondInput;
 uniform sampler2D thirdInput;
 uniform sampler2D fourthInput;
 
+ivec2 pixelAt(vec2 uv, ivec2 size)
+{
+    return clamp(ivec2(floor(uv * vec2(size))), ivec2(0), size - 1);
+}
+
 void main()
 {
     ivec2 size = textureSize(firstInput, 0);
-    ivec2 stable = clamp(ivec2(TexCoords * vec2(size)), ivec2(0), size - 1);
-    ivec2 raster = clamp(ivec2((TexCoords + jitterUV) * vec2(size)), ivec2(0), size - 1);
+    ivec2 stable = pixelAt(TexCoords, size);
+    // 诊断按显示像素绘制；历史判断仍从选中的稳定纹素中心出发。
+    vec2 stableUV = (vec2(stable) + 0.5) / vec2(size);
     vec4 first = texelFetch(firstInput, stable, 0);
     vec3 rgb = vec3(0.0);
     if (mode == 1 || mode == 3) {
         if ((available & 1) != 0) rgb = 1.0 - exp(-max(first.rgb, vec3(0.0)) * exposure);
     } else if (mode == 2 && (available & 1) != 0) {
-        vec4 motion = texelFetch(firstInput, raster, 0);
+        vec4 motion = texelFetch(firstInput, pixelAt(stableUV + jitterUV, size), 0);
         if (motion.b > 0.0) rgb = vec3(clamp(0.5 + motion.rg * vec2(size) / 16.0, 0.0, 1.0), 0.5);
     } else if (mode == 4) {
         // 蓝：没有前帧；紫：阶段不可用；黑：背景；黄：无运动；橙：当前分层；红：越界；青：前深度拒绝；绿：接受。
         if (hasPrevious == 0) rgb = vec3(0, 0, 1);
         else if (available != 15) rgb = vec3(1, 0, 1);
         else if (first.a > 0.0) {
-            vec4 motion = texelFetch(secondInput, raster, 0);
-            vec2 uv = TexCoords - motion.rg;
+            ivec2 motionSize = textureSize(secondInput, 0);
+            vec4 motion = texelFetch(secondInput, pixelAt(stableUV + jitterUV, motionSize), 0);
+            vec2 uv = stableUV - motion.rg;
             if (motion.b <= 0.0) rgb = vec3(1, 1, 0);
             else if (abs(first.a - motion.a) > 0.01 + 0.01 * first.a) rgb = vec3(1, 0.5, 0);
             else if (any(lessThan(uv, vec2(0))) || any(greaterThanEqual(uv, vec2(1)))) rgb = vec3(1, 0, 0);
