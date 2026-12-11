@@ -4,6 +4,7 @@ out vec4 FragColor;
 in vec2 TexCoords;
 uniform sampler2D screenTexture;
 uniform vec2 pixelSize;
+uniform int fxaaLowQuality;
 
 float perceptualLuma(vec3 rgb)
 {
@@ -29,7 +30,11 @@ void main()
     float darkest = min(center, min(min(west, east), min(south, north)));
     float brightest = max(center, max(max(west, east), max(south, north)));
     float contrast = brightest - darkest;
-    if (contrast < max(1.0 / 32.0, brightest / 8.0)) {
+    // 低档忽略较弱的亮度跳变、缩短端点搜索，并减少细线的亚像素混合。
+    bool lowQuality = fxaaLowQuality != 0;
+    float absoluteThreshold = lowQuality ? 1.0 / 16.0 : 1.0 / 32.0;
+    float relativeThreshold = lowQuality ? 1.0 / 6.0 : 1.0 / 8.0;
+    if (contrast < max(absoluteThreshold, brightest * relativeThreshold)) {
         FragColor = centerColor;
         return;
     }
@@ -60,7 +65,8 @@ void main()
     float positiveDistance = 0.0;
     float negativeDelta = 0.0;
     float positiveDelta = 0.0;
-    for (int step = 1; step <= 8; ++step) {
+    int searchSteps = lowQuality ? 4 : 8;
+    for (int step = 1; step <= searchSteps; ++step) {
         if (!foundNegative) {
             negativeDistance = float(step);
             negativeDelta = lumaAt(edgeCenter - along * negativeDistance) - edgeLuma;
@@ -85,6 +91,7 @@ void main()
     float neighborhood = (2.0 * (north + south + west + east)
         + northwest + northeast + southwest + southeast) / 12.0;
     float subpixel = smoothstep(0.0, 1.0, abs(neighborhood - center) / contrast);
-    float offset = max(edgeOffset, 0.75 * subpixel * subpixel);
+    float subpixelStrength = lowQuality ? 0.5 : 0.75;
+    float offset = max(edgeOffset, subpixelStrength * subpixel * subpixel);
     FragColor = vec4(texture(screenTexture, TexCoords + offset * across).rgb, centerColor.a);
 }
