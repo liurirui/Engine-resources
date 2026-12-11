@@ -128,7 +128,12 @@ float GeometrySchlickGGX(float NdotV, float roughnessValue);
 float GeometrySmith(vec3 N, vec3 V, vec3 L, float roughnessValue);
 vec3 FresnelSchlick(float cosTheta, vec3 F0);
 vec3 FresnelSchlickRoughness(float cosTheta, vec3 F0, float roughnessValue);
-vec3 evaluateIBL(vec3 albedo, float metalness, float roughnessValue, float ao, vec3 N, vec3 V);
+
+struct IndirectLighting {
+    vec3 diffuse;
+    vec3 specular;
+};
+IndirectLighting evaluateIBL(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V);
 
 vec3 evaluateLocalLight(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V,
     vec4 positionRange, vec4 colorIntensity, vec4 attenuationInnerCos, vec4 directionOuterCos,
@@ -209,42 +214,46 @@ void main() {
     float metalness = getMetallic();
     float ao = getAmbientOcclusion();
 
-    vec3 color = hasIBL ? evaluateIBL(albedo, metalness, roughnessValue, ao, N, V) : ambientColor * albedo * ao;
+    IndirectLighting indirect = hasIBL ? evaluateIBL(albedo, metalness, roughnessValue, N, V)
+        : IndirectLighting(ambientColor * albedo, vec3(0.0));
+    // 材质 AO 继续作用于两项环境光照。分出的漫反射与镜面项可独立参与屏幕空间合成。
+    vec3 indirectColor = (indirect.diffuse + indirect.specular) * ao;
+    if (hasIBL) indirectColor *= iblIntensity;
+    vec3 directColor = vec3(0.0);
 
     if (light.intensity > 0.0) {
         vec3 L = normalize(-light.direction);
         vec3 radiance = light.color * light.intensity;
         float shadow = receiveShadows ? DirectionShadow(fs_in.FragPosLightSpace, N) : 0.0;
-        color += (1.0 - shadow) * evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance);
+        directColor += (1.0 - shadow) * evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance);
     }
 
 #ifdef ENGINE_CLUSTERED_LIGHTS
     uvec2 span = fragmentLightSpan();
     for (uint i = 0u; i < span.y; ++i) {
         LocalLightData entry = clusterLights.values[clusterIndices.values[span.x + i]];
-        color += evaluateLocalLight(albedo, metalness, roughnessValue, N, V, entry.positionRange, entry.colorIntensity,
+        directColor += evaluateLocalLight(albedo, metalness, roughnessValue, N, V, entry.positionRange, entry.colorIntensity,
             entry.attenuationInnerCos, entry.directionOuterCos, entry.firstShadowTile, entry.kind != 0);
     }
 #else
     int lightCount = clamp(pointLightCount, 0, point.length());
     for (int i = 0; i < lightCount; ++i) {
         Point_Light entry = point[i];
-        color += evaluateLocalLight(albedo, metalness, roughnessValue, N, V, vec4(entry.position, entry.range),
+        directColor += evaluateLocalLight(albedo, metalness, roughnessValue, N, V, vec4(entry.position, entry.range),
             vec4(entry.color, entry.intensity), vec4(entry.constant, entry.linear, entry.quadratic, 0.0),
             vec4(0.0), entry.firstShadowTile, false);
     }
     int spots = clamp(spotLightCount, 0, spot.length());
     for (int i = 0; i < spots; ++i) {
         Spot_Light entry = spot[i];
-        color += evaluateLocalLight(albedo, metalness, roughnessValue, N, V, vec4(entry.position, entry.range),
+        directColor += evaluateLocalLight(albedo, metalness, roughnessValue, N, V, vec4(entry.position, entry.range),
             vec4(entry.color, entry.intensity), vec4(entry.attenuation, entry.innerCos),
             vec4(entry.direction, entry.outerCos), entry.shadowTile, true);
     }
 #endif
 
     vec3 emissive = getEmissiveColor();
-    color += emissive;
-    SceneColor = vec4(color, alpha);
+    SceneColor = vec4(indirectColor + directColor + emissive, alpha);
     BloomColor = vec4(emissive, alpha);
 #endif
 #endif
@@ -380,7 +389,7 @@ vec3 FresnelSchlickRoughness(float cosTheta, vec3 F0, float roughnessValue) {
     return F0 + (max(vec3(1.0 - roughnessValue), F0) - F0) * pow(clamp(1.0 - cosTheta, 0.0, 1.0), 5.0);
 }
 
-vec3 evaluateIBL(vec3 albedo, float metalness, float roughnessValue, float ao, vec3 N, vec3 V) {
+IndirectLighting evaluateIBL(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V) {
     vec3 F0 = getF0(albedo, metalness);
     float NdotV = max(dot(N, V), 0.0);
     vec3 F = FresnelSchlickRoughness(NdotV, F0, roughnessValue);
@@ -400,7 +409,7 @@ vec3 evaluateIBL(vec3 albedo, float metalness, float roughnessValue, float ao, v
     vec2 brdf = texture(brdfLUT, vec2(NdotV, roughnessValue)).rg;
     vec3 specularIBL = prefilteredColor * (F * brdf.x + brdf.y);
 
-    return (kD * diffuseIBL + specularIBL) * ao * iblIntensity;
+    return IndirectLighting(kD * diffuseIBL, specularIBL);
 }
 vec2 directionalReceiverDepthGradient(mat4 clipFromWorld) {
     vec3 x = vec3(clipFromWorld[0].x, clipFromWorld[1].x, clipFromWorld[2].x);
