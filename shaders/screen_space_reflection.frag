@@ -1,31 +1,41 @@
 #version 430 core
 
+#include "screen_space_reflection_surface.glsl"
+
+#ifdef ENGINE_SSR_COUNT_TILE
+
+layout(location = 0) out vec4 tileCounts;
+uniform sampler2D trace;
+
+void main() {
+    ivec2 extent = textureSize(trace, 0);
+    ivec2 first = ivec2(gl_FragCoord.xy) * ENGINE_SSR_COUNT_TILE;
+    ivec2 last = min(first + ENGINE_SSR_COUNT_TILE, extent);
+    uvec2 counts = uvec2(0u);
+    for (int y = first.y; y < last.y; ++y) {
+        for (int x = first.x; x < last.x; ++x) {
+            ivec2 pixel = ivec2(x, y);
+            vec3 point, normal, incident;
+            float roughness;
+            if (!reflectionSurface(vec2(pixel) + .5, extent, point, normal, incident, roughness)) continue;
+            if (texelFetch(trace, pixel, 0).a > 0.0) ++counts.x;
+            else ++counts.y;
+        }
+    }
+    // 单瓦片最多 256 项，两个整数可无损存进浮点附件。
+    tileCounts = vec4(vec2(counts), 0.0, 0.0);
+}
+
+#else
+
 layout(location = 0) out vec4 reflectedRadiance;
-uniform sampler2D sceneDepthHierarchy;
-uniform sampler2D normalRoughness;
 uniform sampler2D opaqueRadiance;
 uniform mat4 projection;
-uniform mat4 inverseProjection;
-uniform mat4 view;
 uniform float nearPlane;
 uniform float maxDistance;
 uniform float thickness;
-uniform float roughnessLimit;
 
 const int MAX_TRACE_LEVEL = 4;
-
-vec3 viewPosition(vec2 pixel, float distance, ivec2 extent) {
-    vec2 ndc = pixel / vec2(extent) * 2.0 - 1.0;
-    vec4 ray = inverseProjection * vec4(ndc, -1.0, 1.0);
-    return ray.xyz * (distance / -ray.z);
-}
-
-vec3 viewNormal(vec2 encoded) {
-    vec2 oct = encoded * 2.0 - 1.0;
-    vec3 normal = vec3(oct, 1.0 - abs(oct.x) - abs(oct.y));
-    if (normal.z < 0.0) normal.xy += normal.z * mix(vec2(-1.0), vec2(1.0), greaterThanEqual(oct, vec2(0.0)));
-    return normalize(mat3(view) * normal);
-}
 
 vec2 projectPixel(vec3 point, ivec2 extent) {
     vec4 clip = projection * vec4(point, 1.0);
@@ -78,13 +88,9 @@ void main() {
     reflectedRadiance = vec4(0.0);
     ivec2 extent = textureSize(sceneDepthHierarchy, 0);
     vec2 pixel = gl_FragCoord.xy;
-    vec4 surface = texelFetch(normalRoughness, ivec2(pixel), 0);
-    float depth = texelFetch(sceneDepthHierarchy, ivec2(pixel), 0).r;
-    if (surface.a < .5 || depth <= 0.0 || surface.b >= roughnessLimit) return;
-    vec3 normal = viewNormal(surface.rg);
-    vec3 point = viewPosition(pixel, depth, extent);
-    vec3 incident = normalize(point);
-    if (dot(normal, -incident) <= 0.0) return;
+    vec3 point, normal, incident;
+    float roughness;
+    if (!reflectionSurface(pixel, extent, point, normal, incident, roughness)) return;
     vec3 direction = reflect(incident, normal);
     vec3 start = point + normal * .015 + direction * .025;
     float distanceLimit = maxDistance;
@@ -139,16 +145,16 @@ void main() {
             float mismatch = abs(rayDepth(inverseDepth, crossing) - depthBounds.r);
             if (length(hit - pixel) > 1.5 && mismatch < thickness) {
                 vec4 hitSurface = texelFetch(normalRoughness, cell, 0);
-                if (hitSurface.a >= .5 && dot(viewNormal(hitSurface.rg), -direction) > .015) {
+                if (hitSurface.a >= .5 && dot(reflectionViewNormal(hitSurface.rg), -direction) > .015) {
                     vec2 uv = (vec2(cell) + .5) / vec2(extent);
                     vec2 edge = min(uv, 1.0 - uv);
-                    float distance = length(viewPosition(hit, depthBounds.r, extent) - point);
+                    float distance = length(reflectionViewPosition(hit, depthBounds.r, extent) - point);
                     float confidence = smoothstep(0.0, .08, min(edge.x, edge.y)) *
                         (1.0 - smoothstep(.55, 1.0, distance / maxDistance)) *
                         (1.0 - smoothstep(.35, 1.0, mismatch / thickness)) *
-                        (1.0 - smoothstep(.75 * roughnessLimit, roughnessLimit, surface.b));
+                        (1.0 - smoothstep(.75 * roughnessLimit, roughnessLimit, roughness));
                     if (confidence <= 0.0) return;
-                    reflectedRadiance = vec4(filteredRadiance(uv, surface.b), confidence);
+                    reflectedRadiance = vec4(filteredRadiance(uv, roughness), confidence);
                     return;
                 }
             }
@@ -156,3 +162,5 @@ void main() {
         begin = finish + epsilon;
     }
 }
+
+#endif

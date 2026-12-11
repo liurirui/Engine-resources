@@ -1,0 +1,33 @@
+#version 430 core
+
+layout(local_size_x = 64) in;
+layout(std430, binding = 0) writeonly buffer PixelTotals {
+    uvec4 totals;
+};
+layout(rgba32f, binding = 1) readonly uniform image2D tileCounts;
+
+shared uint hitPixels;
+shared uint missedPixels;
+
+void main() {
+    uint lane = gl_LocalInvocationIndex;
+    if (lane == 0u) {
+        hitPixels = 0u;
+        missedPixels = 0u;
+    }
+    barrier();
+
+    ivec2 extent = imageSize(tileCounts);
+    uint tileCount = uint(extent.x) * uint(extent.y);
+    uint stride = gl_WorkGroupSize.x * gl_WorkGroupSize.y * gl_WorkGroupSize.z;
+    uvec2 sum = uvec2(0u);
+    // 一组线程处理全部瓦片，每个线程仅合计自己负责的瓦片，再归并到工作组。
+    for (uint index = lane; index < tileCount; index += stride) {
+        ivec2 tile = ivec2(index % uint(extent.x), index / uint(extent.x));
+        sum += uvec2(imageLoad(tileCounts, tile).rg);
+    }
+    atomicAdd(hitPixels, sum.x);
+    atomicAdd(missedPixels, sum.y);
+    barrier();
+    if (lane == 0u) totals = uvec4(hitPixels, missedPixels, 0u, 0u);
+}
