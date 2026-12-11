@@ -10,6 +10,7 @@ uniform float waveAmplitude;    // 径向向量的无量纲缩放振幅
 uniform float waveFrequency;    // 空间角频率，单位为弧度/UV 距离单位
 uniform float waveSpeed;        // 时间角频率，单位为弧度/秒
 uniform int pixelRipple;
+uniform vec2 sceneExtent;
 uniform float amplitudePx;
 uniform float wavelengthPx;
 uniform float radiusPx;
@@ -17,7 +18,7 @@ uniform float frontPx;
 uniform float phasePx;
 
 vec2 displacedPixelUV(vec2 uv) {
-    vec2 extent = vec2(textureSize(sceneTexture, 0));
+    vec2 extent = sceneExtent;
     vec2 offsetPx = (uv - rippleCenter) * extent;
     float distancePx = length(offsetPx);
     if (amplitudePx == 0.0 || distancePx >= radiusPx || distancePx > frontPx) return uv;

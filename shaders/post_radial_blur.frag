@@ -7,12 +7,13 @@ uniform sampler2D sceneTexture;
 uniform vec2 center;
 uniform float strength;
 uniform int pixelTaps;
+uniform vec2 sceneExtent;
 uniform vec2 radiusRangePx;
 uniform float maxLengthPx;
 uniform float sourceWeight;
 
 vec3 pixelRadial(vec3 source) {
-    vec2 extent = vec2(textureSize(sceneTexture, 0));
+    vec2 extent = sceneExtent;
     vec2 toCenterPx = (center - TexCoords) * extent;
     float radius = length(toCenterPx);
     if (radius <= radiusRangePx.x || strength == 0.0 || maxLengthPx == 0.0 || sourceWeight == 1.0)

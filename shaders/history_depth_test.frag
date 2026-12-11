@@ -16,7 +16,8 @@ void main()
     uvec3 bytes = uvec3(round(motionData.gba * 255.0));
     float expected = uintBitsToFloat((bytes.x << 24u) | (bytes.y << 16u) | (bytes.z << 8u));
 #endif
-    ivec2 stablePixel = clamp(ivec2(floor(TexCoords * vec2(size))), ivec2(0), size - 1);
+    ivec2 historySize = textureSize(reprojectedHistory, 0);
+    ivec2 stablePixel = clamp(ivec2(floor(TexCoords * vec2(historySize))), ivec2(0), historySize - 1);
     vec4 history = texelFetch(reprojectedHistory, stablePixel, 0);
     // 两个距离都属于前一视空间。绝对项以世界单位计量，相对项给远处表面的量化和重投影误差留出余量。
     float tolerance = 0.01 + 0.01 * expected;

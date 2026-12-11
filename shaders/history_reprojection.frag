@@ -10,9 +10,10 @@ uniform vec2 jitterUV;
 void main()
 {
     reprojected = vec4(0.0);
-    ivec2 size = textureSize(velocity, 0);
-    ivec2 pixel = clamp(ivec2(floor((TexCoords + jitterUV) * vec2(size))), ivec2(0), size - 1);
-    ivec2 stablePixel = clamp(ivec2(floor(TexCoords * vec2(size))), ivec2(0), size - 1);
+    ivec2 sceneSize = textureSize(velocity, 0);
+    ivec2 historySize = textureSize(currentHistory, 0);
+    ivec2 pixel = clamp(ivec2(floor((TexCoords + jitterUV) * vec2(sceneSize))), ivec2(0), sceneSize - 1);
+    ivec2 stablePixel = clamp(ivec2(floor(TexCoords * vec2(historySize))), ivec2(0), historySize - 1);
     float currentDepth = texelFetch(currentHistory, stablePixel, 0).a;
     if (currentDepth <= 0.0) return;
 #ifdef ENGINE_FOREGROUND_MOTION
@@ -25,6 +26,6 @@ void main()
     // 速度是稳定坐标的当前减前帧，只在选取当前速度纹素时使用光栅抖动。
     vec2 previousUV = TexCoords - texelFetch(velocity, pixel, 0).rg;
     if (!all(greaterThanEqual(previousUV, vec2(0.0))) || !all(lessThan(previousUV, vec2(1.0)))) return;
-    float previousDepth = texelFetch(previousHistory, ivec2(floor(previousUV * vec2(size))), 0).a;
+    float previousDepth = texelFetch(previousHistory, ivec2(floor(previousUV * vec2(historySize))), 0).a;
     if (previousDepth > 0.0) reprojected = vec4(texture(previousHistory, previousUV).rgb, previousDepth);
 }

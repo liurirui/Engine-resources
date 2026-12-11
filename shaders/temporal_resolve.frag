@@ -32,7 +32,8 @@ void main()
 #ifdef ENGINE_USE_HISTORY
     vec4 history = texelFetch(clippedHistory, pixel, 0);
     if (history.a <= 0.0) return;
-    ivec2 rasterPixel = clamp(ivec2(floor((TexCoords + jitterUV) * vec2(size))), ivec2(0), size - 1);
+    ivec2 sceneSize = textureSize(velocity, 0);
+    ivec2 rasterPixel = clamp(ivec2(floor((TexCoords + jitterUV) * vec2(sceneSize))), ivec2(0), sceneSize - 1);
     vec2 motion = texelFetch(velocity, rasterPixel, 0).rg;
     ivec2 priorPixel = clamp(ivec2(floor((TexCoords - motion) * vec2(size))), ivec2(0), size - 1);
     float samples = min(texelFetch(previousFeedback, priorPixel, 0).g, 7.0);
@@ -46,7 +47,7 @@ void main()
     relativeChange = max(relativeChange, abs(currentY - unfilteredY) / max(0.01, max(abs(currentY), abs(unfilteredY))));
 #endif
     // 八样本窗口给静止表面最高 7/8 的反馈；运动以渲染像素计，亮度突变也降低历史所占比例。
-    float weight = (samples / (samples + 1.0)) / (1.0 + length(motion * vec2(size)) / 8.0 + relativeChange);
+    float weight = (samples / (samples + 1.0)) / (1.0 + length(motion * vec2(sceneSize)) / 8.0 + relativeChange);
 #ifdef ENGINE_REACTIVE_HISTORY
     if (insideBounds(TexCoords, reactiveMin, reactiveMax) ||
         insideBounds(TexCoords - motion, previousReactiveMin, previousReactiveMax)) weight = min(weight, 0.125);
