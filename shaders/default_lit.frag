@@ -8,6 +8,9 @@
 #include "lighting/directional_shadow_compare.glsl"
 #include "lighting/local_light_radiance.glsl"
 #include "lighting/local_shadow_compare.glsl"
+#if defined(ENGINE_TRANSPARENT_ANALYTIC_FOG) || defined(ENGINE_TRANSPARENT_FROXEL_FOG)
+#include "transparent_fog.glsl"
+#endif
 #ifdef ENGINE_RIGID_VELOCITY
 layout (location = 0) out vec2 SurfaceVelocity;
 layout (location = 1) out vec4 VelocityValidity;
@@ -334,6 +337,12 @@ void main() {
     vec3 specularLighting = direct.specular + indirect.specular * indirectScale;
     if (hasEngineTransmissionInput && transmission > 0.0) diffuseLighting = applyTransmission(diffuseLighting, N, V, metalness);
     vec3 rgb = diffuseLighting + specularLighting + emissive;
+#if defined(ENGINE_TRANSPARENT_ANALYTIC_FOG) || defined(ENGINE_TRANSPARENT_FROXEL_FOG)
+    // 透明表面的光沿自己的视线深度着雾，随后与已经着雾的目标按覆盖率混合。
+    vec4 fragmentFog = fogAtTransparentFragment(ivec2(gl_FragCoord.xy), fs_in.FragPos);
+    rgb = fragmentFog.rgb + fragmentFog.a * rgb;
+    emissive *= fragmentFog.a;
+#endif
 #ifdef ENGINE_WEIGHTED_TRANSPARENCY
     float coverage = clamp(alpha, 0.0, 1.0);
     // 适合粒子的小范围重叠。权重由覆盖率决定，颜色和泛光使用同一归一化分母。
