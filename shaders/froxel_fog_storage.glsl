@@ -34,3 +34,10 @@ layout(std430, column_major, binding = 5) readonly buffer FogDirectional {
     uvec4 shadow;
 } sun;
 #endif
+
+#ifdef ENGINE_FOG_CLUSTERED
+layout(std430, binding = 11) readonly buffer FogLocalLights {
+    vec4 albedoAndAnisotropy;
+    uvec4 budgets; // 每体素实际参与计算的局部灯数量，后续字段保留。
+} localFogLight;
+#endif

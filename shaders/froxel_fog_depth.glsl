@@ -9,10 +9,14 @@ float fogSegmentStart(int slice, int sliceCount, float nearDistance, float farDi
     return slice == 0 ? 0.0 : fogSliceFar(slice, sliceCount, nearDistance, farDistance);
 }
 
-vec3 fogRayPerViewDepth(mat4 inverseProjection, uvec2 tile, uvec2 sceneExtent, uint tileSize) {
+vec2 fogTileCenter(uvec2 tile, uvec2 sceneExtent, uint tileSize) {
     uvec2 first = tile * tileSize;
     uvec2 end = first + min(uvec2(tileSize), sceneExtent - first);
-    vec2 ndc = (vec2(first) + vec2(end)) / vec2(sceneExtent) - 1.0;
+    return .5 * (vec2(first) + vec2(end));
+}
+
+vec3 fogRayPerViewDepth(mat4 inverseProjection, uvec2 tile, uvec2 sceneExtent, uint tileSize) {
+    vec2 ndc = 2.0 * fogTileCenter(tile, sceneExtent, tileSize) / vec2(sceneExtent) - 1.0;
     vec4 view = inverseProjection * vec4(ndc, 0.0, 1.0);
     return view.xyz / -view.z;
 }

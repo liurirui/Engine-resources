@@ -2,9 +2,11 @@
 #ifdef ENGINE_CLUSTERED_LIGHTS
 #extension GL_ARB_shader_storage_buffer_object : require
 #include "lighting/cluster_data.glsl"
+#include "lighting/cluster_query.glsl"
 #endif
 #include "default_lit_blocks.glsl"
 #include "lighting/directional_shadow_compare.glsl"
+#include "lighting/local_light_radiance.glsl"
 #ifdef ENGINE_RIGID_VELOCITY
 layout (location = 0) out vec2 SurfaceVelocity;
 layout (location = 1) out vec4 VelocityValidity;
@@ -134,7 +136,6 @@ float DirectionShadow(vec4 fragPosLightSpace, vec3 normal);
 vec3 directionalCascadeColor();
 float localShadow(int tile, vec3 lightPosition);
 int pointShadowFace(vec3 fromLight);
-float localDistanceAttenuation(float distance, float range, vec3 coefficients);
 struct PbrLighting {
     vec3 diffuse;
     vec3 specular;
@@ -219,10 +220,8 @@ PbrLighting evaluateLocalLight(vec3 albedo, float metalness, float roughnessValu
     vec3 L = toLight / distance;
     float cone = 1.0;
     if (isSpot) {
-        float coneCos = dot(-L, directionOuterCos.xyz);
-        if (coneCos < directionOuterCos.w) return PbrLighting(vec3(0.0), vec3(0.0));
-        if (attenuationInnerCos.w > directionOuterCos.w)
-            cone = smoothstep(directionOuterCos.w, attenuationInnerCos.w, coneCos);
+        cone = localConeAttenuation(dot(-L, directionOuterCos.xyz), directionOuterCos.w, attenuationInnerCos.w);
+        if (cone == 0.0) return PbrLighting(vec3(0.0), vec3(0.0));
     } else if (shadowTile >= 0) {
         shadowTile += pointShadowFace(-toLight);
     }
@@ -233,13 +232,8 @@ PbrLighting evaluateLocalLight(vec3 albedo, float metalness, float roughnessValu
 
 #ifdef ENGINE_CLUSTERED_LIGHTS
 uvec2 fragmentLightSpan() {
-    // 两后端的场景附件都以左下角为引擎原点。深度取片元自身的正向视距，透明与不透明共用网格。
-    uvec3 dimensions = cluster.dimensionsCapacity.xyz;
-    uvec2 tile = min(uvec2(gl_FragCoord.xy) / cluster.viewportTileLightCount.z, dimensions.xy - 1u);
-    float depth = max(-(cluster.viewFromWorld * vec4(fs_in.FragPos, 1.0)).z, cluster.depthRange.x);
-    float logarithmicDepth = (log(depth) - cluster.depthRange.w) / cluster.depthRange.z;
-    uint slice = min(uint(max(logarithmicDepth, 0.0) * float(dimensions.z)), dimensions.z - 1u);
-    return clusterSpans.values[(slice * dimensions.y + tile.y) * dimensions.x + tile.x];
+    float depth = -(cluster.viewFromWorld * vec4(fs_in.FragPos, 1.0)).z;
+    return clusterLightSpan(gl_FragCoord.xy, depth);
 }
 #endif
 
@@ -576,12 +570,6 @@ float DirectionShadow(vec4 fragPosLightSpace, vec3 normal) {
     float result = sampleCascadeShadow(index, normal);
     float blend = directionalCascadeWeight(index, distance);
     return blend > 0.0 ? mix(result, sampleCascadeShadow(index + 1, normal), blend) : result;
-}
-
-float localDistanceAttenuation(float distance, float range, vec3 coefficients) {
-    float attenuationDenom = max(coefficients.x + coefficients.y * distance + coefficients.z * distance * distance, 0.001);
-    float fade = clamp(1.0 - pow(distance / range, 4.0), 0.0, 1.0);
-    return fade * fade / attenuationDenom;
 }
 
 int pointShadowFace(vec3 fromLight) {

@@ -1,4 +1,5 @@
 #include "cluster_data.glsl"
+#include "cluster_address.glsl"
 
 uint totalClusters() {
     return cluster.dimensionsCapacity.x * cluster.dimensionsCapacity.y * cluster.dimensionsCapacity.z;
@@ -8,18 +9,15 @@ struct ClusterBounds { vec3 minimum; vec3 maximum; };
 
 ClusterBounds clusterBounds(uint index) {
     uvec3 dimensions = cluster.dimensionsCapacity.xyz;
-    uint column = index % dimensions.x;
-    uint rowAndSlice = index / dimensions.x;
-    uvec2 tile = uvec2(column, rowAndSlice % dimensions.y);
-    uint slice = rowAndSlice / dimensions.y;
+    uvec3 cell = clusterCellFromIndex(index, dimensions);
+    uvec2 tile = cell.xy;
+    uint slice = cell.z;
     uvec2 extent = cluster.viewportTileLightCount.xy;
     uint tileSize = cluster.viewportTileLightCount.z;
     vec2 lowerNdc = vec2(tile * tileSize) / vec2(extent) * 2.0 - 1.0;
     vec2 upperNdc = vec2(min((tile + 1u) * tileSize, extent)) / vec2(extent) * 2.0 - 1.0;
-    vec2 logDepth = cluster.depthRange.w + vec2(slice, slice + 1u) * cluster.depthRange.z / float(dimensions.z);
-    vec2 zDepth = clamp(exp(logDepth), cluster.depthRange.x, cluster.depthRange.y);
-    if (slice == 0u) zDepth.x = cluster.depthRange.x;
-    if (slice + 1u == dimensions.z) zDepth.y = cluster.depthRange.y;
+    vec2 zDepth = vec2(clusterDepthBoundary(slice, dimensions.z, cluster.depthRange),
+        clusterDepthBoundary(slice + 1u, dimensions.z, cluster.depthRange));
     // 正深度是 -viewZ。由当前投影比例和偏移求屏幕瓦片两侧的视空间射线。
     vec2 lowerRay = (lowerNdc + cluster.projectionScaleOffset.zw) / cluster.projectionScaleOffset.xy;
     vec2 upperRay = (upperNdc + cluster.projectionScaleOffset.zw) / cluster.projectionScaleOffset.xy;
