@@ -5,11 +5,13 @@ layout (location = 1) in vec3 aNormal;
 layout (location = 2) in vec2 aTexCoords;
 layout (location = 3) in vec3 aTangent;
 layout (location = 4) in vec3 aBitangent;
+layout (location = 5) in vec2 aTexCoords1;
 
 out VS_OUT {
     vec3 FragPos;
     vec3 Normal;
     vec2 TexCoords;
+    vec2 TexCoords1;
     vec4 FragPosLightSpace;
     mat3 TBN;
 #ifdef ENGINE_RIGID_VELOCITY
@@ -45,6 +47,7 @@ void main() {
     vs_out.FragPos = worldPosition.xyz;
     vs_out.Normal = N;
     vs_out.TexCoords = aTexCoords;
+    vs_out.TexCoords1 = aTexCoords1;
     vs_out.FragPosLightSpace = lightSpaceMatrix * worldPosition;
     vs_out.TBN = mat3(T, B, N);
 

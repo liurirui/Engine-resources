@@ -5,6 +5,7 @@
 #include "lighting/cluster_query.glsl"
 #endif
 #include "default_lit_blocks.glsl"
+#include "material_uv.glsl"
 #include "lighting/directional_shadow_compare.glsl"
 #include "lighting/local_light_radiance.glsl"
 #include "lighting/local_shadow_compare.glsl"
@@ -28,6 +29,7 @@ in VS_OUT {
     vec3 FragPos;
     vec3 Normal;
     vec2 TexCoords;
+    vec2 TexCoords1;
     vec4 FragPosLightSpace;
     mat3 TBN;
 #ifdef ENGINE_RIGID_VELOCITY
@@ -124,6 +126,24 @@ layout(std140, binding = 1) uniform Material {
     float transmissionIor;
     float transmissionThickness;
     vec3 transmissionAbsorption;
+    vec3 baseColorScaleSet;
+    vec3 baseColorOffsetRotation;
+    vec3 normalScaleSet;
+    vec3 normalOffsetRotation;
+    vec3 specularScaleSet;
+    vec3 specularOffsetRotation;
+    vec3 reflectionScaleSet;
+    vec3 reflectionOffsetRotation;
+    vec3 metallicScaleSet;
+    vec3 metallicOffsetRotation;
+    vec3 roughnessScaleSet;
+    vec3 roughnessOffsetRotation;
+    vec3 metallicRoughnessScaleSet;
+    vec3 metallicRoughnessOffsetRotation;
+    vec3 occlusionScaleSet;
+    vec3 occlusionOffsetRotation;
+    vec3 emissiveScaleSet;
+    vec3 emissiveOffsetRotation;
 };
 
 const float PI = 3.14159265359;
@@ -260,7 +280,11 @@ uvec2 fragmentLightSpan() {
 #endif
 
 void main() {
-    float alpha = opacity * (hasDiffuseMap ? texture(diffuseMap, fs_in.TexCoords, materialMipBias).a : 1.0);
+#ifndef ENGINE_RIGID_VELOCITY
+    // 在遮罩丢弃片元前求导，避免相邻片元走不同分支。
+    vec3 N = getNormal();
+#endif
+    float alpha = opacity * (hasDiffuseMap ? texture(diffuseMap, materialUV(fs_in.TexCoords, fs_in.TexCoords1, baseColorScaleSet, baseColorOffsetRotation), materialMipBias).a : 1.0);
     if (alphaMode == 1 && alpha < alphaCutoff) discard;
 #ifdef ENGINE_RIGID_VELOCITY
     vec4 current = fs_in.currentStableClip;
@@ -279,7 +303,6 @@ void main() {
         }
     }
 #else
-    vec3 N = getNormal();
     if (doubleSided && !gl_FrontFacing) N = -N;
     float roughnessValue = getRoughness();
 #ifdef ENGINE_NORMAL_ROUGHNESS
@@ -380,7 +403,7 @@ void main() {
 vec3 getBaseColor() {
     vec3 baseColor = diffuseColor;
     if (hasDiffuseMap) {
-        baseColor *= texture(diffuseMap, fs_in.TexCoords, materialMipBias).rgb;
+        baseColor *= texture(diffuseMap, materialUV(fs_in.TexCoords, fs_in.TexCoords1, baseColorScaleSet, baseColorOffsetRotation), materialMipBias).rgb;
     }
     return baseColor;
 }
@@ -388,11 +411,25 @@ vec3 getBaseColor() {
 vec3 getNormal() {
 #ifdef MATERIAL_NORMAL_MAP
     if (hasNormalMap) {
-        vec3 tangentNormal = texture(normalMap, fs_in.TexCoords, materialMipBias).rgb * 2.0 - 1.0;
+        vec2 uv = materialUV(fs_in.TexCoords, fs_in.TexCoords1, normalScaleSet, normalOffsetRotation);
+        vec3 tangentNormal = texture(normalMap, uv, materialMipBias).rgb * 2.0 - 1.0;
         tangentNormal.xy *= normalScale;
         vec3 N = normalize(fs_in.Normal);
         vec3 T = normalize(fs_in.TBN[0] - N * dot(N, fs_in.TBN[0]));
         float signB = dot(cross(N, T), fs_in.TBN[1]) < 0.0 ? -1.0 : 1.0;
+        // 导入切线对应 UV0。更换 UV 集或改变坐标方向时从世界位置与实际 UV 导数恢复基。
+        if (normalScaleSet.z > 0.5 || normalOffsetRotation.z != 0.0 || any(lessThanEqual(normalScaleSet.xy, vec2(0)))) {
+            vec2 dx = dFdx(uv), dy = dFdy(uv);
+            float det = dx.x * dy.y - dx.y * dy.x;
+            if (det == 0.0) return N;
+            vec3 px = dFdx(fs_in.FragPos), py = dFdy(fs_in.FragPos);
+            vec3 t = (px * dy.y - py * dx.y) * sign(det);
+            vec3 b = (py * dx.x - px * dy.x) * sign(det);
+            t -= N * dot(t, N);
+            if (!(dot(t, t) > 0.0)) return N;
+            T = normalize(t);
+            signB = dot(cross(N, T), b) < 0.0 ? -1.0 : 1.0;
+        }
         return normalize(mat3(T, cross(N, T) * signB, N) * tangentNormal);
     }
 #endif
@@ -402,10 +439,10 @@ vec3 getNormal() {
 float getMetallic() {
     float value = metallic;
     if (hasMetallicRoughnessMap) {
-        value *= texture(metallicRoughnessMap, fs_in.TexCoords, materialMipBias).b;
+        value *= texture(metallicRoughnessMap, materialUV(fs_in.TexCoords, fs_in.TexCoords1, metallicRoughnessScaleSet, metallicRoughnessOffsetRotation), materialMipBias).b;
     }
     else if (hasMetallicMap) {
-        value *= texture(metallicMap, fs_in.TexCoords, materialMipBias).r;
+        value *= texture(metallicMap, materialUV(fs_in.TexCoords, fs_in.TexCoords1, metallicScaleSet, metallicOffsetRotation), materialMipBias).r;
     }
     return clamp(value, 0.0, 1.0);
 }
@@ -413,24 +450,24 @@ float getMetallic() {
 float getRoughness() {
     float value = roughness;
     if (hasMetallicRoughnessMap) {
-        value *= texture(metallicRoughnessMap, fs_in.TexCoords, materialMipBias).g;
+        value *= texture(metallicRoughnessMap, materialUV(fs_in.TexCoords, fs_in.TexCoords1, metallicRoughnessScaleSet, metallicRoughnessOffsetRotation), materialMipBias).g;
     }
     else if (hasRoughnessMap) {
-        value *= texture(roughnessMap, fs_in.TexCoords, materialMipBias).r;
+        value *= texture(roughnessMap, materialUV(fs_in.TexCoords, fs_in.TexCoords1, roughnessScaleSet, roughnessOffsetRotation), materialMipBias).r;
     }
     return clamp(value, 0.04, 1.0);
 }
 
 float getAmbientOcclusion() {
     if (hasAoMap) {
-        return mix(1.0, texture(aoMap, fs_in.TexCoords, materialMipBias).r, occlusionStrength);
+        return mix(1.0, texture(aoMap, materialUV(fs_in.TexCoords, fs_in.TexCoords1, occlusionScaleSet, occlusionOffsetRotation), materialMipBias).r, occlusionStrength);
     }
     return 1.0;
 }
 
 vec3 getEmissiveColor() {
     if (hasEmissiveMap) {
-        return texture(emissiveMap, fs_in.TexCoords, materialMipBias).rgb * emissiveColor;
+        return texture(emissiveMap, materialUV(fs_in.TexCoords, fs_in.TexCoords1, emissiveScaleSet, emissiveOffsetRotation), materialMipBias).rgb * emissiveColor;
     }
     return emissiveColor;
 }
@@ -442,7 +479,7 @@ vec3 getF0(vec3 albedo, float metalness) {
     if (usesSpecularGlossinessWorkflow) {
         dielectricF0 = specularColor;
         if (hasSpecularMap) {
-            dielectricF0 *= texture(specularMap, fs_in.TexCoords, materialMipBias).rgb;
+            dielectricF0 *= texture(specularMap, materialUV(fs_in.TexCoords, fs_in.TexCoords1, specularScaleSet, specularOffsetRotation), materialMipBias).rgb;
         }
         dielectricF0 = clamp(dielectricF0, vec3(0.0), vec3(1.0));
     }
@@ -509,7 +546,7 @@ vec3 FresnelSchlickRoughness(float cosTheta, vec3 F0, float roughnessValue) {
 }
 
 EnvironmentSpecular evaluateEnvironmentSpecular(vec3 fresnel, float roughnessValue, vec3 N, vec3 V) {
-    vec3 tint = hasReflectionMap ? texture(reflectionMap, fs_in.TexCoords, materialMipBias).rgb : vec3(1.0);
+    vec3 tint = hasReflectionMap ? texture(reflectionMap, materialUV(fs_in.TexCoords, fs_in.TexCoords1, reflectionScaleSet, reflectionOffsetRotation), materialMipBias).rgb : vec3(1.0);
     // 缺少探针与 BRDF 查找表时，使用同一 Fresnel 项估计已命中的镜面响应。
     if (!hasIBL) return EnvironmentSpecular(vec3(0.0), tint * fresnel);
     vec3 R = reflect(-V, N);
