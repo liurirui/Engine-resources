@@ -3,6 +3,10 @@
 #include "froxel_fog_depth.glsl"
 #include "froxel_fog_storage.glsl"
 
+#if defined(ENGINE_FOG_SEED) || defined(ENGINE_FOG_REPROJECT)
+#include "froxel_temporal.glsl"
+#endif
+
 #ifdef ENGINE_FOG_INJECT
 #if defined(ENGINE_FOG_DIRECTIONAL) || defined(ENGINE_FOG_CLUSTERED)
 #include "froxel_light_math.glsl"
@@ -30,12 +34,21 @@ void main() {
     ivec3 voxel = ivec3(gl_GlobalInvocationID);
     ivec3 extent = imageSize(medium);
     if (any(greaterThanEqual(voxel, extent))) return;
-    vec3 viewRay = fogRayPerViewDepth(grid.inverseProjection, uvec2(voxel.xy), grid.raster.xy, grid.raster.z);
-    float rayLengthPerDepth = length(viewRay);
-    float rayLimit = grid.extinction.w / rayLengthPerDepth;
+    vec2 rasterSample = fogTileCenter(uvec2(voxel.xy), grid.raster.xy, grid.raster.z);
+    vec3 viewRay = fogRayFromRaster(grid.inverseProjection, rasterSample, grid.raster.xy);
+    // 注入、历史和积分共用列中心射线的有效段。抖动只改变段内取样点。
+    float rayLimit = grid.extinction.w / length(viewRay);
     float start = min(fogSegmentStart(voxel.z, extent.z, grid.extinction.z, grid.extinction.w), rayLimit);
     float end = min(fogSliceFar(voxel.z + 1, extent.z, grid.extinction.z, grid.extinction.w), rayLimit);
-    float centerViewDepth = 0.5 * (start + end);
+    float centerViewDepth = 0.5 * (start + end) + grid.sampleOffset.z * (end - start);
+    if (end > start && any(notEqual(grid.sampleOffset.xy, vec2(0.0)))) {
+        vec2 jitteredRaster = fogTileSample(uvec2(voxel.xy), grid.raster.xy, grid.raster.z, grid.sampleOffset.xy);
+        vec3 jitteredRay = fogRayFromRaster(grid.inverseProjection, jitteredRaster, grid.raster.xy);
+        if (centerViewDepth * length(jitteredRay) <= grid.extinction.w) {
+            rasterSample = jitteredRaster;
+            viewRay = jitteredRay;
+        }
+    }
     vec3 centerFromEye = (mat3(grid.worldFromView) * viewRay) * centerViewDepth;
     float logExtinction = grid.extinction.x - grid.extinction.y * centerFromEye.y;
     float globalExtinction = grid.fogColor.a != 0.0 ? exp(min(logExtinction, log(65000.0))) : 0.0;
@@ -63,8 +76,7 @@ void main() {
 #endif
 #ifdef ENGINE_FOG_CLUSTERED
         vec3 localAlbedo = (localFogLight.albedoAndAnisotropy.rgb * globalExtinction + localSource) / extinction;
-        vec2 rasterCenter = fogTileCenter(uvec2(voxel.xy), grid.raster.xy, grid.raster.z);
-        color += localFroxelRadiance(localAlbedo, worldPosition, viewRay, rasterCenter, centerViewDepth);
+        color += localFroxelRadiance(localAlbedo, worldPosition, viewRay, rasterSample, centerViewDepth);
 #endif
     }
     // 相函数、反照率与可见度都已应用，只在写入时限制最终的 RGB 源项。

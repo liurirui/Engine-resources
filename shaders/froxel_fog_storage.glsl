@@ -1,11 +1,22 @@
 // 对应 CPU 的 FogGridParameters 与 FroxelMediumData。矩阵均按列存放。
+#ifndef ENGINE_FOG_SEED
 layout(std430, column_major, binding = 0) readonly buffer FogGrid {
     mat4 inverseProjection;
     mat4 worldFromView;
     vec4 extinction;
     vec4 fogColor;
     uvec4 raster;
+    vec4 sampleOffset;
 } grid;
+#endif
+
+#ifdef ENGINE_FOG_REPROJECT
+layout(std430, column_major, binding = 4) readonly buffer FogTemporal {
+    mat4 previousClipFromWorld;
+    mat4 previousInverseProjection;
+    vec4 previousEyeAndFeedback;
+} temporal;
+#endif
 
 #ifdef ENGINE_FOG_INJECT
 struct LocalMedium {
