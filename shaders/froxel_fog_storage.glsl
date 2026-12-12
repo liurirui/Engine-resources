@@ -21,3 +21,16 @@ layout(std430, binding = 4) readonly buffer LocalTileTable {
     uint tileTable[];
 };
 #endif
+
+#ifdef ENGINE_FOG_DIRECTIONAL
+layout(std430, column_major, binding = 5) readonly buffer FogDirectional {
+    mat4 clipFromWorld[4];
+    vec4 cascadeEnds;
+    vec4 cascadeBlendStarts;
+    vec4 constantDepthBias;
+    vec4 propagationAndAnisotropy;
+    vec4 colorIntensity;
+    vec4 globalAlbedo;
+    uvec4 shadow;
+} sun;
+#endif
