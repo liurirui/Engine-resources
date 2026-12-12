@@ -36,8 +36,12 @@ layout(std430, column_major, binding = 5) readonly buffer FogDirectional {
 #endif
 
 #ifdef ENGINE_FOG_CLUSTERED
-layout(std430, binding = 11) readonly buffer FogLocalLights {
+layout(std430, column_major, binding = 11) readonly buffer FogLocalLights {
     vec4 albedoAndAnisotropy;
-    uvec4 budgets; // 每体素实际参与计算的局部灯数量，后续字段保留。
+    uvec4 budgets; // 局部灯预算、阴影灯预算、图集列数、有效瓦片数。
+#ifdef ENGINE_FOG_LOCAL_SHADOWS
+    mat4 shadowClipFromWorld[16];
+    vec4 shadowDepthScale[4];
+#endif
 } localFogLight;
 #endif

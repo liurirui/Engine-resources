@@ -7,6 +7,7 @@
 #include "default_lit_blocks.glsl"
 #include "lighting/directional_shadow_compare.glsl"
 #include "lighting/local_light_radiance.glsl"
+#include "lighting/local_shadow_compare.glsl"
 #ifdef ENGINE_RIGID_VELOCITY
 layout (location = 0) out vec2 SurfaceVelocity;
 layout (location = 1) out vec4 VelocityValidity;
@@ -135,7 +136,6 @@ vec3 getF0(vec3 albedo, float metalness);
 float DirectionShadow(vec4 fragPosLightSpace, vec3 normal);
 vec3 directionalCascadeColor();
 float localShadow(int tile, vec3 lightPosition);
-int pointShadowFace(vec3 fromLight);
 struct PbrLighting {
     vec3 diffuse;
     vec3 specular;
@@ -572,55 +572,8 @@ float DirectionShadow(vec4 fragPosLightSpace, vec3 normal) {
     return blend > 0.0 ? mix(result, sampleCascadeShadow(index + 1, normal), blend) : result;
 }
 
-int pointShadowFace(vec3 fromLight) {
-    // 选取主轴朝向的面。顺序与 CPU 图集 +X、-X、+Y、-Y、+Z、-Z 一致。
-    vec3 absoluteDirection = abs(fromLight);
-    if (absoluteDirection.x >= max(absoluteDirection.y, absoluteDirection.z)) return fromLight.x >= 0.0 ? 0 : 1;
-    if (absoluteDirection.y >= absoluteDirection.z) return fromLight.y >= 0.0 ? 2 : 3;
-    return fromLight.z >= 0.0 ? 4 : 5;
-}
-
 float localShadow(int tile, vec3 lightPosition) {
     if (!receiveLocalShadows || tile < 0 || tile >= localShadowClip.length() || localShadowColumns <= 0) return 0.0;
-    mat4 clipFromWorld = localShadowClip[tile];
-    vec4 clip = clipFromWorld * vec4(fs_in.FragPos, 1.0);
-    if (clip.w <= 0.0) return 0.0;
-    vec3 projected = clip.xyz / clip.w * .5 + .5;
-    if (any(lessThan(projected, vec3(0.0))) || any(greaterThan(projected, vec3(1.0)))) return 0.0;
-
-    ivec2 size = textureSize(localShadowAtlas, 0) / localShadowColumns;
-    ivec2 first = ivec2(tile % localShadowColumns, tile / localShadowColumns) * size;
-    ivec2 last = first + size - ivec2(1);
-    ivec2 center = clamp(first + ivec2(floor(projected.xy * vec2(size))), first, last);
-    vec3 clipX = vec3(clipFromWorld[0].x, clipFromWorld[1].x, clipFromWorld[2].x);
-    vec3 clipY = vec3(clipFromWorld[0].y, clipFromWorld[1].y, clipFromWorld[2].y);
-    vec2 focal = vec2(length(clipX), length(clipY));
-    float depthScale = localShadowDepthScale[tile];
-    if (any(lessThanEqual(focal, vec2(0.0))) || depthScale <= 0.0) return 0.0;
-    vec3 surface = normalize(fs_in.Normal);
-    vec3 fromLight = fs_in.FragPos - lightPosition;
-    float planeDistance = dot(surface, fromLight);
-    vec2 depthGradient = vec2(0.0);
-    if (abs(planeDistance) > .05 * length(fromLight)) {
-        // 透视深度为 A-B/视距。平面与各纹素射线相交后，倒数视距随瓦片 UV 线性变化。
-        depthGradient = -2.0 * depthScale / planeDistance *
-            vec2(dot(surface, clipX), dot(surface, clipY)) / (focal * focal);
-    }
-    // 将四分之一纹素从光源视空间换算成比较深度。透视深度的导数为 B/视距²。
-    vec2 samplesPerViewUnit = vec2(size) * focal;
-    float viewBias = .5 * clip.w / min(samplesPerViewUnit.x, samplesPerViewUnit.y);
-    float bias = depthScale * viewBias / (clip.w * clip.w);
-    float occluded = 0.0;
-    for (int y = -1; y <= 1; ++y) {
-        for (int x = -1; x <= 1; ++x) {
-            // 局部光只在分配到的瓦片采样，预算不足的光源仍由前向光照处理。
-            ivec2 tap = clamp(center + ivec2(x, y), first, last);
-            vec2 sampleCenter = (vec2(tap - first) + .5) / vec2(size);
-            float receiverDepth = projected.z + dot(depthGradient, sampleCenter - projected.xy);
-            if (receiverDepth < 0.0 || receiverDepth > 1.0) continue;
-            float storedDepth = texelFetch(localShadowAtlas, tap, 0).r;
-            occluded += receiverDepth - bias > storedDepth ? 1.0 : 0.0;
-        }
-    }
-    return occluded / 9.0;
+    return localShadowOcclusion(localShadowAtlas, localShadowColumns, tile, localShadowClip[tile], localShadowDepthScale[tile],
+        fs_in.FragPos, fs_in.FragPos - lightPosition, normalize(fs_in.Normal));
 }
