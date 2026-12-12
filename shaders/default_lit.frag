@@ -155,30 +155,49 @@ bool validTransmissionSample(vec4 value, float exitDepth) {
     return value.a == 0.0 || value.a >= exitDepth;
 }
 
-vec3 sampleTransmissionBackground(vec4 exitClip, float exitDepth) {
-    ivec2 extent = textureSize(engineScreenSpaceInput, 0);
-    vec4 center = texelFetch(engineScreenSpaceInput, ivec2(gl_FragCoord.xy), 0);
-    vec3 fallback = validTransmissionSample(center, exitDepth) ? center.rgb : vec3(0.0);
-    if (!(exitClip.w > 0.0) || isinf(exitClip.w)) return fallback;
-    vec2 uv = exitClip.xy / exitClip.w * .5 + .5;
-    if (any(isnan(uv)) || any(lessThan(uv, vec2(0.0))) || any(greaterThanEqual(uv, vec2(1.0)))) return fallback;
-    vec2 texel = uv * vec2(extent) - .5;
-    ivec2 lower = ivec2(floor(texel));
-    vec2 blend = fract(texel);
-    vec3 total = vec3(0.0);
-    float totalWeight = 0.0;
-    for (int y = 0; y < 2; ++y) {
-        for (int x = 0; x < 2; ++x) {
-            ivec2 pixel = clamp(lower + ivec2(x, y), ivec2(0), extent - 1);
-            vec4 sampleData = texelFetch(engineScreenSpaceInput, pixel, 0);
-            // 折射偏移跨过轮廓时跳过出口前的不透明表面，剩余样本重新归一。
-            if (!validTransmissionSample(sampleData, exitDepth)) continue;
-            float weight = (x == 0 ? 1.0 - blend.x : blend.x) * (y == 0 ? 1.0 - blend.y : blend.y);
-            total += sampleData.rgb * weight;
-            totalWeight += weight;
-        }
+vec3 transmissionRadiance(vec4 source, ivec2 pixel, float exitDepth) {
+#ifdef ENGINE_TRANSPARENT_GLASS_FOG
+    // 不透明快照保持原辐亮度。每个折射样本只加入从玻璃出口到背景的那段雾。
+    vec4 fog = fogBehindRefraction(pixel, exitDepth, source.a);
+    // 先用有限厚度衰减 HDR 样本，再乘剩余段的透射，避免透射单独下溢而丢失直达光。
+    precise vec3 transmitted = source.rgb * exp(-min(fog.a, 80.0));
+    if (fog.a > 80.0) {
+        transmitted *= exp(-min(fog.a - 80.0, 80.0));
+        transmitted *= exp(-max(fog.a - 160.0, 0.0));
     }
-    return totalWeight > 0.0 ? total / totalWeight : fallback;
+    return fog.rgb + transmitted;
+#else
+    return source.rgb;
+#endif
+}
+
+vec3 sampleTransmissionBackground(vec4 exitClip, float exitDepth, float depthTolerance) {
+    ivec2 extent = textureSize(engineScreenSpaceInput, 0);
+    float cutoff = exitDepth - depthTolerance;
+    vec2 uv = exitClip.w > 0.0 && !isinf(exitClip.w) ? exitClip.xy / exitClip.w * .5 + .5 : vec2(-1.0);
+    if (all(greaterThanEqual(uv, vec2(0.0))) && all(lessThan(uv, vec2(1.0)))) {
+        vec2 texel = uv * vec2(extent) - .5;
+        ivec2 lower = ivec2(floor(texel));
+        vec2 blend = fract(texel);
+        vec3 total = vec3(0.0);
+        float totalWeight = 0.0;
+        for (int y = 0; y < 2; ++y) {
+            for (int x = 0; x < 2; ++x) {
+                float weight = (x == 0 ? 1.0 - blend.x : blend.x) * (y == 0 ? 1.0 - blend.y : blend.y);
+                if (weight == 0.0) continue;
+                ivec2 pixel = clamp(lower + ivec2(x, y), ivec2(0), extent - 1);
+                vec4 sampleData = texelFetch(engineScreenSpaceInput, pixel, 0);
+                // 折射偏移跨过轮廓时跳过出口前的不透明表面，剩余样本重新归一。
+                if (!validTransmissionSample(sampleData, cutoff)) continue;
+                total += transmissionRadiance(sampleData, pixel, exitDepth) * weight;
+                totalWeight += weight;
+            }
+        }
+        if (totalWeight > 0.0) return total / totalWeight;
+    }
+    ivec2 centerPixel = ivec2(gl_FragCoord.xy);
+    vec4 center = texelFetch(engineScreenSpaceInput, centerPixel, 0);
+    return validTransmissionSample(center, cutoff) ? transmissionRadiance(center, centerPixel, exitDepth) : vec3(0.0);
 }
 
 vec3 applyTransmission(vec3 diffuseLighting, vec3 N, vec3 V, float metalness) {
@@ -191,7 +210,7 @@ vec3 applyTransmission(vec3 diffuseLighting, vec3 N, vec3 V, float metalness) {
     vec4 exitView = surfaceView + view * vec4(inside * path, 0.0);
     float exitDepth = max(-surfaceView.z, -exitView.z);
     float depthTolerance = max(.002, exitDepth * .001);
-    vec3 background = sampleTransmissionBackground(projection * exitView, exitDepth - depthTolerance);
+    vec3 background = sampleTransmissionBackground(projection * exitView, exitDepth, depthTolerance);
     vec3 transmitted = background * exp(-transmissionAbsorption * path);
     float iorRatio = (transmissionIor - 1.0) / (transmissionIor + 1.0);
     float fresnel = transmissionIor > 1.0 ? FresnelSchlick(max(dot(N, V), 0.0), vec3(iorRatio * iorRatio)).r : 0.0;

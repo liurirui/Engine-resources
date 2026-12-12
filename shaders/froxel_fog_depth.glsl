@@ -19,12 +19,6 @@ vec2 fogTileCenter(uvec2 tile, uvec2 sceneExtent, uint tileSize) {
     return fogTileSample(tile, sceneExtent, tileSize, vec2(0.0));
 }
 
-vec3 fogRayFromRaster(mat4 inverseProjection, vec2 raster, uvec2 sceneExtent) {
-    vec2 ndc = 2.0 * raster / vec2(sceneExtent) - 1.0;
-    vec4 view = inverseProjection * vec4(ndc, 0.0, 1.0);
-    return view.xyz / -view.z;
-}
-
 vec3 fogRayPerViewDepth(mat4 inverseProjection, uvec2 tile, uvec2 sceneExtent, uint tileSize) {
     return fogRayFromRaster(inverseProjection, fogTileCenter(tile, sceneExtent, tileSize), sceneExtent);
 }
