@@ -13,5 +13,5 @@ uniform mat4 model;
 void main() {
     TexCoords = aTexCoords;
     TexCoords1 = aTexCoords1;
-    gl_Position = lightSpaceMatrix * model * deformMeshPosition(aPos, meshSkinMatrix());
+    gl_Position = lightSpaceMatrix * model * deformMeshPosition(aPos, meshSkinMatrix(false));
 }

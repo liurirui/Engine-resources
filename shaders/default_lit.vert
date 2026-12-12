@@ -27,7 +27,7 @@ void main() {
     vec3 localTangent = aTangent;
     vec3 localBitangent = aBitangent;
 #if defined(ENGINE_SKIN_JOINTS) || defined(ENGINE_MORPH)
-    mat4 skin = meshSkinMatrix();
+    mat4 skin = meshSkinMatrix(false);
     localPosition = deformMeshPosition(aPos, skin);
     deformMeshBasis(localNormal, localTangent, localBitangent, mat3(skin));
 #endif
@@ -65,6 +65,10 @@ void main() {
 #ifdef ENGINE_RIGID_VELOCITY
     // 先插值同一表面点的两组齐次坐标，透视除法留给片元阶段。
     vs_out.currentStableClip = stableClipFromWorld * worldPosition;
-    vs_out.previousStableClip = previousClipFromLocal * vec4(aPos, 1.0);
+    vec4 previousLocal = vec4(aPos, 1.0);
+#if defined(ENGINE_SKIN_JOINTS) || defined(ENGINE_MORPH)
+    if (hasPreviousPose) previousLocal = deformPreviousMeshPosition(aPos);
+#endif
+    vs_out.previousStableClip = previousClipFromLocal * previousLocal;
 #endif
 }
