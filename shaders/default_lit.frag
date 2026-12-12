@@ -95,6 +95,12 @@ uniform bool hasEngineScreenSpaceAo;
 uniform bool hasEngineTransmissionInput;
 #endif
 
+#if defined(MATERIAL_TOON) && !defined(ENGINE_RIGID_VELOCITY) && !defined(ENGINE_NORMAL_ROUGHNESS) && !defined(ENGINE_REFLECTION_TERMS)
+#define ENGINE_TOON_FORWARD
+uniform sampler2D toonRamp;
+uniform sampler2D toonFaceMask;
+#endif
+
 uniform bool hasIBL;
 uniform float iblIntensity;
 
@@ -144,6 +150,21 @@ layout(std140, binding = 1) uniform Material {
     vec3 occlusionOffsetRotation;
     vec3 emissiveScaleSet;
     vec3 emissiveOffsetRotation;
+#ifdef ENGINE_TOON_FORWARD
+    vec3 toonLightColor;
+    vec3 toonShadowColor;
+    vec3 toonHighlightColor;
+    vec3 toonRimColor;
+    float toonThreshold;
+    float toonFeather;
+    float toonHighlightThreshold;
+    float toonRimThreshold;
+    bool toonHalfLambert;
+    bool hasToonRamp;
+    bool hasToonFaceMask;
+    vec3 toonFaceScaleSet;
+    vec3 toonFaceOffsetRotation;
+#endif
 };
 
 const float PI = 3.14159265359;
@@ -252,9 +273,63 @@ void addDirectLight(inout PbrLighting total, PbrLighting light) {
     total.specular += light.specular;
 }
 
+struct ToonDerivatives {
+    vec3 normal;
+    float position;
+    float faceBias;
+    float faceWidth;
+};
+
+#ifdef ENGINE_TOON_FORWARD
+float toonBand(float value, float threshold, float derivativeWidth) {
+    float halfWidth = max(max(toonFeather, 0.5 * derivativeWidth), 1e-5);
+    return smoothstep(threshold - halfWidth, threshold + halfWidth, value);
+}
+
+vec3 sampleToonRamp(float score, float width) {
+    // 在纹理中心行积分当前像素覆盖的入射分数。基础层和最近过滤的 ramp 也能平滑带边。
+    // 限制到首尾纹素中心，避免重复寻址把两个端点混合。
+    int columns = textureSize(toonRamp, 0).x;
+    float inset = 0.5 / float(columns);
+    if (columns == 1 || width <= 1e-5) {
+        float u = mix(inset, 1.0 - inset, clamp(score, 0.0, 1.0));
+        return clamp(textureLod(toonRamp, vec2(u, 0.5), 0.0).rgb, 0.0, 1.0);
+    }
+    const int samples = 12;
+    vec3 sum = vec3(0.0);
+    for (int i = 0; i < samples; ++i) {
+        float offset = (float(i) + 0.5) / float(samples) - 0.5;
+        float sampleScore = clamp(score + offset * width, 0.0, 1.0);
+        float u = mix(inset, 1.0 - inset, sampleScore);
+        sum += clamp(textureLod(toonRamp, vec2(u, 0.5), 0.0).rgb, 0.0, 1.0);
+    }
+    return sum / float(samples);
+}
+#endif
+
+PbrLighting evaluateDirectLight(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V, vec3 L,
+    vec3 radiance, float visibility, ToonDerivatives derivatives, float inverseLightDistance) {
+#ifdef ENGINE_TOON_FORWARD
+    float facing = dot(N, L);
+    float score = toonHalfLambert ? 0.5 * facing + 0.5 : max(facing, 0.0);
+    score += derivatives.faceBias;
+    float lightWidth = dot(derivatives.normal, abs(L)) + derivatives.position * inverseLightDistance;
+    float bandWidth = lightWidth * (toonHalfLambert ? 0.5 : 1.0) + derivatives.faceWidth;
+    vec3 bands = hasToonRamp ? sampleToonRamp(score, bandWidth) :
+        vec3(toonBand(clamp(score, 0.0, 1.0), toonThreshold, bandWidth));
+    vec3 halfVector = V + L;
+    float gloss = dot(halfVector, halfVector) > 1e-6 ? max(dot(N, normalize(halfVector)), 0.0) : 0.0;
+    float highlight = toonBand(gloss, toonHighlightThreshold, lightWidth) * smoothstep(0.0, 0.04, facing);
+    vec3 diffuse = albedo * mix(toonShadowColor, toonLightColor, bands * visibility) * radiance;
+    return PbrLighting(diffuse, toonHighlightColor * (highlight * visibility) * radiance);
+#else
+    return evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance * visibility);
+#endif
+}
+
 PbrLighting evaluateLocalLight(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V,
     vec4 positionRange, vec4 colorIntensity, vec4 attenuationInnerCos, vec4 directionOuterCos,
-    int shadowTile, bool isSpot) {
+    int shadowTile, bool isSpot, ToonDerivatives derivatives) {
     vec3 toLight = positionRange.xyz - fs_in.FragPos;
     float distance = length(toLight);
     float range = isSpot ? positionRange.w : max(positionRange.w, 0.01);
@@ -269,7 +344,7 @@ PbrLighting evaluateLocalLight(vec3 albedo, float metalness, float roughnessValu
     }
     vec3 radiance = colorIntensity.rgb * colorIntensity.w * cone * localDistanceAttenuation(distance, range, attenuationInnerCos.xyz);
     float shadow = localShadow(shadowTile, positionRange.xyz);
-    return evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance * (1.0 - shadow));
+    return evaluateDirectLight(albedo, metalness, roughnessValue, N, V, L, radiance, 1.0 - shadow, derivatives, 1.0 / distance);
 }
 
 #ifdef ENGINE_CLUSTERED_LIGHTS
@@ -283,6 +358,13 @@ void main() {
 #ifndef ENGINE_RIGID_VELOCITY
     // 在遮罩丢弃片元前求导，避免相邻片元走不同分支。
     vec3 N = getNormal();
+    if (doubleSided && !gl_FrontFacing) N = -N;
+#endif
+#ifdef ENGINE_TOON_FORWARD
+    float faceBias = hasToonFaceMask ?
+        texture(toonFaceMask, materialUV(fs_in.TexCoords, fs_in.TexCoords1, toonFaceScaleSet, toonFaceOffsetRotation), materialMipBias).r - 0.5 : 0.0;
+    // 局部和聚类光在相邻片元可走不同分支。进入灯光循环或遮罩丢弃前求屏幕导数。
+    ToonDerivatives derivatives = ToonDerivatives(fwidth(N), length(fwidth(fs_in.FragPos)), faceBias, fwidth(faceBias));
 #endif
     float alpha = opacity * (hasDiffuseMap ? texture(diffuseMap, materialUV(fs_in.TexCoords, fs_in.TexCoords1, baseColorScaleSet, baseColorOffsetRotation), materialMipBias).a : 1.0);
     if (alphaMode == 1 && alpha < alphaCutoff) discard;
@@ -303,7 +385,6 @@ void main() {
         }
     }
 #else
-    if (doubleSided && !gl_FrontFacing) N = -N;
     float roughnessValue = getRoughness();
 #ifdef ENGINE_NORMAL_ROUGHNESS
     // 投影到八面体表面，将下半球折到方形的四角。零分量选正侧，使负 Z 极点可逆。
@@ -316,6 +397,11 @@ void main() {
     if (N.z < 0.0) oct = (1.0 - abs(oct.yx)) * mix(vec2(-1.0), vec2(1.0), greaterThanEqual(oct, vec2(0.0)));
     SurfaceNormalRoughness = vec4(oct * 0.5 + 0.5, roughnessValue, 1.0);
 #elif defined(ENGINE_REFLECTION_TERMS)
+#ifdef MATERIAL_TOON
+    // Toon 的环境项只有漫反射和边缘光。SSR 无需替换 Toon 表面的探针镜面项。
+    SurfaceProbeSpecular = vec4(0.0);
+    SurfaceReflectionResponse = vec4(0.0);
+#else
     vec3 V = normalize(viewPos - fs_in.FragPos);
     vec3 f0 = getF0(getBaseColor(), getMetallic());
     vec3 fresnel = FresnelSchlickRoughness(max(dot(N, V), 0.0), f0, roughnessValue);
@@ -324,6 +410,7 @@ void main() {
     float scale = getAmbientOcclusion() * (hasIBL ? iblIntensity : 1.0);
     SurfaceProbeSpecular = vec4(specular.probe * scale, 0.0);
     SurfaceReflectionResponse = vec4(specular.response * scale, 0.0);
+#endif
 #else
     if (alphaMode != 2) alpha = 1.0;
     if (visualizeDirectionalCascades) {
@@ -336,8 +423,16 @@ void main() {
     float metalness = getMetallic();
     float ao = getAmbientOcclusion();
 
+#ifdef ENGINE_TOON_FORWARD
+    vec3 ambient = hasIBL ? texture(irradianceMap, N).rgb * ambientColor : ambientColor;
+    float rimScore = 1.0 - clamp(dot(N, V), 0.0, 1.0);
+    float rimWidth = dot(derivatives.normal, abs(V)) + derivatives.position / max(length(viewPos - fs_in.FragPos), 0.001);
+    PbrLighting indirect = PbrLighting(ambient * albedo, toonRimColor * toonBand(rimScore, toonRimThreshold, rimWidth));
+#else
+    ToonDerivatives derivatives = ToonDerivatives(vec3(0.0), 0.0, 0.0, 0.0);
     PbrLighting indirect = hasIBL ? evaluateIBL(albedo, metalness, roughnessValue, N, V)
         : PbrLighting(ambientColor * albedo, vec3(0.0));
+#endif
     if (hasEngineScreenSpaceAo) indirect.diffuse *= texelFetch(engineScreenSpaceInput, ivec2(gl_FragCoord.xy), 0).r;
     // 材质 AO 继续作用于两项环境光照。分出的漫反射与镜面项可独立参与屏幕空间合成。
     float indirectScale = ao * (hasIBL ? iblIntensity : 1.0);
@@ -347,7 +442,7 @@ void main() {
         vec3 L = normalize(-light.direction);
         vec3 radiance = light.color * light.intensity;
         float shadow = receiveShadows ? DirectionShadow(fs_in.FragPosLightSpace, N) : 0.0;
-        addDirectLight(direct, evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance * (1.0 - shadow)));
+        addDirectLight(direct, evaluateDirectLight(albedo, metalness, roughnessValue, N, V, L, radiance, 1.0 - shadow, derivatives, 0.0));
     }
 
 #ifdef ENGINE_CLUSTERED_LIGHTS
@@ -355,7 +450,7 @@ void main() {
     for (uint i = 0u; i < span.y; ++i) {
         LocalLightData entry = clusterLights.values[clusterIndices.values[span.x + i]];
         addDirectLight(direct, evaluateLocalLight(albedo, metalness, roughnessValue, N, V, entry.positionRange, entry.colorIntensity,
-            entry.attenuationInnerCos, entry.directionOuterCos, entry.firstShadowTile, entry.kind != 0));
+            entry.attenuationInnerCos, entry.directionOuterCos, entry.firstShadowTile, entry.kind != 0, derivatives));
     }
 #else
     int lightCount = clamp(pointLightCount, 0, point.length());
@@ -363,14 +458,14 @@ void main() {
         Point_Light entry = point[i];
         addDirectLight(direct, evaluateLocalLight(albedo, metalness, roughnessValue, N, V, vec4(entry.position, entry.range),
             vec4(entry.color, entry.intensity), vec4(entry.constant, entry.linear, entry.quadratic, 0.0),
-            vec4(0.0), entry.firstShadowTile, false));
+            vec4(0.0), entry.firstShadowTile, false, derivatives));
     }
     int spots = clamp(spotLightCount, 0, spot.length());
     for (int i = 0; i < spots; ++i) {
         Spot_Light entry = spot[i];
         addDirectLight(direct, evaluateLocalLight(albedo, metalness, roughnessValue, N, V, vec4(entry.position, entry.range),
             vec4(entry.color, entry.intensity), vec4(entry.attenuation, entry.innerCos),
-            vec4(entry.direction, entry.outerCos), entry.shadowTile, true));
+            vec4(entry.direction, entry.outerCos), entry.shadowTile, true, derivatives));
     }
 #endif
 
