@@ -5,19 +5,34 @@ layout(rgba32f, binding = 1) writeonly uniform image2D meterOutput;
 layout(std430, binding = 0) readonly buffer Histogram {
     uint bins[ENGINE_METER_BINS];
 } histogram;
+layout(std430, binding = 2) readonly buffer MeterPercentiles {
+    uvec2 sampleBounds; // 排序后的整数范围，右端开区间。
+    vec2 edgeWeights;
+} meter;
 
 void main() {
     const float binWidth = (ENGINE_METER_MAX_LOG - ENGINE_METER_MIN_LOG) / float(ENGINE_METER_BINS);
     float logSum = 0.0;
-    uint count = 0u;
+    float kept = 0.0;
+    uint offset = 0u;
     for (int bucket = 0; bucket < ENGINE_METER_BINS; ++bucket) {
-        uint samples = histogram.bins[bucket];
-        float binCenter = ENGINE_METER_MIN_LOG + (float(bucket) + 0.5) * binWidth;
-        logSum += float(samples) * binCenter;
-        count += samples;
+        uint end = offset + histogram.bins[bucket];
+        uint first = max(offset, meter.sampleBounds.x);
+        uint last = min(end, meter.sampleBounds.y);
+        if (last > first) {
+            bool includesFirst = first == meter.sampleBounds.x;
+            bool includesLast = last == meter.sampleBounds.y && meter.sampleBounds.y - meter.sampleBounds.x > 1u;
+            // 在整数样本域裁剪整桶，只给两端的不完整样本加上 CPU 提供的权重。
+            uint fullSamples = last - first - uint(includesFirst) - uint(includesLast);
+            float weight = float(fullSamples) + (includesFirst ? meter.edgeWeights.x : 0.0) +
+                (includesLast ? meter.edgeWeights.y : 0.0);
+            float binCenter = ENGINE_METER_MIN_LOG + (float(bucket) + 0.5) * binWidth;
+            logSum += weight * binCenter;
+            kept += weight;
+        }
+        offset = end;
     }
-    float meanLog = count == 0u ? ENGINE_METER_MIN_LOG : logSum / float(count);
-    // RGBA 依次为 log2 亮度均值、像素数、瞬时目标曝光和有效标志。
-    vec4 result = vec4(meanLog, float(count), ENGINE_METER_MID_GRAY / exp2(meanLog), count == 0u ? 0.0 : 1.0);
-    imageStore(meterOutput, ivec2(0), result);
+    float meanLog = kept > 0.0 ? logSum / kept : ENGINE_METER_MIN_LOG;
+    // RGBA 保存裁剪后的 log2 亮度均值、原有像素数、瞬时目标曝光和有效标志。
+    imageStore(meterOutput, ivec2(0), vec4(meanLog, float(offset), ENGINE_METER_MID_GRAY / exp2(meanLog), kept > 0.0 ? 1.0 : 0.0));
 }

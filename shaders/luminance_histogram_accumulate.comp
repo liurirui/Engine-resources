@@ -1,7 +1,11 @@
 #version 430 core
 
 layout(local_size_x = 8, local_size_y = 8) in;
+#ifdef ENGINE_METER_SAMPLED_INPUT
+layout(binding = 1) uniform sampler2D hdrColor;
+#else
 layout(rgba32f, binding = 1) readonly uniform image2D hdrColor;
+#endif
 layout(std430, binding = 0) buffer Histogram {
     uint bins[ENGINE_METER_BINS];
 } histogram;
@@ -14,8 +18,17 @@ void main() {
 
     ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
     // 末组中越界的线程不取样，所有线程仍须到达两道组内屏障。
-    if (all(lessThan(pixel, imageSize(hdrColor)))) {
+#ifdef ENGINE_METER_SAMPLED_INPUT
+    ivec2 extent = textureSize(hdrColor, 0);
+#else
+    ivec2 extent = imageSize(hdrColor);
+#endif
+    if (all(lessThan(pixel, extent))) {
+#ifdef ENGINE_METER_SAMPLED_INPUT
+        vec3 rgb = max(texelFetch(hdrColor, pixel, 0).rgb, vec3(0.0));
+#else
         vec3 rgb = max(imageLoad(hdrColor, pixel).rgb, vec3(0.0));
+#endif
         float luminance = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
         float low = exp2(ENGINE_METER_MIN_LOG);
         if (isnan(luminance)) luminance = low;
