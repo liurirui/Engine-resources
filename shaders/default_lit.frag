@@ -23,6 +23,10 @@ layout (location = 1) out vec4 SurfaceReflectionResponse;
 #else
 layout (location = 0) out vec4 SceneColor;
 layout (location = 1) out vec4 BloomColor;
+#ifdef ENGINE_TOON_OUTLINE_CAPTURE
+layout (location = 2) out vec4 OutlineNormalWidth;
+layout (location = 3) out vec4 OutlineColorDepth;
+#endif
 #endif
 
 in VS_OUT {
@@ -99,6 +103,11 @@ uniform bool hasEngineTransmissionInput;
 #define ENGINE_TOON_FORWARD
 uniform sampler2D toonRamp;
 uniform sampler2D toonFaceMask;
+#endif
+
+#ifdef ENGINE_TOON_OUTLINE_CAPTURE
+uniform vec3 toonOutlineColor;
+uniform float toonOutlineWidth;
 #endif
 
 uniform bool hasIBL;
@@ -368,6 +377,13 @@ void main() {
 #endif
     float alpha = opacity * (hasDiffuseMap ? texture(diffuseMap, materialUV(fs_in.TexCoords, fs_in.TexCoords1, baseColorScaleSet, baseColorOffsetRotation), materialMipBias).a : 1.0);
     if (alphaMode == 1 && alpha < alphaCutoff) discard;
+#ifdef ENGINE_TOON_OUTLINE_CAPTURE
+    // 只有通过不透明深度测试并实际写颜色的片元才写轮廓。使用几何法线，忽略法线贴图细节。
+    vec3 outlineNormal = normalize(mat3(view) * fs_in.Normal);
+    if (doubleSided && !gl_FrontFacing) outlineNormal = -outlineNormal;
+    OutlineNormalWidth = vec4(outlineNormal, toonOutlineWidth);
+    OutlineColorDepth = vec4(toonOutlineColor, gl_FragCoord.z);
+#endif
 #ifdef ENGINE_RIGID_VELOCITY
     vec4 current = fs_in.currentStableClip;
     vec4 previous = fs_in.previousStableClip;
