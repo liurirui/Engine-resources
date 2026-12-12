@@ -1,5 +1,6 @@
 #version 420 core
 #include "default_lit_blocks.glsl"
+#include "mesh_deformation.glsl"
 layout (location = 0) in vec3 aPos;
 layout (location = 1) in vec3 aNormal;
 layout (location = 2) in vec2 aTexCoords;
@@ -21,12 +22,21 @@ out VS_OUT {
 } vs_out;
 
 void main() {
-    vec4 worldPosition = model * vec4(aPos, 1.0);
+    vec4 localPosition = vec4(aPos, 1.0);
+    vec3 localNormal = aNormal;
+    vec3 localTangent = aTangent;
+    vec3 localBitangent = aBitangent;
+#if defined(ENGINE_SKIN_JOINTS) || defined(ENGINE_MORPH)
+    mat4 skin = meshSkinMatrix();
+    localPosition = deformMeshPosition(aPos, skin);
+    deformMeshBasis(localNormal, localTangent, localBitangent, mat3(skin));
+#endif
+    vec4 worldPosition = model * localPosition;
     mat3 normalMatrix = mat3(transpose(inverse(model)));
 
-    vec3 N = normalize(normalMatrix * aNormal);
-    vec3 rawT = mat3(model) * aTangent;
-    vec3 rawB = mat3(model) * aBitangent;
+    vec3 N = normalize(normalMatrix * localNormal);
+    vec3 rawT = mat3(model) * localTangent;
+    vec3 rawB = mat3(model) * localBitangent;
     vec3 T;
     vec3 B;
 
