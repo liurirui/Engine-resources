@@ -23,6 +23,7 @@ struct LocalMedium {
     mat4 localFromWorld;
     vec4 albedoExtinction;
     vec4 shapeNoise;
+    vec4 phaseAmbient;
 };
 
 layout(std430, column_major, binding = 3) readonly buffer LocalMedia {

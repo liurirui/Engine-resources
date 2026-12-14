@@ -20,7 +20,7 @@
 layout(local_size_x = 4, local_size_y = 4, local_size_z = 4) in;
 layout(rgba16f, binding = 1) writeonly uniform image3D medium;
 
-float sampledDensity(LocalMedium entry, vec3 worldPosition) {
+float legacyDensity(LocalMedium entry, vec3 worldPosition) {
     vec3 p = (entry.localFromWorld * vec4(worldPosition, 1.0)).xyz;
     vec3 distance = abs(p);
     bool inside = entry.shapeNoise.x == 0.0 ? max(max(distance.x, distance.y), distance.z) <= 1.0 : dot(p, p) <= 1.0;
@@ -30,13 +30,17 @@ float sampledDensity(LocalMedium entry, vec3 worldPosition) {
     return 1.0 - entry.shapeNoise.y * (0.5 + 0.5 * wave.x * wave.y * wave.z);
 }
 
+#include "froxel_density.glsl"
+
 void main() {
     ivec3 voxel = ivec3(gl_GlobalInvocationID);
     ivec3 extent = imageSize(medium);
     if (any(greaterThanEqual(voxel, extent))) return;
     vec2 rasterSample = fogTileCenter(uvec2(voxel.xy), grid.raster.xy, grid.raster.z);
     vec3 viewRay = fogRayFromRaster(grid.inverseProjection, rasterSample, grid.raster.xy);
-    // 注入、历史和积分共用列中心射线的有效段。抖动只改变段内取样点。
+    // 历史只过滤源项。新介质的覆盖和消光须与积分共用稳定的中心射线，
+    // 否则静止的硬边会随照明采样的子格偏移反复进入和离开本列。
+    vec3 columnWorldRay = mat3(grid.worldFromView) * viewRay;
     float rayLimit = grid.extinction.w / length(viewRay);
     float start = min(fogSegmentStart(voxel.z, extent.z, grid.extinction.z, grid.extinction.w), rayLimit);
     float end = min(fogSliceFar(voxel.z + 1, extent.z, grid.extinction.z, grid.extinction.w), rayLimit);
@@ -55,17 +59,22 @@ void main() {
     float extinction = globalExtinction;
     vec3 color = grid.fogColor.rgb;
     vec3 localSource = vec3(0.0);
+    vec3 ambientSource = vec3(0.0);
     vec3 worldPosition = grid.worldFromView[3].xyz + centerFromEye;
     if (grid.raster.w > 0u && end > start) {
         uint tile = uint(voxel.y) * uint(extent.x) + uint(voxel.x);
         for (uint index = tileTable[tile]; index < tileTable[tile + 1u]; ++index) {
             LocalMedium entry = media[tileTable[index]];
-            float localExtinction = entry.albedoExtinction.a * sampledDensity(entry, worldPosition);
-            localSource += entry.albedoExtinction.rgb * localExtinction;
+            float density = entry.shapeNoise.w < 0.0 ? legacyDensity(entry, worldPosition)
+                : segmentDensity(entry, grid.worldFromView[3].xyz, columnWorldRay, start, end);
+            float localExtinction = entry.albedoExtinction.a * density;
+            vec3 scattering = entry.albedoExtinction.rgb * localExtinction;
+            localSource += scattering;
+            ambientSource += scattering * entry.phaseAmbient.w;
             extinction += localExtinction;
         }
         // 消光和源项分别相加，积分阶段读取归一化的源项。
-        color = extinction > 0.0 ? (color * globalExtinction + localSource) / extinction : vec3(0.0);
+        color = extinction > 0.0 ? (color * globalExtinction + ambientSource) / extinction : vec3(0.0);
     }
 #if defined(ENGINE_FOG_DIRECTIONAL) || defined(ENGINE_FOG_CLUSTERED)
     // 积分纹理使用 S / σt。各光源按 σs / σt、入射辐亮度与相函数累加。
