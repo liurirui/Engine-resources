@@ -43,8 +43,7 @@ vec4 fogAtTransparentFragment(ivec2 pixel, vec3 worldPosition) {
 
 #ifdef ENGINE_TRANSPARENT_GLASS_FOG
 #ifdef ENGINE_TRANSPARENT_FROXEL_FOG
-vec4 integrateCurrentFogInterval(ivec2 pixel, float frontDepth, float backDepth) {
-    ivec2 column = pixel / fragmentFogTileSize;
+vec4 integrateFogColumnInterval(ivec2 column, float frontDepth, float backDepth) {
     vec3 ray = fogRayPerViewDepth(fragmentFogInverseProjection, uvec2(column),
         uvec2(fragmentFogExtent), uint(fragmentFogTileSize));
     float lengthPerDepth = length(ray);
@@ -70,6 +69,32 @@ vec4 integrateCurrentFogInterval(ivec2 pixel, float frontDepth, float backDepth)
         if (end >= backDepth) break;
     }
     return interval;
+}
+
+vec4 mixFogIntervals(vec4 a, vec4 b, float weight) {
+    if (weight <= 0.0) return a;
+    if (weight >= 1.0) return b;
+    // 在线性域混合透射，再还原玻璃着色所需的光学厚度。
+    // 提取共同的衰减，避免两条浓雾射线的透射同时下溢。
+    float commonDepth = min(a.a, b.a);
+    float transmission = mix(exp(commonDepth - a.a), exp(commonDepth - b.a), weight);
+    return vec4(mix(a.rgb, b.rgb, weight), commonDepth - log(transmission));
+}
+
+vec4 integrateCurrentFogInterval(ivec2 pixel, float frontDepth, float backDepth) {
+    FogFootprint f = fogFootprint(pixel, uvec2(fragmentFogExtent), uint(fragmentFogTileSize));
+    vec4 rows[2];
+    for (int i = 0; i < 2; ++i) {
+        int y = i == 0 ? f.lower.y : f.upper.y;
+        vec4 left = integrateFogColumnInterval(ivec2(f.lower.x, y), frontDepth, backDepth);
+        rows[i] = left;
+        if (f.weight.x > 0.0) {
+            vec4 right = integrateFogColumnInterval(ivec2(f.upper.x, y), frontDepth, backDepth);
+            rows[i] = mixFogIntervals(left, right, f.weight.x);
+        }
+        if (f.weight.y == 0.0) return rows[0];
+    }
+    return mixFogIntervals(rows[0], rows[1], f.weight.y);
 }
 #endif
 

@@ -24,11 +24,29 @@ vec3 fogRayPerViewDepth(mat4 inverseProjection, uvec2 tile, uvec2 sceneExtent, u
 }
 
 #if defined(ENGINE_FROXEL_FOG) || defined(ENGINE_TRANSPARENT_FROXEL_FOG)
+struct FogFootprint {
+    ivec2 lower;
+    ivec2 upper;
+    vec2 weight;
+};
+
+// 像素和列都以光栅边界为原点。末列可能不足一格，插值间距由实际中心决定。
+FogFootprint fogFootprint(ivec2 pixel, uvec2 sceneExtent, uint tileSize) {
+    vec2 p = vec2(pixel) + .5;
+    ivec2 last = ivec2((sceneExtent - 1u) / tileSize);
+    ivec2 lo = clamp(ivec2(floor(p / float(tileSize) - .5)), ivec2(0), last);
+    ivec2 hi = min(lo + 1, last);
+    vec2 a = fogTileCenter(uvec2(lo), sceneExtent, tileSize);
+    vec2 b = fogTileCenter(uvec2(hi), sceneExtent, tileSize);
+    // 单列或右、上边界的两个样本重合，直接复用该列。
+    vec2 weight = clamp((p - a) / max(b - a, vec2(1.0)), 0.0, 1.0);
+    return FogFootprint(lo, hi, weight);
+}
+
 // 从同一雾列的积分边界恢复视深处的累计散射和透射。
-vec4 sampleIntegratedFog(sampler3D integratedFog, sampler3D fogMedium, ivec2 pixel, float viewDepth,
+vec4 sampleFogColumn(sampler3D integratedFog, sampler3D fogMedium, ivec2 xy, float viewDepth,
     mat4 inverseProjection, uvec2 sceneExtent, uint tileSize, float nearDistance, float maxDistance, bool interpolateIntegratedFog) {
     int levels = textureSize(integratedFog, 0).z;
-    ivec2 xy = pixel / int(tileSize);
     vec3 columnRay = fogRayPerViewDepth(inverseProjection, uvec2(xy), sceneExtent, tileSize);
     float lengthPerDepth = length(columnRay);
     float rayLimit = maxDistance / lengthPerDepth;
@@ -54,5 +72,25 @@ vec4 sampleIntegratedFog(sampler3D integratedFog, sampler3D fogMedium, ivec2 pix
         }
     }
     return vec4(scattering, start.a * exp(-opticalDepth));
+}
+
+// 邻列统一截在当前片元的视深，只重建介质项，前后景表面颜色不参与插值。
+vec4 sampleIntegratedFog(sampler3D integratedFog, sampler3D fogMedium, ivec2 pixel, float viewDepth,
+    mat4 inverseProjection, uvec2 sceneExtent, uint tileSize, float nearDistance, float maxDistance, bool interpolateIntegratedFog) {
+    FogFootprint f = fogFootprint(pixel, sceneExtent, tileSize);
+    vec4 rows[2];
+    for (int i = 0; i < 2; ++i) {
+        int y = i == 0 ? f.lower.y : f.upper.y;
+        vec4 left = sampleFogColumn(integratedFog, fogMedium, ivec2(f.lower.x, y), viewDepth,
+            inverseProjection, sceneExtent, tileSize, nearDistance, maxDistance, interpolateIntegratedFog);
+        rows[i] = left;
+        if (f.weight.x > 0.0) {
+            vec4 right = sampleFogColumn(integratedFog, fogMedium, ivec2(f.upper.x, y), viewDepth,
+                inverseProjection, sceneExtent, tileSize, nearDistance, maxDistance, interpolateIntegratedFog);
+            rows[i] = mix(left, right, f.weight.x);
+        }
+        if (f.weight.y == 0.0) return rows[0];
+    }
+    return mix(rows[0], rows[1], f.weight.y);
 }
 #endif
