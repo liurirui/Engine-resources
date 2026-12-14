@@ -85,7 +85,22 @@ void main() {
 #endif
 #ifdef ENGINE_FOG_CLUSTERED
         vec3 localAlbedo = (localFogLight.albedoAndAnisotropy.rgb * globalExtinction + localSource) / extinction;
-        color += localFroxelRadiance(localAlbedo, worldPosition, viewRay, rasterSample, centerViewDepth);
+        // 远端一层可能比光锥或遮挡物还厚。沿层内光路分段求局部入射光，
+        // 每点独立查簇和阴影，历史抖动仅在各子段内生效，不改变介质的覆盖。
+        int samples = clamp(int(grid.sampleOffset.w), 1, 8);
+        if (samples == 1) {
+            color += localFroxelRadiance(localAlbedo, worldPosition, viewRay, rasterSample, centerViewDepth);
+        } else {
+            vec3 ray = mat3(grid.worldFromView) * viewRay;
+            float limit = min(end, grid.extinction.w / length(viewRay));
+            vec3 radiance = vec3(0.0);
+            for (int i = 0; i < samples; ++i) {
+                float depth = mix(start, limit, (float(i) + 0.5 + grid.sampleOffset.z) / float(samples));
+                vec3 position = grid.worldFromView[3].xyz + ray * depth;
+                radiance += localFroxelRadiance(localAlbedo, position, viewRay, rasterSample, depth);
+            }
+            color += radiance / float(samples);
+        }
 #endif
     }
     // 相函数、反照率与可见度都已应用，只在写入时限制最终的 RGB 源项。
