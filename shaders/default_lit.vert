@@ -21,7 +21,27 @@ out VS_OUT {
 #endif
 } vs_out;
 
+#if defined(ENGINE_RIGID_INSTANCES) && !defined(ENGINE_SKIN_JOINTS) && !defined(ENGINE_MORPH)
+uniform mat4 instanceModels[ENGINE_RIGID_INSTANCES];
+#ifdef ENGINE_RIGID_VELOCITY
+uniform mat4 instancePreviousClips[ENGINE_RIGID_INSTANCES];
+#endif
+#endif
+
 void main() {
+    // 逐项绘制和每批首项均读取原有参数，切换绘制方式不依赖上一批的数组内容。
+    mat4 objectModel = model;
+#ifdef ENGINE_RIGID_VELOCITY
+    mat4 previousClip = previousClipFromLocal;
+#endif
+#if defined(ENGINE_RIGID_INSTANCES) && !defined(ENGINE_SKIN_JOINTS) && !defined(ENGINE_MORPH)
+    if (gl_InstanceID > 0) {
+        objectModel = instanceModels[gl_InstanceID];
+#ifdef ENGINE_RIGID_VELOCITY
+        previousClip = instancePreviousClips[gl_InstanceID];
+#endif
+    }
+#endif
     vec4 localPosition = vec4(aPos, 1.0);
     vec3 localNormal = aNormal;
     vec3 localTangent = aTangent;
@@ -31,12 +51,12 @@ void main() {
     localPosition = deformMeshPosition(aPos, skin);
     deformMeshBasis(localNormal, localTangent, localBitangent, mat3(skin));
 #endif
-    vec4 worldPosition = model * localPosition;
-    mat3 normalMatrix = mat3(transpose(inverse(model)));
+    vec4 worldPosition = objectModel * localPosition;
+    mat3 normalMatrix = mat3(transpose(inverse(objectModel)));
 
     vec3 N = normalize(normalMatrix * localNormal);
-    vec3 rawT = mat3(model) * localTangent;
-    vec3 rawB = mat3(model) * localBitangent;
+    vec3 rawT = mat3(objectModel) * localTangent;
+    vec3 rawB = mat3(objectModel) * localBitangent;
     vec3 T;
     vec3 B;
 
@@ -69,6 +89,6 @@ void main() {
 #if defined(ENGINE_SKIN_JOINTS) || defined(ENGINE_MORPH)
     if (hasPreviousPose) previousLocal = deformPreviousMeshPosition(aPos);
 #endif
-    vs_out.previousStableClip = previousClipFromLocal * previousLocal;
+    vs_out.previousStableClip = previousClip * previousLocal;
 #endif
 }
