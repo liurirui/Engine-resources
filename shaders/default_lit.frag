@@ -433,9 +433,11 @@ void main() {
 #endif
 #else
     if (alphaMode != 2) alpha = 1.0;
+    // 不透明和裁剪表面只贡献发光 RGB。混合表面即使完全不透光，也没有自己的刚体速度。
+    float transparentCoverage = alphaMode == 2 ? clamp(alpha, 0.0, 1.0) : 0.0;
     if (visualizeDirectionalCascades) {
         SceneColor = vec4(directionalCascadeColor(), alpha);
-        BloomColor = vec4(0.0, 0.0, 0.0, alpha);
+        BloomColor = vec4(0.0, 0.0, 0.0, transparentCoverage);
         return;
     }
     vec3 albedo = getBaseColor();
@@ -520,7 +522,7 @@ void main() {
     BloomColor = vec4(emissive * contribution, -log(max(1.0 - coverage, .000001)));
 #else
     SceneColor = vec4(rgb, alpha);
-    BloomColor = vec4(emissive, alpha);
+    BloomColor = vec4(emissive, transparentCoverage);
 #endif
 #endif
 #endif

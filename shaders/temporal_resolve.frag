@@ -10,6 +10,10 @@ uniform sampler2D previousFeedback;
 uniform vec2 jitterUV;
 #ifdef ENGINE_REACTIVE_HISTORY
 uniform sampler2D unfilteredHistory;
+uniform sampler2D currentCoverage;
+uniform sampler2D previousCoverage;
+uniform bool useCurrentCoverage;
+uniform bool usePreviousCoverage;
 uniform vec2 reactiveMin;
 uniform vec2 reactiveMax;
 uniform vec2 previousReactiveMin;
@@ -81,8 +85,13 @@ void main()
     // 八样本窗口给静止表面最高 7/8 的反馈；运动以渲染像素计，亮度突变也降低历史所占比例。
     float weight = (samples / (samples + 1.0)) / (1.0 + length(motion * vec2(sceneSize)) / 8.0 + relativeChange);
 #ifdef ENGINE_REACTIVE_HISTORY
-    bool transparent = insideBounds(TexCoords, reactiveMin, reactiveMax) ||
-        insideBounds(TexCoords - motion, previousReactiveMin, previousReactiveMax);
+    // 两张遮罩都在稳定历史网格上。当前像素精确取值，旧位置跟随背景运动并覆盖历史插值足迹。
+    bool covered = useCurrentCoverage ? texelFetch(currentCoverage, pixel, 0).r > 0.0 :
+        insideBounds(TexCoords, reactiveMin, reactiveMax);
+    vec2 previousUV = TexCoords - motion;
+    bool wasCovered = usePreviousCoverage ? textureLod(previousCoverage, previousUV, 0.0).r > 0.0 :
+        insideBounds(previousUV, previousReactiveMin, previousReactiveMax);
+    bool transparent = covered || wasCovered;
     if (transparent) weight = min(weight, 0.125);
     else if (length(motion * vec2(sceneSize)) < 0.001) {
         float change = abs(sampleY - state.b);
