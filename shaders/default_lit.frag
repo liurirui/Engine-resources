@@ -42,6 +42,10 @@ in VS_OUT {
 #endif
 } fs_in;
 
+// x 为风格混合量，y 为余弦域半过渡宽度，z 为卡通分阶权重。
+uniform vec3 engineSceneStyle;
+uniform vec3 engineShadowTint;
+
 struct Direction_Light {
     vec3 direction;
     vec3 color;
@@ -332,7 +336,22 @@ PbrLighting evaluateDirectLight(vec3 albedo, float metalness, float roughnessVal
     vec3 diffuse = albedo * mix(toonShadowColor, toonLightColor, bands * visibility) * radiance;
     return PbrLighting(diffuse, toonHighlightColor * (highlight * visibility) * radiance);
 #else
-    return evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance * visibility);
+    PbrLighting result = evaluatePBRLight(albedo, metalness, roughnessValue, N, V, L, radiance * visibility);
+    if (engineSceneStyle.x > 0.0) {
+        // 保留光源可见性、距离衰减和菲涅耳。重映射漫反射的余弦响应，并压低粗糙非金属的直接高光。
+        float cosine = max(dot(N, L), 0.0);
+        float footprint = dot(abs(L), derivatives.normal) + derivatives.position * inverseLightDistance;
+        float width = max(max(engineSceneStyle.y, .5 * footprint), .001);
+        float lightBand = smoothstep(.19 - width, .19 + width, cosine);
+        float brightBand = smoothstep(.72 - width, .72 + width, cosine);
+        float cel = .66 * lightBand + .34 * brightBand;
+        float painted = .52 * cosine + .29 * lightBand + .19 * brightBand;
+        float response = mix(painted, cel, engineSceneStyle.z) * smoothstep(0.0, .14, cosine);
+        vec3 sunny = vec3(1.12, 1.025, .89) * response / max(cosine, .001);
+        result.diffuse *= mix(vec3(1.0), sunny, engineSceneStyle.x);
+        result.specular *= 1.0 - engineSceneStyle.x * .65 * (1.0 - metalness) * roughnessValue;
+    }
+    return result;
 #endif
 }
 
@@ -378,6 +397,12 @@ void main() {
         texture(toonFaceMask, materialUV(fs_in.TexCoords, fs_in.TexCoords1, toonFaceScaleSet, toonFaceOffsetRotation), materialMipBias).r - 0.5 : 0.0;
     // 局部和聚类光在相邻片元可走不同分支。进入灯光循环或遮罩丢弃前求屏幕导数。
     ToonDerivatives derivatives = ToonDerivatives(fwidth(N), length(fwidth(fs_in.FragPos)), faceBias, fwidth(faceBias));
+#elif !defined(ENGINE_RIGID_VELOCITY) && !defined(ENGINE_NORMAL_ROUGHNESS) && !defined(ENGINE_REFLECTION_TERMS)
+    ToonDerivatives derivatives = ToonDerivatives(vec3(0.0), 0.0, 0.0, 0.0);
+    if (engineSceneStyle.x > 0.0) {
+        derivatives.normal = fwidth(N);
+        derivatives.position = length(fwidth(fs_in.FragPos));
+    }
 #endif
     float alpha = opacity * (hasDiffuseMap ? texture(diffuseMap, materialUV(fs_in.TexCoords, fs_in.TexCoords1, baseColorScaleSet, baseColorOffsetRotation), materialMipBias).a : 1.0);
     if (alphaMode == 1 && alpha < alphaCutoff) discard;
@@ -459,9 +484,9 @@ void main() {
     float rimWidth = dot(derivatives.normal, abs(V)) + derivatives.position / max(length(viewPos - fs_in.FragPos), 0.001);
     PbrLighting indirect = PbrLighting(ambient * albedo, toonRimColor * toonBand(rimScore, toonRimThreshold, rimWidth));
 #else
-    ToonDerivatives derivatives = ToonDerivatives(vec3(0.0), 0.0, 0.0, 0.0);
     PbrLighting indirect = hasIBL ? evaluateIBL(albedo, metalness, roughnessValue, N, V)
         : PbrLighting(ambientColor * albedo, vec3(0.0));
+    indirect.diffuse *= mix(vec3(1.0), engineShadowTint, engineSceneStyle.x);
 #endif
     if (hasEngineScreenSpaceAo) indirect.diffuse *= texelFetch(engineScreenSpaceInput, ivec2(gl_FragCoord.xy), 0).r;
     // 材质 AO 继续作用于两项环境光照。分出的漫反射与镜面项可独立参与屏幕空间合成。

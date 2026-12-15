@@ -1,2 +1,4 @@
 # 工程内部含按字节读取的效果数据，检出与打包必须保留写入时的换行。
 *.renderproj -text
+# 模板校验模型的内容指纹，工作树和归档需要相同的字节序列。
+objects/windtide/Hilltop.gltf text eol=lf
