@@ -6,6 +6,21 @@ uniform sampler2D screenTexture;
 uniform vec3 outputQuantizationLevels;
 uniform int ditherSeed;
 
+#ifdef ENGINE_GRAPH_PREVIEW
+uniform int previewMode;
+
+// 诊断图先映射到线性显示范围，再沿用屏幕的单次 sRGB 编码。速度单位为稳定 UV/帧。
+vec3 previewColor(vec4 value) {
+    if (previewMode == 1) return vec3(pow(max(1.0 - value.r, 0.0), 0.25));
+    if (previewMode == 2) return value.a > 0.5 ? vec3(value.rg, 0.0) : vec3(0.0);
+    if (previewMode == 3) return value.a > 0.5 ? vec3(value.b) : vec3(0.0);
+    if (previewMode == 4) return vec3(value.rg * 10.0 + 0.5, 0.5);
+    if (previewMode == 5) return vec3(value.r);
+    if (previewMode == 6) return max(value.rgb, vec3(0.0)) / (1.0 + max(value.rgb, vec3(0.0)));
+    return value.rgb;
+}
+#endif
+
 vec3 encodeSrgb(vec3 linear) {
     vec3 color = clamp(linear, 0.0, 1.0);
     vec3 powerSegment = 1.055 * pow(color, vec3(1.0 / 2.4)) - .055;
@@ -35,7 +50,11 @@ vec3 ditherEncoded(vec3 encoded) {
 }
 
 void main() {
+#ifdef ENGINE_GRAPH_PREVIEW
+    vec3 color = previewColor(texture(screenTexture, TexCoords));
+#else
     vec3 color = texture(screenTexture, TexCoords).rgb;
+#endif
 #ifdef SCREEN_FRAMEBUFFER_SRGB
     if (any(greaterThan(outputQuantizationLevels, vec3(0.0)))) {
         // 扰动在编码域按通道计算。写回线性值，由实际 sRGB 附件进行最终编码。
