@@ -1,5 +1,5 @@
 #ifdef MATERIAL_OUTDOOR_SKY
-// 在水平云层上取样，避免天空跟随相机平移。近地平线处逐渐淡出细节。
+// 按视线方向取样以消除相机平移的影响。
 float cloudField(vec2 uv) {
     vec2 cell = floor(uv);
     vec2 t = fract(uv);
@@ -12,12 +12,17 @@ float cloudField(vec2 uv) {
 
 // 方向从观察点指向天空。线性 HDR 太阳的颜色、强度与场景方向光相同。
 vec3 outdoorSky(vec3 ray) {
-    vec3 sky = mix(vec3(.65, 1.06, 1.38), vec3(.03, .22, .72), sqrt(clamp(ray.y*1.6, 0.0, 1.0)));
+    vec3 sky = mix(vec3(.56, 1.15, 1.62), vec3(.011, .275, .816), sqrt(clamp(ray.y*2.6, 0.0, 1.0)));
 #ifdef MATERIAL_OUTDOOR_SKY
-    vec2 uv = ray.xz / max(ray.y + .12, .12);
-    float cloud = .64 * cloudField(uv) + .25 * cloudField(uv*2.6) + .11 * cloudField(uv*6.5);
-    vec3 bright = mix(vec3(.89, 1.14, 1.38), vec3(2.24, 2.13, 1.86), smoothstep(.6, .72, cloud));
-    sky = mix(sky, bright, smoothstep(.03, .17, ray.y) * smoothstep(.53, .61, cloud));
+    // 把方向投影到倾斜的噪声平面。低频控制云团轮廓，高频打散边缘。
+    vec2 uv = vec2(ray.x * 4.7 - ray.z * 3.6, ray.y * 7.45 + ray.x * 1.35 + ray.z);
+    float shape = .58 * cloudField(uv) + .26 * cloudField(uv*2.25) + .11 * cloudField(uv*5.0) +
+        .05 * cloudField(uv*10.0);
+    float top = smoothstep(.08, .39, ray.y);
+    float cloud = shape + .067 - .24 * top + .036 * cloudField(uv * 21.0);
+    vec3 lightEdge = mix(vec3(.56, .87, 1.36), vec3(2.67, 2.91, 3.13),
+        smoothstep(.44, .665, shape + .078*top));
+    sky = mix(sky, lightEdge, smoothstep(.014, .094, ray.y) * smoothstep(.56, .586, cloud));
 #endif
     if (light.intensity > 0.0 && dot(light.direction, light.direction) > 1e-8) {
         float sun = max(dot(ray, normalize(-light.direction)), 0.0);
@@ -53,15 +58,15 @@ vec3 lakeSurface(vec3 lit, vec3 base, vec3 V, vec3 N) {
         if (back > 0.0)
             depth = max(0.0, back + eye.z) * abs(viewPos.y - fs_in.FragPos.y) / max(-eye.z, .001);
     }
-    float shallow = exp(-.65 * depth);
+    float shallow = exp(-.58 * depth);
     float fresnel = .02 + .98 * pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 5.0);
-    vec3 body = mix(base * .67, base * 1.44 + vec3(.03, .14, .06), shallow);
+    vec3 body = mix(base * vec3(.64, .52, .72), base * 1.4 + vec3(.045, .15, .035), shallow);
     vec3 water = mix(mix(body, lit, .22 + .26 * shallow), outdoorSky(reflect(-V, N)), fresnel);
     vec2 p = fs_in.FragPos.xz;
     float broken = sin(dot(p, vec2(.44, .14)) + lakeTime*.31) + cos(dot(p, vec2(.21, .84)));
     float glint = smoothstep(.033, .055, N.x - .68*N.z) * smoothstep(-.65, .6, broken);
-    water += vec3(.18, .32, .32) * glint * glint;
-    float crest = .23 + .065 * sin(lakeTime * 2.0 + dot(fs_in.FragPos.xz, vec2(2.8, 1.3)));
-    return mix(water, vec3(.87, 1.07, 1.04), (1.0 - smoothstep(crest * .4, crest, depth)) * .78);
+    water += vec3(.148, .23, .24) * glint * glint;
+    float crest = .16 + .056 * sin(lakeTime * 2.0 + dot(fs_in.FragPos.xz, vec2(2.8, 1.3)));
+    return mix(water, vec3(.87, 1.07, 1.04), (1.0 - smoothstep(crest * .4, crest, depth)) * .46);
 }
 #endif
