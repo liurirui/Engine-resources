@@ -27,5 +27,28 @@ void main()
     vec2 previousUV = TexCoords - texelFetch(velocity, pixel, 0).rg;
     if (!all(greaterThanEqual(previousUV, vec2(0.0))) || !all(lessThan(previousUV, vec2(1.0)))) return;
     float previousDepth = texelFetch(previousHistory, ivec2(floor(previousUV * vec2(historySize))), 0).a;
-    if (previousDepth > 0.0) reprojected = vec4(texture(previousHistory, previousUV).rgb, previousDepth);
+    if (previousDepth <= 0.0) return;
+#ifdef ENGINE_FOREGROUND_MOTION
+    // TAA 与 TAAU 的速度均以稳定 UV 表示。只在前一帧的历史网格上拆分双线性足迹。
+    vec2 index = previousUV * vec2(historySize) - 0.5;
+    ivec2 base = ivec2(floor(index));
+    vec2 f = fract(index);
+    // 最近纹素仍负责后续深度判定。剔除与该层不相容的颜色，避免前景渗入新露出的背景。
+    float tolerance = 0.01 + 0.01 * previousDepth;
+    vec3 sum = vec3(0.0);
+    float total = 0.0;
+    for (int y = 0; y < 2; ++y) {
+        for (int x = 0; x < 2; ++x) {
+            ivec2 tap = clamp(base + ivec2(x, y), ivec2(0), historySize - 1);
+            vec4 sampleValue = texelFetch(previousHistory, tap, 0);
+            if (sampleValue.a <= 0.0 || abs(sampleValue.a - previousDepth) > tolerance) continue;
+            float weight = (x == 0 ? 1.0 - f.x : f.x) * (y == 0 ? 1.0 - f.y : f.y);
+            sum += weight * sampleValue.rgb;
+            total += weight;
+        }
+    }
+    if (total > 0.0) reprojected = vec4(sum / total, previousDepth);
+#else
+    reprojected = vec4(texture(previousHistory, previousUV).rgb, previousDepth);
+#endif
 }
