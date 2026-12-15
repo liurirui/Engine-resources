@@ -11,6 +11,7 @@ uniform vec2 transparentMinUV;
 uniform vec2 transparentMaxUV;
 uniform float shutterOverFrameTime;
 uniform float maxRadiusPx;
+uniform vec2 pixelsPerDisplay;
 uniform int samplePairs;
 
 vec2 pixelUV(ivec2 pixel, vec2 extent) {
@@ -31,7 +32,7 @@ float viewDepth(float depth) {
 vec2 shutterRadius(ivec2 pixel, vec2 extent) {
     // 稳定 UV 位移是本帧相对前帧的位移，中心快门的单侧长度为全轨迹的一半。
     vec2 radius = texelFetch(velocityTexture, pixel, 0).xy * extent * (0.5 * shutterOverFrameTime);
-    return radius * min(1.0, maxRadiusPx / max(length(radius), 0.0001));
+    return radius * min(1.0, maxRadiusPx / max(length(radius / pixelsPerDisplay), 0.0001));
 }
 
 float trajectoryCoverage(vec2 offset, vec2 radius) {
@@ -48,7 +49,7 @@ vec2 nearestSweepingForeground(ivec2 center, ivec2 size, float centerZ, float de
         for (int x = -1; x <= 1; ++x) {
             ivec2 pixel = center + ivec2(x,y);
             vec2 candidate = vec2(x,y);
-            float distanceSquared = dot(candidate, candidate);
+            float distanceSquared = dot(candidate / pixelsPerDisplay, candidate / pixelsPerDisplay);
             if (distanceSquared == 0.0 || distanceSquared > maxRadiusPx * maxRadiusPx || !canSample(pixel, size)) continue;
             float depth = texelFetch(sceneDepth, pixel, 0).r;
             if (depth >= 1.0 || texelFetch(validityTexture, pixel, 0).r < 0.5) continue;
@@ -101,7 +102,7 @@ void main() {
     for (int tap = -pairs; tap <= pairs; ++tap) {
         if (tap == 0) continue;
         vec2 offset = round(centerRadius * (float(tap) / float(pairs)));
-        float distanceSquared = dot(offset, offset);
+        float distanceSquared = dot(offset / pixelsPerDisplay, offset / pixelsPerDisplay);
         // 取整后的纹素中心也必须在用户给出的像素半径内。
         if (distanceSquared == 0.0 || distanceSquared > maxRadiusPx * maxRadiusPx || offset == seed) continue;
         ivec2 neighbor = center + ivec2(offset);

@@ -2,6 +2,7 @@
 uniform sampler2D nearLayer;
 uniform sampler2D layerDepth;
 uniform float maxRadius;
+uniform vec2 pixelsPerDisplay;
 layout(location = 0) out vec4 expandedNear;
 layout(location = 1) out vec4 expandedDepth;
 
@@ -13,7 +14,7 @@ float horizontalSupport(float radius, float distance) {
 void main() {
     ivec2 center = ivec2(gl_FragCoord.xy);
     ivec2 extent = textureSize(nearLayer, 0);
-    int limit = int(ceil(.5 * maxRadius));
+    int limit = int(ceil(.5 * maxRadius * pixelsPerDisplay.x));
     float remainingRadius = -1.0;
     float z = 65504.0;
     float radius = 0.0;
@@ -24,7 +25,7 @@ void main() {
         ivec2 p = center + ivec2(dx, 0);
         if (p.x < 0 || p.x >= extent.x) continue;
         vec4 sampleNear = texelFetch(nearLayer, p, 0);
-        float distance = 2.0 * abs(float(dx));
+        float distance = 2.0 * abs(float(dx)) / pixelsPerDisplay.x;
         float footprint = horizontalSupport(sampleNear.a, distance);
         if (footprint <= 0.0) continue;
         vec4 depth = texelFetch(layerDepth, p, 0);
@@ -48,7 +49,7 @@ void main() {
             ivec2 p = center + ivec2(dx, 0);
             if (p.x < 0 || p.x >= extent.x) continue;
             vec4 sampleNear = texelFetch(nearLayer, p, 0);
-            float footprint = horizontalSupport(sampleNear.a, 2.0 * abs(float(dx)));
+            float footprint = horizontalSupport(sampleNear.a, 2.0 * abs(float(dx)) / pixelsPerDisplay.x);
             if (footprint <= 0.0) continue;
             vec4 depth = texelFetch(layerDepth, p, 0);
             if (abs(depth.x - z) > tolerance) continue;

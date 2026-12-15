@@ -4,6 +4,7 @@ uniform sampler2D expandedDepth;
 uniform sampler2D farLayer;
 uniform sampler2D layerDepth;
 uniform float maxRadius;
+uniform vec2 pixelsPerDisplay;
 layout(location = 0) out vec4 blurredNear;
 layout(location = 1) out vec4 blurredFar;
 layout(location = 2) out vec4 blurredDepth;
@@ -24,7 +25,7 @@ void main() {
     vec3 nearSum = vec3(0.0);
     float nearWeight = 0.0;
     float nearCoverage = 0.0;
-    int limit = int(ceil(.5 * maxRadius));
+    int limit = int(ceil(.5 * maxRadius * pixelsPerDisplay.y));
     // 半分辨率逐行检查近层截面，再按覆盖和深度合成。
     for (int dy = -limit; dy <= limit; ++dy) {
         ivec2 p = center + ivec2(0, dy);
@@ -32,7 +33,7 @@ void main() {
         vec4 color = texelFetch(expandedNear, p, 0);
         if (color.a < 0.0) continue;
         vec4 depth = texelFetch(expandedDepth, p, 0);
-        float opacity = support(color.a, 2.0 * abs(float(dy))) * depth.z;
+        float opacity = support(color.a, 2.0 * abs(float(dy)) / pixelsPerDisplay.y) * depth.z;
         if (opacity <= 0.0) continue;
         if (depth.x + max(.015, .02 * nearest) < nearest) {
             nearSum = vec3(0.0);
@@ -54,13 +55,13 @@ void main() {
         for (int i = 0; i <= 24; ++i) {
             int ring = (i + 7) / 8;
             vec2 direction = apertureDirections[(i + 7) % 8];
-            ivec2 offset = ivec2(round(direction * float(ring) * centerFar.a / 6.0));
+            ivec2 offset = ivec2(round(direction * float(ring) * centerFar.a * pixelsPerDisplay / 6.0));
             ivec2 p = center + offset;
             if (any(lessThan(p, ivec2(0))) || any(greaterThanEqual(p, extent))) continue;
             vec4 color = texelFetch(farLayer, p, 0);
             float z = texelFetch(layerDepth, p, 0).y;
             if (color.a <= .5 || abs(z - centerDepth) > max(.015, .02 * centerDepth)) continue;
-            float distance = 2.0 * length(vec2(offset));
+            float distance = 2.0 * length(vec2(offset) / pixelsPerDisplay);
             float weight = support(min(centerFar.a, color.a), distance);
             farSum += color.rgb * weight;
             farWeight += weight;
