@@ -386,6 +386,48 @@ uvec2 fragmentLightSpan() {
 #include "outdoor.glsl"
 #endif
 
+#ifdef MATERIAL_TERRAIN_DETAIL
+// 世界坐标单位为米。用相邻格点的平滑插值打散色块，像素足迹超过格距时回归平均值。
+float terrainWash(vec2 p, float footprint) {
+    vec2 t = fract(p);
+    t = t*t*(3.0 - 2.0*t);
+    vec2 cell = mod(floor(p), 289.0);
+    vec4 seed = mod(cell.x + vec4(0.0, 1.0, 0.0, 1.0), 289.0);
+    seed = mod((34.0 * seed + 1.0) * seed, 289.0);
+    seed = mod(seed + cell.y + vec4(0.0, 0.0, 1.0, 1.0), 289.0);
+    vec4 value = fract(mod((34.0 * seed + 1.0) * seed, 289.0) / 41.0);
+    float wash = mix(mix(value.x, value.y, t.x), mix(value.z, value.w, t.x), t.y);
+    return (wash - .5) * (1.0 - smoothstep(.36, 1.2, footprint));
+}
+
+vec3 terrainTint(vec3 base, vec3 p, vec3 normal, float footprint) {
+    float upward = smoothstep(.28, .86, normal.y);
+    float grass = upward * smoothstep(.01, .12, base.g - max(base.r, base.b));
+    // 草坡以平面色斑为主，崖壁按高度叠加倾斜岩层，使用同一低频扰动连接两者。
+    vec2 plane = p.xz + p.y * vec2(.29, -.37);
+    float broad = terrainWash(plane * .117, footprint * .14);
+    float fleck = terrainWash(plane * .74 + 3.6 * broad, footprint * 1.15);
+    float brush = terrainWash(plane * 2.9 + fleck, footprint * 3.6);
+    float sunlit = smoothstep(-.19, .27, broad + .61 * fleck + .31 * brush);
+    vec3 meadow = mix(vec3(.61, .81, 1.12), vec3(1.23, 1.09, .76), sunlit);
+    float strata = terrainWash(vec2(dot(p.xz, vec2(.06, -.09)), p.y * .93 + broad), footprint);
+    vec3 rock = vec3(1.0 + .34 * broad + .23 * fleck + .39 * strata);
+    rock *= mix(vec3(.82, .94, 1.09), vec3(1.05, 1.01, .96), upward);
+    return mix(rock, meadow, grass);
+}
+#endif
+
+#ifdef MATERIAL_FOLIAGE_LIGHTING
+// 共用图集里树干和枝条保留原光照。绿色占比只控制包裹漫反射和朝向日光时的透亮边缘。
+vec3 foliageLight(vec3 base, vec3 N, vec3 V, vec3 L) {
+    float leaves = smoothstep(.015, .115, base.g - max(base.r, base.b));
+    float nl = dot(N, L);
+    float wrap = max((nl + .55) / 1.55, 0.0) - max(nl, 0.0);
+    float through = pow(max(0.0, dot(-V, L)), 4.0) * max(-nl, 0.0);
+    return leaves * base * vec3(1.48, 1.02, .48) * (.31 * wrap + .48 * through);
+}
+#endif
+
 void main() {
 #ifndef ENGINE_RIGID_VELOCITY
     // 在遮罩丢弃片元前求导，避免相邻片元走不同分支。
@@ -498,6 +540,11 @@ void main() {
         vec3 radiance = light.color * light.intensity;
         float shadow = receiveShadows ? DirectionShadow(fs_in.FragPosLightSpace, N) : 0.0;
         addDirectLight(direct, evaluateDirectLight(albedo, metalness, roughnessValue, N, V, L, radiance, 1.0 - shadow, derivatives, 0.0));
+#ifdef MATERIAL_FOLIAGE_LIGHTING
+        if (engineSceneStyle.x > 0.0)
+            direct.diffuse += foliageLight(albedo, N, V, L) * radiance * (1.0 - shadow) *
+                ((1.0 - metalness) * engineSceneStyle.x);
+#endif
     }
 
 #ifdef ENGINE_CLUSTERED_LIGHTS
@@ -526,6 +573,11 @@ void main() {
 
     vec3 emissive = getEmissiveColor();
     vec3 diffuseLighting = direct.diffuse + indirect.diffuse * indirectScale;
+#ifdef MATERIAL_TERRAIN_DETAIL
+    // 只调制漫反射。镜面 F0 和反射替换阶段仍使用同一份原始底色。
+    if (engineSceneStyle.x > 0.0)
+        diffuseLighting *= mix(vec3(1.0), terrainTint(albedo, fs_in.FragPos, N, derivatives.position), engineSceneStyle.x);
+#endif
     vec3 specularLighting = direct.specular + indirect.specular * indirectScale;
     if (hasEngineTransmissionInput && transmission > 0.0) diffuseLighting = applyTransmission(diffuseLighting, N, V, metalness);
     vec3 rgb = diffuseLighting + specularLighting + emissive;

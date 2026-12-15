@@ -14,34 +14,65 @@ float cloudField(vec2 uv) {
 vec3 outdoorSky(vec3 ray) {
     vec3 sky = mix(vec3(.56, 1.15, 1.62), vec3(.011, .275, .816), sqrt(clamp(ray.y*2.6, 0.0, 1.0)));
     float style = engineSceneStyle.x;
-    float elevation = smoothstep(-.035, .38, ray.y);
-    vec3 clearSky = mix(vec3(.56, 1.4, 2.12), vec3(.027, .328, 1.02), sqrt(elevation));
+    vec3 sunDir = vec3(0.0);
+    if (light.intensity > 0.0 && dot(light.direction, light.direction) > 1e-8)
+        sunDir = normalize(-light.direction);
+    float toward = max(dot(ray, sunDir), 0.0);
+    float warmth = toward * toward * smoothstep(0.0, 2.0, light.intensity);
+    // 保留地平线的亮雾，天顶渐变一直延伸到正上方。反射方向也使用这层底色。
+    float altitude = clamp(ray.y, 0.0, 1.0);
+    vec3 clearSky = mix(vec3(.76, 1.52, 2.08), vec3(.036, .43, 1.20),
+                        smoothstep(-.095, .31, altitude));
+    clearSky = mix(clearSky, vec3(.025, .14, .57), smoothstep(.12, .97, altitude));
+    clearSky += vec3(.23, .16, .06) * warmth;
 #ifdef MATERIAL_OUTDOOR_SKY
-    // 把方向投影到倾斜的噪声平面。低频控制云团轮廓，高频打散边缘。
-    vec2 uv = vec2(ray.x * 4.7 - ray.z * 3.6, ray.y * 7.45 + ray.x * 1.35 + ray.z);
-    float shape = .58 * cloudField(uv) + .26 * cloudField(uv*2.25) + .11 * cloudField(uv*5.0) +
-        .05 * cloudField(uv*10.0);
-    float top = smoothstep(.08, .39, ray.y);
-    float cloud = shape + .067 - .24 * top + .036 * cloudField(uv * 21.0);
-    vec3 lightEdge = mix(vec3(.56, .87, 1.36), vec3(2.67, 2.91, 3.13),
-        smoothstep(.44, .665, shape + .078*top));
-    sky = mix(sky, lightEdge, smoothstep(.014, .094, ray.y) * smoothstep(.56, .586, cloud));
-    if (style > 0.0) {
-        // 两个方向平面的噪声打散重复形状。低层云沿地平线拉长，上沿用较小的云团提亮。
-        vec2 q = vec2(ray.z * 5.1 + ray.x * 3.2, ray.y * 13.3 - ray.x * 1.6);
-        float detail = .55 * cloudField(q * 1.9) + .30 * cloudField(uv * 7.3) + .15 * cloudField(q * 8.4);
-        float mass = .7 * shape + .3 * detail + .094 - .264 * elevation;
-        float cover = smoothstep(.503, .622, mass) * smoothstep(.025, .107, ray.y);
-        float shaft = cloudField(uv * 3.1 + vec2(0.0, .32));
-        float glow = smoothstep(.39, .84, .37 * detail + .62 * elevation + .27 * shaft);
-        vec3 cumulus = mix(vec3(.64, 1.01, 1.65), vec3(2.38, 2.53, 2.8), glow);
-        cumulus += vec3(.46, .42, .28) * smoothstep(.44, .63, detail) * smoothstep(.57, .66, mass);
-        clearSky = mix(clearSky, cumulus, cover);
+    if (style < 1.0) {
+        // 把方向投影到倾斜的噪声平面。低频控制云团轮廓，高频打散边缘。
+        vec2 uv = vec2(ray.x * 4.7 - ray.z * 3.6, ray.y * 7.45 + ray.x * 1.35 + ray.z);
+        float shape = .58 * cloudField(uv) + .26 * cloudField(uv*2.25) + .11 * cloudField(uv*5.0) +
+            .05 * cloudField(uv*10.0);
+        float top = smoothstep(.08, .39, ray.y);
+        float cloud = shape + .067 - .24 * top + .036 * cloudField(uv * 21.0);
+        vec3 lightEdge = mix(vec3(.56, .87, 1.36), vec3(2.67, 2.91, 3.13),
+            smoothstep(.44, .665, shape + .078*top));
+        sky = mix(sky, lightEdge, smoothstep(.014, .094, ray.y) * smoothstep(.56, .586, cloud));
+    }
+    if (style > 0.0 && ray.y > .005 && ray.y < .62) {
+        // 将水平视角分成首尾相接的十六段。云团是扁球的并集，按相邻三段求值，
+        // 让云顶圆弧跨过分段边界。方向噪声只扰动边缘，不参与云团高度的缩放。
+        float turn = atan(ray.z, ray.x) * (16.0 / 6.2831853);
+        vec2 q = vec2(ray.x * 13.1 - ray.z * 9.4, ray.y * 18.0 + ray.z * 5.1);
+        float wisp = cloudField(q) - .5;
+        float detail = cloudField(q * 3.2) - .5;
+        float edge = .17 * wisp + .068 * detail + .03 * (cloudField(q * 7.9) - .5);
+        float density = -1.0;
+        float highlight = 0.0;
+        for (int i = -1; i <= 1; ++i) {
+            float cell = mod(floor(turn) + float(i), 16.0);
+            vec3 seed = fract(sin(cell * vec3(17.9, 41.7, 9.3) + vec3(.72, 1.67, 5.5)) * 5741.13);
+            float scale = .46 + .54 * seed.x;
+            float y = ray.y - (.045 + .093 * seed.y);
+            vec2 local = vec2(fract(turn) - float(i) - .5, y * 2.55) / scale;
+            // 宽底、主云冠及两侧小云冠。小云冠彼此覆盖，云底保留蓝灰色。
+            float base = length((local - vec2(.0, .018)) * vec2(.67, 3.3)) - .43;
+            float center = length(local - vec2(.12 - .24 * seed.z, .17)) - (.23 + .14 * seed.z);
+            float left = length(local - vec2(-.292, .102)) - .219;
+            float right = length(local - vec2(.31, .074)) - .182;
+            float cloud = edge - min(min(base, center), min(left, right));
+            density = max(density, cloud);
+            float side = dot(sunDir.xz, vec2(-ray.z, ray.x));
+            float lit = local.y + .24 * local.x * side + edge + .084 * wisp;
+            highlight = max(highlight, smoothstep(-.024, .034, cloud) * smoothstep(.03, .33, lit));
+        }
+        float coverage = smoothstep(-.025, .032, density) * smoothstep(.01, .108, ray.y);
+        vec3 cloudColor = mix(vec3(.44, .84, 1.42), vec3(2.42, 2.6, 2.73), highlight);
+        cloudColor += vec3(.57, .37, .14) * warmth * highlight;
+        clearSky = mix(clearSky, cloudColor, coverage);
     }
 #endif
     sky = mix(sky, clearSky, style);
     if (light.intensity > 0.0 && dot(light.direction, light.direction) > 1e-8) {
-        float sun = max(dot(ray, normalize(-light.direction)), 0.0);
+        float sun = toward;
         float disk = smoothstep(.99965, .99978, sun);
         sky += light.color * light.intensity * (.24 * pow(sun, 18.0) + .4 * pow(sun, 230.0) + 3.5 * disk);
     }
@@ -85,14 +116,31 @@ vec3 lakeSurface(vec3 lit, vec3 base, vec3 V, vec3 N) {
     float crest = .16 + .056 * sin(lakeTime * 2.0 + dot(fs_in.FragPos.xz, vec2(2.8, 1.3)));
     vec3 natural = mix(water, vec3(.87, 1.07, 1.04), (1.0 - smoothstep(crest * .4, crest, depth)) * .46);
     if (engineSceneStyle.x == 0.0) return natural;
-    // 浅滩跟随真实水底。远处波纹小于像素时渐隐，避免亮线在相机移动时闪动。
+    // 以世界米为单位估计相邻像素在湖面的最大跨度。近处有波尖，远处只保留宽反光带。
     float footprint = max(length(dFdx(p)), length(dFdy(p)));
-    float detail = 1.0 - smoothstep(.14, .86, footprint);
+    float detail = 1.0 - smoothstep(.105, .49, footprint);
+    float band = 1.0 - smoothstep(.48, 2.8, footprint);
+    float swell = sin(dot(p, vec2(.109, -.085)) + lakeTime * .25);
+    float wave = cos(dot(p, vec2(.057, .424)) + 2.7 * swell - lakeTime * .44);
+    float ribbon = sin(dot(p, vec2(.13, .74)) + wave + .83 * broken + lakeTime * .56);
     float ripple = sin(p.x * 3.7 + p.y * 3.27 + broken * 2.5 + lakeTime);
-    float shore = 1.0 - smoothstep(0.0, 3.4, depth + .13 * ripple * detail);
-    vec3 painted = mix(water * vec3(.55, .94, .92), vec3(.11, .78, .63) + .18 * lit, shore * .78);
-    float foam = 1.0 - smoothstep(.06, .36, depth + .11 * broken + .07 * ripple * detail);
-    float sparkle = smoothstep(.32, 1.0, ripple) * smoothstep(.3, 1.2, broken) * glint;
-    return mix(natural, mix(painted, vec3(1.4, 1.85, 1.8), .74 * foam) + .56 * sparkle * detail, engineSceneStyle.x);
+    float surface = depth + .104 * broken * band + .078 * ripple * detail;
+    float shore = 1.0 - smoothstep(.14, 3.9, surface);
+    float facing = 0.0;
+    if (light.intensity > 0.0 && dot(light.direction, light.direction) > 1e-8)
+        facing = max(0.0, dot(reflect(-V, N), normalize(-light.direction)));
+    // 保留原有湖底折射与天空反射。湖心深蓝，岸边由实际水深决定青绿色浅滩。
+    vec3 painted = mix(water * vec3(.47, .82, .94), vec3(.065, .71, .54) + .19 * lit, shore * .84);
+    painted += vec3(.013, .056, .054) * (swell + wave * band) * (.56 + .44 * shore);
+    float shine = smoothstep(-.44, .78, swell + .55 * wave) * band;
+    float streak = smoothstep(.59, 1.0, ribbon) * shine * (1.0 - smoothstep(.42, 1.65, footprint));
+    painted += vec3(.115, .213, .22) * streak * (.34 + .44 * fresnel + facing * facing);
+    float foam = 1.0 - smoothstep(.052, .293, surface);
+    float wash = 1.0 - smoothstep(.04, .22, abs(surface - .51 - .09 * wave));
+    painted = mix(painted, vec3(.66, 1.38, 1.24), .29 * wash * shine);
+    float sparkle = smoothstep(.29, .98, ripple) * smoothstep(.26, 1.19, broken) * glint;
+    painted = mix(painted, vec3(1.4, 1.85, 1.8), .74 * foam);
+    painted += vec3(.53, .59, .63) * sparkle * (.72 + facing) * detail;
+    return mix(natural, max(painted, vec3(0.0)), engineSceneStyle.x);
 }
 #endif
