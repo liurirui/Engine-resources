@@ -363,6 +363,10 @@ uvec2 fragmentLightSpan() {
 }
 #endif
 
+#if (defined(MATERIAL_LAKE) || defined(MATERIAL_OUTDOOR_SKY)) && !defined(ENGINE_RIGID_VELOCITY) && !defined(ENGINE_NORMAL_ROUGHNESS) && !defined(ENGINE_REFLECTION_TERMS)
+#include "outdoor.glsl"
+#endif
+
 void main() {
 #ifndef ENGINE_RIGID_VELOCITY
     // 在遮罩丢弃片元前求导，避免相邻片元走不同分支。
@@ -436,6 +440,14 @@ void main() {
     }
     vec3 albedo = getBaseColor();
     vec3 V = normalize(viewPos - fs_in.FragPos);
+#ifdef MATERIAL_OUTDOOR_SKY
+    SceneColor = vec4(outdoorSky(-V), 1.0);
+    BloomColor = vec4(0.0);
+    return;
+#endif
+#ifdef MATERIAL_LAKE
+    N = lakeNormal(fs_in.FragPos);
+#endif
     float metalness = getMetallic();
     float ao = getAmbientOcclusion();
 
@@ -490,6 +502,9 @@ void main() {
     vec3 specularLighting = direct.specular + indirect.specular * indirectScale;
     if (hasEngineTransmissionInput && transmission > 0.0) diffuseLighting = applyTransmission(diffuseLighting, N, V, metalness);
     vec3 rgb = diffuseLighting + specularLighting + emissive;
+#ifdef MATERIAL_LAKE
+    rgb = lakeSurface(rgb, albedo, V, N);
+#endif
 #if defined(ENGINE_TRANSPARENT_ANALYTIC_FOG) || defined(ENGINE_TRANSPARENT_FROXEL_FOG)
     // 透明表面的光沿自己的视线深度着雾，随后与已经着雾的目标按覆盖率混合。
     vec4 fragmentFog = fogAtTransparentFragment(ivec2(gl_FragCoord.xy), fs_in.FragPos);
