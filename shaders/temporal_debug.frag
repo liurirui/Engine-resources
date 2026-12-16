@@ -33,6 +33,8 @@ void main()
         // 蓝：没有前帧；紫：阶段不可用；黑：背景；黄：无运动；橙：当前分层；红：越界；青：前深度拒绝；绿：接受。
         if (hasPrevious == 0) rgb = vec3(0, 0, 1);
         else if (available != 15) rgb = vec3(1, 0, 1);
+        // 几何重投影被拒后，静止轮廓仍可能使用同一像素的覆盖历史。以实际反馈为准。
+        else if (texelFetch(thirdInput, stable, 0).r > 0.0) rgb = vec3(0, 1, 0);
         else if (first.a > 0.0) {
             ivec2 motionSize = textureSize(secondInput, 0);
             vec4 motion = texelFetch(secondInput, pixelAt(stableUV + jitterUV, motionSize), 0);
@@ -40,7 +42,7 @@ void main()
             if (motion.b <= 0.0) rgb = vec3(1, 1, 0);
             else if (abs(first.a - motion.a) > 0.01 + 0.01 * first.a) rgb = vec3(1, 0.5, 0);
             else if (any(lessThan(uv, vec2(0))) || any(greaterThanEqual(uv, vec2(1)))) rgb = vec3(1, 0, 0);
-            else if (texelFetch(thirdInput, stable, 0).a <= 0.0 || texelFetch(fourthInput, stable, 0).a <= 0.0) rgb = vec3(0, 1, 1);
+            else if (texelFetch(fourthInput, stable, 0).a <= 0.0) rgb = vec3(0, 1, 1);
             else rgb = vec3(0, 1, 0);
         }
     } else if (mode == 5 && (available & 3) == 3) {
