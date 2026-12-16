@@ -119,6 +119,35 @@ bool stationaryCoverage(ivec2 pixel, ivec2 size, ivec2 sceneSize, vec4 current, 
 }
 #endif
 
+#ifdef ENGINE_PHASE_WINDOW
+uniform sampler2D phase0;
+uniform sampler2D phase1;
+uniform sampler2D phase2;
+uniform sampler2D phase3;
+uniform sampler2D phase4;
+uniform sampler2D phase5;
+uniform sampler2D phase6;
+uniform sampler2D phase7;
+uniform bool phaseReady;
+
+// 采样位置每八帧重复一次。直接积最近一轮，避免指数反馈把刚刚采到的相位看得更重。
+bool phaseAverage(ivec2 pixel, out vec3 result)
+{
+    vec4 a = texelFetch(phase0, pixel, 0);
+    vec4 b = texelFetch(phase1, pixel, 0);
+    vec4 c = texelFetch(phase2, pixel, 0);
+    vec4 d = texelFetch(phase3, pixel, 0);
+    if (min(min(a.a, b.a), min(c.a, d.a)) < 0.0) return false;
+    vec4 e = texelFetch(phase4, pixel, 0);
+    vec4 f = texelFetch(phase5, pixel, 0);
+    vec4 g = texelFetch(phase6, pixel, 0);
+    vec4 h = texelFetch(phase7, pixel, 0);
+    if (min(min(e.a, f.a), min(g.a, h.a)) < 0.0) return false;
+    result = 0.125 * ((a.rgb + b.rgb) + (c.rgb + d.rgb) + (e.rgb + f.rgb) + (g.rgb + h.rgb));
+    return true;
+}
+#endif
+
 float luminanceChange(float current, vec3 history)
 {
     float previous = dot(history, luma);
@@ -135,6 +164,14 @@ void main()
     float sampleY = clamp(currentY, 0.0, 65504.0);
     feedback = vec4(0.0, 1.0, sampleY, 0.0);
 #ifdef ENGINE_USE_HISTORY
+#ifdef ENGINE_PHASE_WINDOW
+    vec3 meanColor;
+    if (phaseReady && phaseAverage(pixel, meanColor)) {
+        resolvedHistory.rgb = meanColor;
+        feedback.rg = vec2(0.875, 8.0);
+        return;
+    }
+#endif
     vec4 history = texelFetch(clippedHistory, pixel, 0);
     ivec2 sceneSize = textureSize(velocity, 0);
     ivec2 rasterPixel = clamp(ivec2(floor((TexCoords + jitterUV) * vec2(sceneSize))), ivec2(0), sceneSize - 1);
