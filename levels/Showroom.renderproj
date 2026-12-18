@@ -1,0 +1,483 @@
+render-project-v4 "viewer-showroom" 4
+ae3c317672137e54fe1f908b2c18fc79 "resources/objects/showroom/Studio.gltf" "" 1
+cee9c08f14983538a42a391d4b45a1b3 "resources/objects/showroom/Scissor.gltf" "" 1
+eb16494fbfd339465f2a82c9daf6159c "resources/objects/showroom/Sedan.gltf" "" 1
+f94ade9d0180700e0f0e8989ec66a95b "resources/objects/showroom/SUV.gltf" "" 1
+lighting 1 4
+"786f69fc09b8e0249aca47c77ac7ae9b" 1 -3 7 4 0 0 0 1 1 1 1 1 0 1 1 0.949000001 0.875 0.800000012 0.308074176 -0.906100512 -0.289952159 8 0 1 0.0900000036 0.0320000015 20 28 1 2048 2048 38 12 75 1 21 1 0.5 0.100000001 0 2 0.25 0.75 0
+"3d270aeb51524614bad44750679d508d" 1 -3.61999989 4.5999999 -4.80000019 0 0 0 1 1 1 1 1 2 1 1 0.850000024 0.670000017 5.80000019 0 -0.992876828 0.119145215 9 0 1 0.0900000036 0.0320000015 18 39 1 800 600 38 12 75 1 40 1 0.5 0.100000001 0 1 0.25 0.75 0
+"1345234734892a998b4aad841c718f26" 1 3.70000005 4.5999999 -4.80000019 0 0 0 1 1 1 1 1 2 1 0.709999979 0.860000014 1 5.80000019 0 -0.992876828 0.119145215 9 0 1 0.0900000036 0.0320000015 18 39 1 800 600 38 12 75 1 40 1 0.5 0.100000001 0 1 0.25 0.75 0
+"d2eba33650034695650869a3c254ad30" 1 0.600000024 4.5999999 -0.800000012 0 0 0 1 1 1 1 1 2 1 0.839999974 0.920000017 1 4.69999981 0 -0.992876828 0.119145215 9 0 1 0.0900000036 0.0320000015 18 39 1 800 600 38 12 75 1 40 1 0.5 0.100000001 0 1 0.25 0.75 0
+nodes 1 72
+node "instance/ae3c317672137e54fe1f908b2c18fc79" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/12:侧面灯箱/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/12:分区线灯/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/12:展位嵌线/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/12:展厅前墙/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/12:幕墙框边/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/12:板岩地坪/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/12:横向天窗/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/12:横向线灯/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/12:消光背板/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/12:立柱边框/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/12:遮光百叶/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/15:展厅背景墙/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/15:竖向柔光灯/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/6:侧墙/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/6:凹槽/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/6:棚灯/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/6:横梁/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/6:立柱/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/6:饰片/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/9:地脚灯/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ae3c317672137e54fe1f908b2c18fc79/9:踢脚板/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/cee9c08f14983538a42a391d4b45a1b3" 1 0 0 0 0 -35 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/cee9c08f14983538a42a391d4b45a1b3/12:胎侧橡胶/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/cee9c08f14983538a42a391d4b45a1b3/12:胎面橡胶/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/cee9c08f14983538a42a391d4b45a1b3/12:车身接缝/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/cee9c08f14983538a42a391d4b45a1b3/12:金属车漆/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/cee9c08f14983538a42a391d4b45a1b3/12:隔热车窗/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/cee9c08f14983538a42a391d4b45a1b3/15:枪灰色合金/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/cee9c08f14983538a42a391d4b45a1b3/15:车灯反射杯/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/cee9c08f14983538a42a391d4b45a1b3/15:铣削铝合金/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/cee9c08f14983538a42a391d4b45a1b3/18:轮眉与下护板/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/cee9c08f14983538a42a391d4b45a1b3/18:黑色亮面饰条/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/cee9c08f14983538a42a391d4b45a1b3/6:亮铬/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/cee9c08f14983538a42a391d4b45a1b3/6:卡钳/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/cee9c08f14983538a42a391d4b45a1b3/6:尾灯/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/cee9c08f14983538a42a391d4b45a1b3/9:日行灯/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/cee9c08f14983538a42a391d4b45a1b3/9:进气口/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/eb16494fbfd339465f2a82c9daf6159c" 1 -3.9000001 0 -4.80000019 0 39 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/eb16494fbfd339465f2a82c9daf6159c/12:胎侧橡胶/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/eb16494fbfd339465f2a82c9daf6159c/12:胎面橡胶/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/eb16494fbfd339465f2a82c9daf6159c/12:车身接缝/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/eb16494fbfd339465f2a82c9daf6159c/12:金属车漆/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/eb16494fbfd339465f2a82c9daf6159c/12:隔热车窗/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/eb16494fbfd339465f2a82c9daf6159c/15:枪灰色合金/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/eb16494fbfd339465f2a82c9daf6159c/15:车灯反射杯/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/eb16494fbfd339465f2a82c9daf6159c/15:铣削铝合金/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/eb16494fbfd339465f2a82c9daf6159c/18:轮眉与下护板/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/eb16494fbfd339465f2a82c9daf6159c/18:黑色亮面饰条/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/eb16494fbfd339465f2a82c9daf6159c/6:亮铬/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/eb16494fbfd339465f2a82c9daf6159c/6:卡钳/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/eb16494fbfd339465f2a82c9daf6159c/6:尾灯/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/eb16494fbfd339465f2a82c9daf6159c/9:反射条/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/eb16494fbfd339465f2a82c9daf6159c/9:日行灯/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/eb16494fbfd339465f2a82c9daf6159c/9:进气口/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/f94ade9d0180700e0f0e8989ec66a95b" 1 3.9000001 0 -4.80000019 0 -46 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/f94ade9d0180700e0f0e8989ec66a95b/12:胎侧橡胶/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/f94ade9d0180700e0f0e8989ec66a95b/12:胎面橡胶/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/f94ade9d0180700e0f0e8989ec66a95b/12:车身接缝/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/f94ade9d0180700e0f0e8989ec66a95b/12:金属车漆/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/f94ade9d0180700e0f0e8989ec66a95b/12:隔热车窗/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/f94ade9d0180700e0f0e8989ec66a95b/15:枪灰色合金/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/f94ade9d0180700e0f0e8989ec66a95b/15:车灯反射杯/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/f94ade9d0180700e0f0e8989ec66a95b/15:铣削铝合金/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/f94ade9d0180700e0f0e8989ec66a95b/18:轮眉与下护板/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/f94ade9d0180700e0f0e8989ec66a95b/18:黑色亮面饰条/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/f94ade9d0180700e0f0e8989ec66a95b/6:亮铬/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/f94ade9d0180700e0f0e8989ec66a95b/6:卡钳/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/f94ade9d0180700e0f0e8989ec66a95b/6:尾灯/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/f94ade9d0180700e0f0e8989ec66a95b/9:反射条/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/f94ade9d0180700e0f0e8989ec66a95b/9:日行灯/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/f94ade9d0180700e0f0e8989ec66a95b/9:进气口/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+hierarchy 1 76
+link "instance/ae3c317672137e54fe1f908b2c18fc79" "root"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/12:板岩地坪/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/15:展厅背景墙/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/6:凹槽/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/12:消光背板/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/12:横向线灯/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/15:竖向柔光灯/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/12:幕墙框边/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/12:遮光百叶/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/6:饰片/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/12:分区线灯/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/6:侧墙/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/9:地脚灯/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/6:立柱/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/12:侧面灯箱/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/12:立柱边框/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/9:踢脚板/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/6:横梁/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/6:棚灯/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/12:展厅前墙/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/12:横向天窗/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/ae3c317672137e54fe1f908b2c18fc79/12:展位嵌线/0" "instance/ae3c317672137e54fe1f908b2c18fc79"
+link "instance/cee9c08f14983538a42a391d4b45a1b3" "root"
+link "instance/cee9c08f14983538a42a391d4b45a1b3/12:金属车漆/0" "instance/cee9c08f14983538a42a391d4b45a1b3"
+link "instance/cee9c08f14983538a42a391d4b45a1b3/12:车身接缝/0" "instance/cee9c08f14983538a42a391d4b45a1b3"
+link "instance/cee9c08f14983538a42a391d4b45a1b3/6:亮铬/0" "instance/cee9c08f14983538a42a391d4b45a1b3"
+link "instance/cee9c08f14983538a42a391d4b45a1b3/12:隔热车窗/0" "instance/cee9c08f14983538a42a391d4b45a1b3"
+link "instance/cee9c08f14983538a42a391d4b45a1b3/18:黑色亮面饰条/0" "instance/cee9c08f14983538a42a391d4b45a1b3"
+link "instance/cee9c08f14983538a42a391d4b45a1b3/9:进气口/0" "instance/cee9c08f14983538a42a391d4b45a1b3"
+link "instance/cee9c08f14983538a42a391d4b45a1b3/15:枪灰色合金/0" "instance/cee9c08f14983538a42a391d4b45a1b3"
+link "instance/cee9c08f14983538a42a391d4b45a1b3/9:日行灯/0" "instance/cee9c08f14983538a42a391d4b45a1b3"
+link "instance/cee9c08f14983538a42a391d4b45a1b3/6:尾灯/0" "instance/cee9c08f14983538a42a391d4b45a1b3"
+link "instance/cee9c08f14983538a42a391d4b45a1b3/15:铣削铝合金/0" "instance/cee9c08f14983538a42a391d4b45a1b3"
+link "instance/cee9c08f14983538a42a391d4b45a1b3/18:轮眉与下护板/0" "instance/cee9c08f14983538a42a391d4b45a1b3"
+link "instance/cee9c08f14983538a42a391d4b45a1b3/15:车灯反射杯/0" "instance/cee9c08f14983538a42a391d4b45a1b3"
+link "instance/cee9c08f14983538a42a391d4b45a1b3/12:胎侧橡胶/0" "instance/cee9c08f14983538a42a391d4b45a1b3"
+link "instance/cee9c08f14983538a42a391d4b45a1b3/12:胎面橡胶/0" "instance/cee9c08f14983538a42a391d4b45a1b3"
+link "instance/cee9c08f14983538a42a391d4b45a1b3/6:卡钳/0" "instance/cee9c08f14983538a42a391d4b45a1b3"
+link "instance/eb16494fbfd339465f2a82c9daf6159c" "root"
+link "instance/eb16494fbfd339465f2a82c9daf6159c/12:金属车漆/0" "instance/eb16494fbfd339465f2a82c9daf6159c"
+link "instance/eb16494fbfd339465f2a82c9daf6159c/12:车身接缝/0" "instance/eb16494fbfd339465f2a82c9daf6159c"
+link "instance/eb16494fbfd339465f2a82c9daf6159c/6:亮铬/0" "instance/eb16494fbfd339465f2a82c9daf6159c"
+link "instance/eb16494fbfd339465f2a82c9daf6159c/12:隔热车窗/0" "instance/eb16494fbfd339465f2a82c9daf6159c"
+link "instance/eb16494fbfd339465f2a82c9daf6159c/18:黑色亮面饰条/0" "instance/eb16494fbfd339465f2a82c9daf6159c"
+link "instance/eb16494fbfd339465f2a82c9daf6159c/15:铣削铝合金/0" "instance/eb16494fbfd339465f2a82c9daf6159c"
+link "instance/eb16494fbfd339465f2a82c9daf6159c/9:日行灯/0" "instance/eb16494fbfd339465f2a82c9daf6159c"
+link "instance/eb16494fbfd339465f2a82c9daf6159c/6:尾灯/0" "instance/eb16494fbfd339465f2a82c9daf6159c"
+link "instance/eb16494fbfd339465f2a82c9daf6159c/9:进气口/0" "instance/eb16494fbfd339465f2a82c9daf6159c"
+link "instance/eb16494fbfd339465f2a82c9daf6159c/15:枪灰色合金/0" "instance/eb16494fbfd339465f2a82c9daf6159c"
+link "instance/eb16494fbfd339465f2a82c9daf6159c/15:车灯反射杯/0" "instance/eb16494fbfd339465f2a82c9daf6159c"
+link "instance/eb16494fbfd339465f2a82c9daf6159c/9:反射条/0" "instance/eb16494fbfd339465f2a82c9daf6159c"
+link "instance/eb16494fbfd339465f2a82c9daf6159c/12:胎侧橡胶/0" "instance/eb16494fbfd339465f2a82c9daf6159c"
+link "instance/eb16494fbfd339465f2a82c9daf6159c/12:胎面橡胶/0" "instance/eb16494fbfd339465f2a82c9daf6159c"
+link "instance/eb16494fbfd339465f2a82c9daf6159c/18:轮眉与下护板/0" "instance/eb16494fbfd339465f2a82c9daf6159c"
+link "instance/eb16494fbfd339465f2a82c9daf6159c/6:卡钳/0" "instance/eb16494fbfd339465f2a82c9daf6159c"
+link "instance/f94ade9d0180700e0f0e8989ec66a95b" "root"
+link "instance/f94ade9d0180700e0f0e8989ec66a95b/12:金属车漆/0" "instance/f94ade9d0180700e0f0e8989ec66a95b"
+link "instance/f94ade9d0180700e0f0e8989ec66a95b/18:轮眉与下护板/0" "instance/f94ade9d0180700e0f0e8989ec66a95b"
+link "instance/f94ade9d0180700e0f0e8989ec66a95b/12:车身接缝/0" "instance/f94ade9d0180700e0f0e8989ec66a95b"
+link "instance/f94ade9d0180700e0f0e8989ec66a95b/15:枪灰色合金/0" "instance/f94ade9d0180700e0f0e8989ec66a95b"
+link "instance/f94ade9d0180700e0f0e8989ec66a95b/12:隔热车窗/0" "instance/f94ade9d0180700e0f0e8989ec66a95b"
+link "instance/f94ade9d0180700e0f0e8989ec66a95b/18:黑色亮面饰条/0" "instance/f94ade9d0180700e0f0e8989ec66a95b"
+link "instance/f94ade9d0180700e0f0e8989ec66a95b/6:亮铬/0" "instance/f94ade9d0180700e0f0e8989ec66a95b"
+link "instance/f94ade9d0180700e0f0e8989ec66a95b/15:铣削铝合金/0" "instance/f94ade9d0180700e0f0e8989ec66a95b"
+link "instance/f94ade9d0180700e0f0e8989ec66a95b/9:日行灯/0" "instance/f94ade9d0180700e0f0e8989ec66a95b"
+link "instance/f94ade9d0180700e0f0e8989ec66a95b/6:尾灯/0" "instance/f94ade9d0180700e0f0e8989ec66a95b"
+link "instance/f94ade9d0180700e0f0e8989ec66a95b/9:进气口/0" "instance/f94ade9d0180700e0f0e8989ec66a95b"
+link "instance/f94ade9d0180700e0f0e8989ec66a95b/15:车灯反射杯/0" "instance/f94ade9d0180700e0f0e8989ec66a95b"
+link "instance/f94ade9d0180700e0f0e8989ec66a95b/9:反射条/0" "instance/f94ade9d0180700e0f0e8989ec66a95b"
+link "instance/f94ade9d0180700e0f0e8989ec66a95b/12:胎侧橡胶/0" "instance/f94ade9d0180700e0f0e8989ec66a95b"
+link "instance/f94ade9d0180700e0f0e8989ec66a95b/12:胎面橡胶/0" "instance/f94ade9d0180700e0f0e8989ec66a95b"
+link "instance/f94ade9d0180700e0f0e8989ec66a95b/6:卡钳/0" "instance/f94ade9d0180700e0f0e8989ec66a95b"
+link "lighting/786f69fc09b8e0249aca47c77ac7ae9b" "root"
+link "lighting/3d270aeb51524614bad44750679d508d" "root"
+link "lighting/1345234734892a998b4aad841c718f26" "root"
+link "lighting/d2eba33650034695650869a3c254ad30" "root"
+animation 1 0
+cameras 1 5
+view "b5e8d6aaf2629d9cf11a63a354836cda" 0 1.67 7.95 0 1 0 -90 -7.12 31.25
+camera "b5e8d6aaf2629d9cf11a63a354836cda" 0 1.67 7.95 0 1 0 -90 -7.12 31.25
+camera "169ec92e45ec19a6a742f1860c7ea4bf" 0 3.28 10.28 0 1 0 -90 -12.8 37
+camera "9baec23a27c3de621ddf837c85e51312" -4.3 1.54 2.32 0 1 0 -84 -7.2 32
+camera "cdbb774773a32b086503812073663d56" 4.8 1.8 2.5 0 1 0 -98 -7.5 32
+camera "87627681047c4a153e331f6cc8d7554a" 1.29 .957 4.06 0 1 0 -120 -6 33
+effects 1 0
+meshes 1 68 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/0/12:板岩地坪/0/22:/4:mesh12:板岩地坪" 6309286603530048788 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/1/15:展厅背景墙/0/25:/4:mesh15:展厅背景墙" 18338758657403513219 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/10/6:侧墙/0/15:/4:mesh6:侧墙" 6934986110726405918 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/11/9:地脚灯/0/18:/4:mesh9:地脚灯" 9571713424343208585 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/12/6:立柱/0/15:/4:mesh6:立柱" 676418554401068749 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/13/12:侧面灯箱/0/22:/4:mesh12:侧面灯箱" 15089036253627135973 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/14/12:立柱边框/0/22:/4:mesh12:立柱边框" 8354228184051023005 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/15/9:踢脚板/0/18:/4:mesh9:踢脚板" 1696376362396865604 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/16/6:横梁/0/15:/4:mesh6:横梁" 2102147311168077006 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/17/6:棚灯/0/15:/4:mesh6:棚灯" 3362709050713557801 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/18/12:展厅前墙/0/22:/4:mesh12:展厅前墙" 7104990500659581338 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/19/12:横向天窗/0/22:/4:mesh12:横向天窗" 14280732328048341761 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/2/6:凹槽/0/15:/4:mesh6:凹槽" 10434456595213840363 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/20/12:展位嵌线/0/22:/4:mesh12:展位嵌线" 12128103391053218600 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/3/12:消光背板/0/22:/4:mesh12:消光背板" 761692914429845139 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/4/12:横向线灯/0/22:/4:mesh12:横向线灯" 12878444806550808310 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/5/15:竖向柔光灯/0/25:/4:mesh15:竖向柔光灯" 15235763180399540840 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/6/12:幕墙框边/0/22:/4:mesh12:幕墙框边" 8798055654768556762 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/7/12:遮光百叶/0/22:/4:mesh12:遮光百叶" 12156917926921362473 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/8/6:饰片/0/15:/4:mesh6:饰片" 13883141997872538012 1 0 0
+mesh "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/9/12:分区线灯/0/22:/4:mesh12:分区线灯" 15264458789921258493 1 0 0
+mesh "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/0/12:金属车漆/0/22:/4:mesh12:金属车漆" 17197890486322350030 1 0 0
+mesh "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/1/12:车身接缝/0/22:/4:mesh12:车身接缝" 2356550437845485581 1 0 0
+mesh "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/10/18:轮眉与下护板/0/28:/4:mesh18:轮眉与下护板" 11613946616684636132 1 0 0
+mesh "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/11/15:车灯反射杯/0/25:/4:mesh15:车灯反射杯" 11854507374213758847 1 0 0
+mesh "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/12/12:胎侧橡胶/0/22:/4:mesh12:胎侧橡胶" 9564868464857381032 1 0 0
+mesh "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/13/12:胎面橡胶/0/22:/4:mesh12:胎面橡胶" 17723708234028835283 1 0 0
+mesh "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/14/6:卡钳/0/15:/4:mesh6:卡钳" 1986785911276854361 1 0 0
+mesh "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/2/6:亮铬/0/15:/4:mesh6:亮铬" 14722583346598485972 1 0 0
+mesh "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/3/12:隔热车窗/0/22:/4:mesh12:隔热车窗" 14121685188875364464 1 0 0
+mesh "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/4/18:黑色亮面饰条/0/28:/4:mesh18:黑色亮面饰条" 5641661094026603519 1 0 0
+mesh "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/5/9:进气口/0/18:/4:mesh9:进气口" 235355233455381351 1 0 0
+mesh "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/6/15:枪灰色合金/0/25:/4:mesh15:枪灰色合金" 6949805525199531478 1 0 0
+mesh "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/7/9:日行灯/0/18:/4:mesh9:日行灯" 10995315093438060364 1 0 0
+mesh "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/8/6:尾灯/0/15:/4:mesh6:尾灯" 5696370279838585111 1 0 0
+mesh "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/9/15:铣削铝合金/0/25:/4:mesh15:铣削铝合金" 5300056444583582950 1 0 0
+mesh "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/0/12:金属车漆/0/22:/4:mesh12:金属车漆" 299146517236339259 1 0 0
+mesh "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/1/12:车身接缝/0/22:/4:mesh12:车身接缝" 1028165895975776595 1 0 0
+mesh "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/10/15:车灯反射杯/0/25:/4:mesh15:车灯反射杯" 5282341325358390191 1 0 0
+mesh "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/11/9:反射条/0/18:/4:mesh9:反射条" 16298660753701097695 1 0 0
+mesh "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/12/12:胎侧橡胶/0/22:/4:mesh12:胎侧橡胶" 951390833435942875 1 0 0
+mesh "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/13/12:胎面橡胶/0/22:/4:mesh12:胎面橡胶" 9838961381149728897 1 0 0
+mesh "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/14/18:轮眉与下护板/0/28:/4:mesh18:轮眉与下护板" 13142561736460571180 1 0 0
+mesh "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/15/6:卡钳/0/15:/4:mesh6:卡钳" 8216127943997349263 1 0 0
+mesh "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/2/6:亮铬/0/15:/4:mesh6:亮铬" 9744690327107714693 1 0 0
+mesh "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/3/12:隔热车窗/0/22:/4:mesh12:隔热车窗" 17347503353133220098 1 0 0
+mesh "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/4/18:黑色亮面饰条/0/28:/4:mesh18:黑色亮面饰条" 14276851234089879593 1 0 0
+mesh "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/5/15:铣削铝合金/0/25:/4:mesh15:铣削铝合金" 4112441983751765912 1 0 0
+mesh "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/6/9:日行灯/0/18:/4:mesh9:日行灯" 14232385342267456068 1 0 0
+mesh "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/7/6:尾灯/0/15:/4:mesh6:尾灯" 7730307986676490124 1 0 0
+mesh "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/8/9:进气口/0/18:/4:mesh9:进气口" 9205483060346950152 1 0 0
+mesh "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/9/15:枪灰色合金/0/25:/4:mesh15:枪灰色合金" 6109190916864623890 1 0 0
+mesh "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/0/12:金属车漆/0/22:/4:mesh12:金属车漆" 18419052447559325315 1 0 0
+mesh "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/1/18:轮眉与下护板/0/28:/4:mesh18:轮眉与下护板" 12777029856597003316 1 0 0
+mesh "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/10/9:进气口/0/18:/4:mesh9:进气口" 9475734991856954612 1 0 0
+mesh "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/11/15:车灯反射杯/0/25:/4:mesh15:车灯反射杯" 7928305560279135077 1 0 0
+mesh "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/12/9:反射条/0/18:/4:mesh9:反射条" 10957259777511889578 1 0 0
+mesh "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/13/12:胎侧橡胶/0/22:/4:mesh12:胎侧橡胶" 6230886088905947966 1 0 0
+mesh "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/14/12:胎面橡胶/0/22:/4:mesh12:胎面橡胶" 4985061152509195063 1 0 0
+mesh "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/15/6:卡钳/0/15:/4:mesh6:卡钳" 1399561053182379162 1 0 0
+mesh "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/2/12:车身接缝/0/22:/4:mesh12:车身接缝" 14053887836867381303 1 0 0
+mesh "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/3/15:枪灰色合金/0/25:/4:mesh15:枪灰色合金" 13839460872830323586 1 0 0
+mesh "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/4/12:隔热车窗/0/22:/4:mesh12:隔热车窗" 5437993953717638201 1 0 0
+mesh "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/5/18:黑色亮面饰条/0/28:/4:mesh18:黑色亮面饰条" 3681185585817048640 1 0 0
+mesh "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/6/6:亮铬/0/15:/4:mesh6:亮铬" 2637564503957609208 1 0 0
+mesh "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/7/15:铣削铝合金/0/25:/4:mesh15:铣削铝合金" 16025761254303115091 1 0 0
+mesh "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/8/9:日行灯/0/18:/4:mesh9:日行灯" 1712221191659255046 1 0 0
+mesh "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/9/6:尾灯/0/15:/4:mesh6:尾灯" 14220645111368696834 1 0 0
+materials 2 54 68
+asset "source/uri/35:resources/objects/showroom/SUV.gltf/flip/19:/8:material6:亮铬"
+end
+asset "source/uri/35:resources/objects/showroom/SUV.gltf/flip/19:/8:material6:卡钳"
+end
+asset "source/uri/35:resources/objects/showroom/SUV.gltf/flip/19:/8:material6:尾灯"
+end
+asset "source/uri/35:resources/objects/showroom/SUV.gltf/flip/22:/8:material9:反射条"
+end
+asset "source/uri/35:resources/objects/showroom/SUV.gltf/flip/22:/8:material9:日行灯"
+end
+asset "source/uri/35:resources/objects/showroom/SUV.gltf/flip/22:/8:material9:进气口"
+end
+asset "source/uri/35:resources/objects/showroom/SUV.gltf/flip/26:/8:material12:胎侧橡胶"
+end
+asset "source/uri/35:resources/objects/showroom/SUV.gltf/flip/26:/8:material12:胎面橡胶"
+end
+asset "source/uri/35:resources/objects/showroom/SUV.gltf/flip/26:/8:material12:车身接缝"
+end
+asset "source/uri/35:resources/objects/showroom/SUV.gltf/flip/26:/8:material12:金属车漆"
+end
+asset "source/uri/35:resources/objects/showroom/SUV.gltf/flip/26:/8:material12:隔热车窗"
+end
+asset "source/uri/35:resources/objects/showroom/SUV.gltf/flip/29:/8:material15:枪灰色合金"
+end
+asset "source/uri/35:resources/objects/showroom/SUV.gltf/flip/29:/8:material15:车灯反射杯"
+end
+asset "source/uri/35:resources/objects/showroom/SUV.gltf/flip/29:/8:material15:铣削铝合金"
+end
+asset "source/uri/35:resources/objects/showroom/SUV.gltf/flip/32:/8:material18:轮眉与下护板"
+end
+asset "source/uri/35:resources/objects/showroom/SUV.gltf/flip/32:/8:material18:黑色亮面饰条"
+end
+asset "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/19:/8:material6:亮铬"
+end
+asset "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/19:/8:material6:卡钳"
+end
+asset "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/19:/8:material6:尾灯"
+end
+asset "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/22:/8:material9:反射条"
+end
+asset "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/22:/8:material9:日行灯"
+end
+asset "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/22:/8:material9:进气口"
+end
+asset "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/26:/8:material12:胎侧橡胶"
+end
+asset "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/26:/8:material12:胎面橡胶"
+end
+asset "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/26:/8:material12:车身接缝"
+end
+asset "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/26:/8:material12:金属车漆"
+end
+asset "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/26:/8:material12:隔热车窗"
+end
+asset "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/29:/8:material15:枪灰色合金"
+end
+asset "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/29:/8:material15:车灯反射杯"
+end
+asset "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/29:/8:material15:铣削铝合金"
+end
+asset "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/32:/8:material18:轮眉与下护板"
+end
+asset "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/32:/8:material18:黑色亮面饰条"
+end
+asset "source/uri/38:resources/objects/showroom/Studio.gltf/flip/22:/8:material9:磨砂铝"
+end
+asset "source/uri/38:resources/objects/showroom/Studio.gltf/flip/22:/8:material9:背景墙"
+end
+asset "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:乳白灯罩"
+end
+asset "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:冷灰钢板"
+end
+asset "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:板岩地面"
+end
+asset "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:石墨立柱"
+end
+asset "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:青色灯带"
+end
+asset "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/19:/8:material6:亮铬"
+end
+asset "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/19:/8:material6:卡钳"
+end
+asset "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/19:/8:material6:尾灯"
+end
+asset "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/22:/8:material9:日行灯"
+end
+asset "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/22:/8:material9:进气口"
+end
+asset "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/26:/8:material12:胎侧橡胶"
+end
+asset "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/26:/8:material12:胎面橡胶"
+end
+asset "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/26:/8:material12:车身接缝"
+end
+asset "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/26:/8:material12:金属车漆"
+end
+asset "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/26:/8:material12:隔热车窗"
+end
+asset "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/29:/8:material15:枪灰色合金"
+end
+asset "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/29:/8:material15:车灯反射杯"
+end
+asset "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/29:/8:material15:铣削铝合金"
+end
+asset "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/32:/8:material18:轮眉与下护板"
+end
+asset "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/32:/8:material18:黑色亮面饰条"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/0/12:板岩地坪/0/22:/4:mesh12:板岩地坪" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:板岩地面" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:板岩地面"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/1/15:展厅背景墙/0/25:/4:mesh15:展厅背景墙" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/22:/8:material9:背景墙" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/22:/8:material9:背景墙"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/10/6:侧墙/0/15:/4:mesh6:侧墙" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/22:/8:material9:背景墙" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/22:/8:material9:背景墙"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/11/9:地脚灯/0/18:/4:mesh9:地脚灯" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:乳白灯罩" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:乳白灯罩"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/12/6:立柱/0/15:/4:mesh6:立柱" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:石墨立柱" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:石墨立柱"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/13/12:侧面灯箱/0/22:/4:mesh12:侧面灯箱" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:乳白灯罩" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:乳白灯罩"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/14/12:立柱边框/0/22:/4:mesh12:立柱边框" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/22:/8:material9:磨砂铝" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/22:/8:material9:磨砂铝"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/15/9:踢脚板/0/18:/4:mesh9:踢脚板" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:冷灰钢板" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:冷灰钢板"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/16/6:横梁/0/15:/4:mesh6:横梁" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:石墨立柱" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:石墨立柱"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/17/6:棚灯/0/15:/4:mesh6:棚灯" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:乳白灯罩" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:乳白灯罩"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/18/12:展厅前墙/0/22:/4:mesh12:展厅前墙" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:冷灰钢板" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:冷灰钢板"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/19/12:横向天窗/0/22:/4:mesh12:横向天窗" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:乳白灯罩" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:乳白灯罩"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/2/6:凹槽/0/15:/4:mesh6:凹槽" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:石墨立柱" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:石墨立柱"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/20/12:展位嵌线/0/22:/4:mesh12:展位嵌线" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/22:/8:material9:磨砂铝" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/22:/8:material9:磨砂铝"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/3/12:消光背板/0/22:/4:mesh12:消光背板" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:冷灰钢板" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:冷灰钢板"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/4/12:横向线灯/0/22:/4:mesh12:横向线灯" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:乳白灯罩" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:乳白灯罩"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/5/15:竖向柔光灯/0/25:/4:mesh15:竖向柔光灯" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:乳白灯罩" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:乳白灯罩"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/6/12:幕墙框边/0/22:/4:mesh12:幕墙框边" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/22:/8:material9:磨砂铝" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/22:/8:material9:磨砂铝"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/7/12:遮光百叶/0/22:/4:mesh12:遮光百叶" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:石墨立柱" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:石墨立柱"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/8/6:饰片/0/15:/4:mesh6:饰片" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/22:/8:material9:磨砂铝" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/22:/8:material9:磨砂铝"
+end
+slot "instance/ae3c317672137e54fe1f908b2c18fc79/22:影棚 · 环形展台/9/12:分区线灯/0/22:/4:mesh12:分区线灯" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:青色灯带" "source/uri/38:resources/objects/showroom/Studio.gltf/flip/26:/8:material12:青色灯带"
+end
+slot "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/0/12:金属车漆/0/22:/4:mesh12:金属车漆" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/26:/8:material12:金属车漆" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/26:/8:material12:金属车漆"
+end
+slot "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/1/12:车身接缝/0/22:/4:mesh12:车身接缝" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/26:/8:material12:车身接缝" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/26:/8:material12:车身接缝"
+end
+slot "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/10/18:轮眉与下护板/0/28:/4:mesh18:轮眉与下护板" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/32:/8:material18:轮眉与下护板" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/32:/8:material18:轮眉与下护板"
+end
+slot "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/11/15:车灯反射杯/0/25:/4:mesh15:车灯反射杯" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/29:/8:material15:车灯反射杯" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/29:/8:material15:车灯反射杯"
+end
+slot "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/12/12:胎侧橡胶/0/22:/4:mesh12:胎侧橡胶" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/26:/8:material12:胎侧橡胶" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/26:/8:material12:胎侧橡胶"
+end
+slot "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/13/12:胎面橡胶/0/22:/4:mesh12:胎面橡胶" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/26:/8:material12:胎面橡胶" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/26:/8:material12:胎面橡胶"
+end
+slot "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/14/6:卡钳/0/15:/4:mesh6:卡钳" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/19:/8:material6:卡钳" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/19:/8:material6:卡钳"
+end
+slot "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/2/6:亮铬/0/15:/4:mesh6:亮铬" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/19:/8:material6:亮铬" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/19:/8:material6:亮铬"
+end
+slot "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/3/12:隔热车窗/0/22:/4:mesh12:隔热车窗" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/26:/8:material12:隔热车窗" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/26:/8:material12:隔热车窗"
+end
+slot "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/4/18:黑色亮面饰条/0/28:/4:mesh18:黑色亮面饰条" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/32:/8:material18:黑色亮面饰条" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/32:/8:material18:黑色亮面饰条"
+end
+slot "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/5/9:进气口/0/18:/4:mesh9:进气口" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/22:/8:material9:进气口" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/22:/8:material9:进气口"
+end
+slot "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/6/15:枪灰色合金/0/25:/4:mesh15:枪灰色合金" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/29:/8:material15:枪灰色合金" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/29:/8:material15:枪灰色合金"
+end
+slot "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/7/9:日行灯/0/18:/4:mesh9:日行灯" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/22:/8:material9:日行灯" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/22:/8:material9:日行灯"
+end
+slot "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/8/6:尾灯/0/15:/4:mesh6:尾灯" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/19:/8:material6:尾灯" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/19:/8:material6:尾灯"
+end
+slot "instance/cee9c08f14983538a42a391d4b45a1b3/16:流焰 · 跑车/9/15:铣削铝合金/0/25:/4:mesh15:铣削铝合金" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/29:/8:material15:铣削铝合金" "source/uri/39:resources/objects/showroom/Scissor.gltf/flip/29:/8:material15:铣削铝合金"
+end
+slot "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/0/12:金属车漆/0/22:/4:mesh12:金属车漆" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/26:/8:material12:金属车漆" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/26:/8:material12:金属车漆"
+end
+slot "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/1/12:车身接缝/0/22:/4:mesh12:车身接缝" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/26:/8:material12:车身接缝" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/26:/8:material12:车身接缝"
+end
+slot "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/10/15:车灯反射杯/0/25:/4:mesh15:车灯反射杯" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/29:/8:material15:车灯反射杯" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/29:/8:material15:车灯反射杯"
+end
+slot "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/11/9:反射条/0/18:/4:mesh9:反射条" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/22:/8:material9:反射条" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/22:/8:material9:反射条"
+end
+slot "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/12/12:胎侧橡胶/0/22:/4:mesh12:胎侧橡胶" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/26:/8:material12:胎侧橡胶" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/26:/8:material12:胎侧橡胶"
+end
+slot "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/13/12:胎面橡胶/0/22:/4:mesh12:胎面橡胶" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/26:/8:material12:胎面橡胶" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/26:/8:material12:胎面橡胶"
+end
+slot "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/14/18:轮眉与下护板/0/28:/4:mesh18:轮眉与下护板" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/32:/8:material18:轮眉与下护板" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/32:/8:material18:轮眉与下护板"
+end
+slot "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/15/6:卡钳/0/15:/4:mesh6:卡钳" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/19:/8:material6:卡钳" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/19:/8:material6:卡钳"
+end
+slot "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/2/6:亮铬/0/15:/4:mesh6:亮铬" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/19:/8:material6:亮铬" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/19:/8:material6:亮铬"
+end
+slot "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/3/12:隔热车窗/0/22:/4:mesh12:隔热车窗" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/26:/8:material12:隔热车窗" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/26:/8:material12:隔热车窗"
+end
+slot "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/4/18:黑色亮面饰条/0/28:/4:mesh18:黑色亮面饰条" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/32:/8:material18:黑色亮面饰条" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/32:/8:material18:黑色亮面饰条"
+end
+slot "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/5/15:铣削铝合金/0/25:/4:mesh15:铣削铝合金" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/29:/8:material15:铣削铝合金" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/29:/8:material15:铣削铝合金"
+end
+slot "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/6/9:日行灯/0/18:/4:mesh9:日行灯" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/22:/8:material9:日行灯" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/22:/8:material9:日行灯"
+end
+slot "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/7/6:尾灯/0/15:/4:mesh6:尾灯" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/19:/8:material6:尾灯" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/19:/8:material6:尾灯"
+end
+slot "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/8/9:进气口/0/18:/4:mesh9:进气口" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/22:/8:material9:进气口" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/22:/8:material9:进气口"
+end
+slot "instance/eb16494fbfd339465f2a82c9daf6159c/16:银川 · 轿车/9/15:枪灰色合金/0/25:/4:mesh15:枪灰色合金" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/29:/8:material15:枪灰色合金" "source/uri/37:resources/objects/showroom/Sedan.gltf/flip/29:/8:material15:枪灰色合金"
+end
+slot "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/0/12:金属车漆/0/22:/4:mesh12:金属车漆" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/26:/8:material12:金属车漆" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/26:/8:material12:金属车漆"
+end
+slot "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/1/18:轮眉与下护板/0/28:/4:mesh18:轮眉与下护板" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/32:/8:material18:轮眉与下护板" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/32:/8:material18:轮眉与下护板"
+end
+slot "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/10/9:进气口/0/18:/4:mesh9:进气口" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/22:/8:material9:进气口" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/22:/8:material9:进气口"
+end
+slot "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/11/15:车灯反射杯/0/25:/4:mesh15:车灯反射杯" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/29:/8:material15:车灯反射杯" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/29:/8:material15:车灯反射杯"
+end
+slot "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/12/9:反射条/0/18:/4:mesh9:反射条" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/22:/8:material9:反射条" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/22:/8:material9:反射条"
+end
+slot "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/13/12:胎侧橡胶/0/22:/4:mesh12:胎侧橡胶" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/26:/8:material12:胎侧橡胶" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/26:/8:material12:胎侧橡胶"
+end
+slot "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/14/12:胎面橡胶/0/22:/4:mesh12:胎面橡胶" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/26:/8:material12:胎面橡胶" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/26:/8:material12:胎面橡胶"
+end
+slot "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/15/6:卡钳/0/15:/4:mesh6:卡钳" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/19:/8:material6:卡钳" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/19:/8:material6:卡钳"
+end
+slot "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/2/12:车身接缝/0/22:/4:mesh12:车身接缝" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/26:/8:material12:车身接缝" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/26:/8:material12:车身接缝"
+end
+slot "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/3/15:枪灰色合金/0/25:/4:mesh15:枪灰色合金" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/29:/8:material15:枪灰色合金" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/29:/8:material15:枪灰色合金"
+end
+slot "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/4/12:隔热车窗/0/22:/4:mesh12:隔热车窗" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/26:/8:material12:隔热车窗" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/26:/8:material12:隔热车窗"
+end
+slot "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/5/18:黑色亮面饰条/0/28:/4:mesh18:黑色亮面饰条" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/32:/8:material18:黑色亮面饰条" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/32:/8:material18:黑色亮面饰条"
+end
+slot "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/6/6:亮铬/0/15:/4:mesh6:亮铬" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/19:/8:material6:亮铬" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/19:/8:material6:亮铬"
+end
+slot "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/7/15:铣削铝合金/0/25:/4:mesh15:铣削铝合金" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/29:/8:material15:铣削铝合金" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/29:/8:material15:铣削铝合金"
+end
+slot "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/8/9:日行灯/0/18:/4:mesh9:日行灯" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/22:/8:material9:日行灯" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/22:/8:material9:日行灯"
+end
+slot "instance/f94ade9d0180700e0f0e8989ec66a95b/13:远岚 · SUV/9/6:尾灯/0/15:/4:mesh6:尾灯" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/19:/8:material6:尾灯" "source/uri/35:resources/objects/showroom/SUV.gltf/flip/19:/8:material6:尾灯"
+end

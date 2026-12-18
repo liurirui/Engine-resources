@@ -2,3 +2,4 @@
 *.renderproj -text
 # 模板校验模型的内容指纹，工作树和归档需要相同的字节序列。
 objects/windtide/Windtide.gltf text eol=lf
+objects/showroom/*.gltf text eol=lf
