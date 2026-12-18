@@ -4,16 +4,14 @@ in vec3 WorldPos;
 uniform samplerCube environmentMap;
 uniform float roughness;
 const float PI = 3.14159265359;
-float DistributionGGX(vec3 N, vec3 H, float roughnessValue)
+// 烘焙时 V = N，半程向量变换到反射方向的概率密度为 D / 4。
+// 以每个样本代表的立体角选择源层级，避免亮灯条在粗糙反射中变成离散亮点。
+float sourceLod(float NdotH, float sampleCount, float texelSolidAngle)
 {
-    float a = roughnessValue * roughnessValue;
-    float a2 = a * a;
-    float NdotH = max(dot(N, H), 0.0);
-    float NdotH2 = NdotH * NdotH;
-    float nom = a2;
-    float denom = (NdotH2 * (a2 - 1.0) + 1.0);
-    denom = PI * denom * denom;
-    return nom / max(denom, 0.001);
+    float a2 = roughness * roughness * roughness * roughness;
+    float denom = 1.0 + (a2 - 1.0) * NdotH * NdotH;
+    float pdf = a2 / (4.0 * PI * denom * denom);
+    return max(0.0, -0.5 * log2(sampleCount * pdf * texelSolidAngle));
 }
 float RadicalInverse_VdC(uint bits)
 {
@@ -47,8 +45,14 @@ vec3 ImportanceSampleGGX(vec2 Xi, vec3 N, float roughnessValue)
 void main()
 {
     vec3 N = normalize(WorldPos);
-    vec3 R = N;
-    vec3 V = R;
+    // 镜面极限只按当前像素足迹缩小源环境。粗糙度整面一致，这里可用隐式导数。
+    if (roughness == 0.0) {
+        FragColor = vec4(texture(environmentMap, N).rgb, 1.0);
+        return;
+    }
+    vec3 V = N;
+    float faceSize = float(textureSize(environmentMap, 0).x);
+    float texelSolidAngle = 4.0 * PI / (6.0 * faceSize * faceSize);
     const uint SAMPLE_COUNT = 1024u;
     vec3 prefilteredColor = vec3(0.0);
     float totalWeight = 0.0;
@@ -60,7 +64,8 @@ void main()
         float NdotL = max(dot(N, L), 0.0);
         if(NdotL > 0.0)
         {
-            prefilteredColor += texture(environmentMap, L).rgb * NdotL;
+            float lod = sourceLod(dot(N, H), float(SAMPLE_COUNT), texelSolidAngle);
+            prefilteredColor += textureLod(environmentMap, L, lod).rgb * NdotL;
             totalWeight += NdotL;
         }
     }
