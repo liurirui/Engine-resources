@@ -163,6 +163,8 @@ layout(std140, binding = 1) uniform Material {
     vec3 occlusionOffsetRotation;
     vec3 emissiveScaleSet;
     vec3 emissiveOffsetRotation;
+    float clearcoat;
+    float clearcoatRoughness;
 #ifdef ENGINE_TOON_FORWARD
     vec3 toonLightColor;
     vec3 toonShadowColor;
@@ -280,6 +282,30 @@ struct EnvironmentSpecular {
 };
 PbrLighting evaluateIBL(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V);
 EnvironmentSpecular evaluateEnvironmentSpecular(vec3 f0, float roughnessValue, vec3 N, vec3 V);
+
+// 无清漆法线贴图时使用插值法线，让底漆颗粒只扰动底层高光。
+vec3 coatNormal() {
+    vec3 n = normalize(fs_in.Normal);
+    return doubleSided && !gl_FrontFacing ? -n : n;
+}
+
+float coatWeight(vec3 V) {
+    // 折射率 1.5 对应正入射反射率 0.04。
+    if (!(clearcoat > 0.0)) return 0.0;
+    return clamp(clearcoat, 0.0, 1.0) * FresnelSchlick(abs(dot(coatNormal(), V)), vec3(.04)).r;
+}
+
+float coatRoughness() {
+    return clamp(clearcoatRoughness, .04, 1.0);
+}
+
+// 返回尚未乘菲涅耳的镜面响应，包含入射余弦。
+float specularResponse(vec3 N, vec3 V, vec3 L, vec3 H, float r) {
+    float nl = dot(N, L);
+    float nv = dot(N, V);
+    if (nl <= 0.0 || nv <= 0.0) return 0.0;
+    return DistributionGGX(N, H, r) * GeometrySmith(N, V, L, r) * nl / max(4.0 * nv * nl, 1e-7);
+}
 
 void addDirectLight(inout PbrLighting total, PbrLighting light) {
     total.diffuse += light.diffuse;
@@ -493,7 +519,8 @@ void main() {
     vec3 f0 = getF0(getBaseColor(), getMetallic());
     EnvironmentSpecular specular = evaluateEnvironmentSpecular(f0, roughnessValue, N, V);
     // 材质 AO 同时作用于已有探针照明和替换它的屏幕镜面光。
-    float scale = getAmbientOcclusion() * (hasIBL ? iblIntensity : 1.0);
+    // 单条 SSR 光线只替换底层探针，保留清漆用自身法线与粗糙度计算的环境反射。
+    float scale = getAmbientOcclusion() * (hasIBL ? iblIntensity : 1.0) * (1.0 - coatWeight(V));
     SurfaceProbeSpecular = vec4(specular.probe * scale, 0.0);
     SurfaceReflectionResponse = vec4(specular.response * scale, 0.0);
 #endif
@@ -579,6 +606,12 @@ void main() {
 #endif
     vec3 specularLighting = direct.specular + indirect.specular * indirectScale;
     if (hasEngineTransmissionInput && transmission > 0.0) diffuseLighting = applyTransmission(diffuseLighting, N, V, metalness);
+#ifndef ENGINE_TOON_FORWARD
+    // 两层镜面已混合。漫反射、透射和自发光统一穿过一次清漆。
+    float baseWeight = 1.0 - coatWeight(V);
+    diffuseLighting *= baseWeight;
+    emissive *= baseWeight;
+#endif
     vec3 rgb = diffuseLighting + specularLighting + emissive;
 #ifdef MATERIAL_LAKE
     rgb = lakeSurface(rgb, albedo, V, N);
@@ -698,27 +731,15 @@ PbrLighting evaluatePBRLight(vec3 albedo, float metalness, float roughnessValue,
     vec3 sumVL = V + L;
     if (dot(sumVL, sumVL) < 1e-12) return PbrLighting(vec3(0.0), vec3(0.0));
     vec3 H = normalize(sumVL);
-    float NdotL = max(dot(N, L), 0.0);
-    float NdotV = max(dot(N, V), 0.0);
-    if (NdotL <= 0.0 || NdotV <= 0.0) {
-        return PbrLighting(vec3(0.0), vec3(0.0));
+    float cosine = dot(N, V) > 0.0 ? max(dot(N, L), 0.0) : 0.0;
+    vec3 F = FresnelSchlick(max(dot(H, V), 0.0), getF0(albedo, metalness));
+    vec3 diffuse = (1.0 - F) * (1.0 - metalness) * albedo * (cosine / PI);
+    vec3 specular = F * specularResponse(N, V, L, H, roughnessValue);
+    if (clearcoat > 0.0) {
+        float coat = specularResponse(coatNormal(), V, L, H, coatRoughness());
+        specular = mix(specular, vec3(coat), coatWeight(V));
     }
-
-    vec3 F0 = getF0(albedo, metalness);
-    vec3 F = FresnelSchlick(max(dot(H, V), 0.0), F0);
-    float NDF = DistributionGGX(N, H, roughnessValue);
-    float G = GeometrySmith(N, V, L, roughnessValue);
-
-    vec3 numerator = NDF * G * F;
-    float denominator = max(4.0 * NdotV * NdotL, 1e-7);
-    vec3 specularBRDF = numerator / denominator;
-
-    vec3 kS = F;
-    vec3 kD = (vec3(1.0) - kS) * (1.0 - metalness);
-    vec3 diffuseBRDF = kD * albedo / PI;
-
-    vec3 incidentLight = radiance * NdotL;
-    return PbrLighting(diffuseBRDF * incidentLight, specularBRDF * incidentLight);
+    return PbrLighting(diffuse * radiance, specular * radiance);
 }
 
 float DistributionGGX(vec3 N, vec3 H, float roughnessValue) {
@@ -749,18 +770,22 @@ vec3 FresnelSchlickRoughness(float cosTheta, vec3 F0, float roughnessValue) {
     return F0 + (max(vec3(1.0 - roughnessValue), F0) - F0) * pow(clamp(1.0 - cosTheta, 0.0, 1.0), 5.0);
 }
 
+EnvironmentSpecular sampleProbe(vec3 f0, float r, vec3 N, vec3 V) {
+    const float MAX_REFLECTION_LOD = 4.0;
+    vec3 prefiltered = textureLod(prefilterMap, reflect(-V, N), r * MAX_REFLECTION_LOD).rgb;
+    vec2 brdf = texture(brdfLUT, vec2(clamp(dot(N, V), 0.0, 1.0), r)).rg;
+    // ibl_brdf 已分别积分 Schlick 的 (1-Fc) 和 Fc，再引入视角项会重复抬亮掠射反射。
+    vec3 response = f0 * brdf.x + brdf.y;
+    return EnvironmentSpecular(prefiltered * response, response);
+}
+
 EnvironmentSpecular evaluateEnvironmentSpecular(vec3 f0, float roughnessValue, vec3 N, vec3 V) {
     vec3 tint = hasReflectionMap ? texture(reflectionMap, materialUV(fs_in.TexCoords, fs_in.TexCoords1, reflectionScaleSet, reflectionOffsetRotation), materialMipBias).rgb : vec3(1.0);
     float NdotV = clamp(dot(N, V), 0.0, 1.0);
     // 仅在没有积分表时，给 SSR 命中使用单次菲涅耳近似。
     if (!hasIBL) return EnvironmentSpecular(vec3(0.0), tint * FresnelSchlickRoughness(NdotV, f0, roughnessValue));
-    vec3 R = reflect(-V, N);
-    const float MAX_REFLECTION_LOD = 4.0;
-    vec3 prefilteredColor = textureLod(prefilterMap, R, roughnessValue * MAX_REFLECTION_LOD).rgb * tint;
-    vec2 brdf = texture(brdfLUT, vec2(NdotV, roughnessValue)).rg;
-    // ibl_brdf 已分别积分 Schlick 的 (1-Fc) 和 Fc，再引入视角项会重复抬亮掠射反射。
-    vec3 scale = f0 * brdf.x + brdf.y;
-    return EnvironmentSpecular(prefilteredColor * scale, tint * scale);
+    EnvironmentSpecular result = sampleProbe(f0, roughnessValue, N, V);
+    return EnvironmentSpecular(result.probe * tint, result.response * tint);
 }
 
 PbrLighting evaluateIBL(vec3 albedo, float metalness, float roughnessValue, vec3 N, vec3 V) {
@@ -769,6 +794,11 @@ PbrLighting evaluateIBL(vec3 albedo, float metalness, float roughnessValue, vec3
     vec3 diffuseWeight = (vec3(1.0) - fresnel) * (1.0 - metalness);
     vec3 diffuse = texture(irradianceMap, N).rgb * albedo;
     EnvironmentSpecular specular = evaluateEnvironmentSpecular(f0, roughnessValue, N, V);
+    if (clearcoat > 0.0) {
+        // F0 取 1 得到积分的 A+B，仅保留几何可见性。菲涅耳由层间权重统一计算。
+        vec3 coat = sampleProbe(vec3(1.0), coatRoughness(), coatNormal(), V).probe;
+        specular.probe = mix(specular.probe, coat, coatWeight(V));
+    }
     return PbrLighting(diffuseWeight * diffuse, specular.probe);
 }
 vec2 directionalReceiverDepthGradient(mat4 clipFromWorld) {
