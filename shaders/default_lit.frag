@@ -42,8 +42,8 @@ in VS_OUT {
 #endif
 } fs_in;
 
-// x 为风格混合量，y 为余弦域半过渡宽度，z 为卡通分阶权重。
-uniform vec3 engineSceneStyle;
+// x 为风格混合量，y 为余弦域半过渡宽度。
+uniform vec2 engineSceneStyle;
 uniform vec3 engineShadowTint;
 
 struct Direction_Light {
@@ -370,9 +370,8 @@ PbrLighting evaluateDirectLight(vec3 albedo, float metalness, float roughnessVal
         float width = max(max(engineSceneStyle.y, .5 * footprint), .001);
         float lightBand = smoothstep(.19 - width, .19 + width, cosine);
         float brightBand = smoothstep(.72 - width, .72 + width, cosine);
-        float cel = .66 * lightBand + .34 * brightBand;
         float painted = .52 * cosine + .29 * lightBand + .19 * brightBand;
-        float response = mix(painted, cel, engineSceneStyle.z) * smoothstep(0.0, .14, cosine);
+        float response = painted * smoothstep(0.0, .14, cosine);
         vec3 sunny = vec3(1.12, 1.025, .89) * response / max(cosine, .001);
         result.diffuse *= mix(vec3(1.0), sunny, engineSceneStyle.x);
         result.specular *= 1.0 - engineSceneStyle.x * .65 * (1.0 - metalness) * roughnessValue;
