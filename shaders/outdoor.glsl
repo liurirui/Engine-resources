@@ -18,6 +18,13 @@ vec3 outdoorSky(vec3 ray) {
     if (light.intensity > 0.0 && dot(light.direction, light.direction) > 1e-8)
         sunDir = normalize(-light.direction);
     float toward = max(dot(ray, sunDir), 0.0);
+#ifdef MATERIAL_OUTDOOR_IBL
+    // 天空和镜面反射共用同一张线性环境图。太阳直射由方向光提供。
+    if (hasIBL) {
+        vec3 environment = textureLod(prefilterMap, ray, 0.0).rgb * iblIntensity;
+        return environment + light.color * light.intensity * smoothstep(.99996, .99999, toward);
+    }
+#endif
     float warmth = toward * toward * smoothstep(0.0, 2.0, light.intensity);
     // 保留地平线的亮雾，天顶渐变一直延伸到正上方。反射方向也使用这层底色。
     float altitude = clamp(ray.y, 0.0, 1.0);
@@ -82,10 +89,32 @@ vec3 outdoorSky(vec3 ray) {
 #ifdef MATERIAL_LAKE
 uniform float lakeTime;
 
-// 每个波分量独立按像素足迹衰减。相位由长波调制，远处不留下整齐的平行条带。
+#ifdef MATERIAL_OUTDOOR_IBL
+// 只叠加水面斜率，不移动顶点。波矢单位为弧度/米，深水重力波满足 ω² = g|k|。
+vec2 waveSlope(vec2 p, float footprint, vec2 k, float steepness) {
+    float frequency = length(k);
+    float phase = dot(k, p) - sqrt(9.81 * frequency) * lakeTime;
+    float weight = 1.0 - smoothstep(1.2, 3.14, frequency * footprint);
+    return k * (steepness * weight * cos(phase) / frequency);
+}
+#endif
+
+// 每个波分量独立按像素足迹衰减。
 vec3 lakeNormal(vec3 position) {
     vec2 p = position.xz;
     float footprint = max(length(dFdx(p)), length(dFdy(p)));
+#ifdef MATERIAL_OUTDOOR_IBL
+    // 缓慢变化的相位打散远景的交叉条纹。短波在接近像素采样上限前逐渐消退。
+    p += 2.7 * sin(p.yx * vec2(.13, .17) + lakeTime * vec2(.19, -.15));
+    vec2 slope = waveSlope(p, footprint, vec2( .63,  .37), .011)
+               + waveSlope(p, footprint, vec2(-.28,  .93), .010)
+               + waveSlope(p, footprint, vec2(1.19, -.83), .016)
+               + waveSlope(p, footprint, vec2( .61, 1.92), .020)
+               + waveSlope(p, footprint, vec2(2.73, 1.03), .027)
+               + waveSlope(p, footprint, vec2(-2.1, 3.76), .030)
+               + waveSlope(p, footprint, vec2(5.38, -3.9), .032)
+               + waveSlope(p, footprint, vec2(4.65, 9.51), .036);
+#else
     p += vec2(sin(p.y * .45 + lakeTime * .23), cos(p.x * .37 - lakeTime * .18)) * 1.7;
     vec2 slope = vec2(.009, .016) * cos(dot(p, vec2(.32, .48)) + lakeTime * .7)
         * (1.0 - smoothstep(.36, 1.4, footprint));
@@ -93,11 +122,12 @@ vec3 lakeNormal(vec3 position) {
         * (1.0 - smoothstep(.18, .75, footprint));
     slope += vec2(-.02, .043) * cos(dot(p, vec2(-1.7, 3.8)) - lakeTime * 1.86)
         * (1.0 - smoothstep(.08, .36, footprint));
+#endif
     return normalize(vec3(-slope.x, 1.0, -slope.y));
 }
 
-vec3 lakeSurface(vec3 lit, vec3 base, vec3 V, vec3 N) {
-    float depth = 8.0;
+float lakeDepth(float fallback) {
+    float depth = fallback;
     if (hasEngineTransmissionInput) {
         // 折射输入的 alpha 是正视深，零表示天空。把视深差换成水面法向厚度的近似值。
         vec3 eye = (view * vec4(fs_in.FragPos, 1.0)).xyz;
@@ -105,6 +135,12 @@ vec3 lakeSurface(vec3 lit, vec3 base, vec3 V, vec3 N) {
         if (back > 0.0)
             depth = max(0.0, back + eye.z) * abs(viewPos.y - fs_in.FragPos.y) / max(-eye.z, .001);
     }
+    return depth;
+}
+
+#ifndef MATERIAL_OUTDOOR_IBL
+vec3 lakeSurface(vec3 lit, vec3 base, vec3 V, vec3 N) {
+    float depth = lakeDepth(8.0);
     float shallow = exp(-.58 * depth);
     float fresnel = .02 + .98 * pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 5.0);
     vec3 body = mix(base * vec3(.64, .52, .72), base * 1.4 + vec3(.045, .15, .035), shallow);
@@ -143,4 +179,5 @@ vec3 lakeSurface(vec3 lit, vec3 base, vec3 V, vec3 N) {
     painted += vec3(.53, .59, .63) * sparkle * (.72 + facing) * detail;
     return mix(natural, max(painted, vec3(0.0)), engineSceneStyle.x);
 }
+#endif
 #endif

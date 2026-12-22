@@ -207,6 +207,10 @@ vec3 FresnelSchlick(float cosTheta, vec3 F0);
 vec3 FresnelSchlickRoughness(float cosTheta, vec3 F0, float roughnessValue);
 
 #if !defined(ENGINE_RIGID_VELOCITY) && !defined(ENGINE_NORMAL_ROUGHNESS) && !defined(ENGINE_REFLECTION_TERMS)
+#if defined(MATERIAL_LAKE) || defined(MATERIAL_OUTDOOR_SKY)
+#include "outdoor.glsl"
+#endif
+
 bool validTransmissionSample(vec4 value, float exitDepth) {
     return value.a == 0.0 || value.a >= exitDepth;
 }
@@ -261,7 +265,12 @@ vec3 applyTransmission(vec3 diffuseLighting, vec3 N, vec3 V, float metalness) {
     float cosineInside = -dot(inside, N);
     if (!(cosineInside > 0.0)) return diffuseLighting;
     // 以平行界面近似玻璃，世界单位法向厚度换算为介质中的行进距离。
-    float path = min(transmissionThickness, 1000.0) / max(cosineInside, .05);
+    float thickness = min(transmissionThickness, 1000.0);
+#if defined(MATERIAL_LAKE) && defined(MATERIAL_OUTDOOR_IBL)
+    // 岸边按水底深度缩短光程，深水和屏外背景以材质厚度为上限。
+    thickness = min(thickness, lakeDepth(thickness));
+#endif
+    float path = thickness / max(cosineInside, .05);
     vec4 surfaceView = view * vec4(fs_in.FragPos, 1.0);
     vec4 exitView = surfaceView + view * vec4(inside * path, 0.0);
     float exitDepth = max(-surfaceView.z, -exitView.z);
@@ -405,10 +414,6 @@ uvec2 fragmentLightSpan() {
     float depth = -(cluster.viewFromWorld * vec4(fs_in.FragPos, 1.0)).z;
     return clusterLightSpan(gl_FragCoord.xy, depth);
 }
-#endif
-
-#if (defined(MATERIAL_LAKE) || defined(MATERIAL_OUTDOOR_SKY)) && !defined(ENGINE_RIGID_VELOCITY) && !defined(ENGINE_NORMAL_ROUGHNESS) && !defined(ENGINE_REFLECTION_TERMS)
-#include "outdoor.glsl"
 #endif
 
 #ifdef MATERIAL_TERRAIN_DETAIL
@@ -612,7 +617,7 @@ void main() {
     emissive *= baseWeight;
 #endif
     vec3 rgb = diffuseLighting + specularLighting + emissive;
-#ifdef MATERIAL_LAKE
+#if defined(MATERIAL_LAKE) && !defined(MATERIAL_OUTDOOR_IBL)
     rgb = lakeSurface(rgb, albedo, V, N);
 #endif
 #if defined(ENGINE_TRANSPARENT_ANALYTIC_FOG) || defined(ENGINE_TRANSPARENT_FROXEL_FOG)
