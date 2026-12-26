@@ -1,12 +1,42 @@
 #ifdef MATERIAL_OUTDOOR_SKY
-// 按视线方向取样以消除相机平移的影响。
-float cloudField(vec2 uv) {
-    vec2 cell = floor(uv);
-    vec2 t = fract(uv);
-    t = t*t*(3.0 - 2.0*t);
-    vec4 seed = dot(cell, vec2(17.0, 131.0)) + vec4(0, 17, 131, 148);
-    vec4 n = fract(sin(seed) * 11571.17);
-    return mix(mix(n.x, n.y, t.x), mix(n.z, n.w, t.x), t.y);
+// 在视线球面上取三维值噪声，绕过方位角接缝和天顶奇点。
+vec4 cloudCorners(ivec3 cell) {
+    uvec4 h = uint(cell.x) + uint(cell.y) * 131u + uint(cell.z) * 1733u + uvec4(0, 1, 131, 132);
+    h = (h ^ (h >> 16u)) * 0x7feb352du;
+    h = (h ^ (h >> 15u)) * 0x846ca68bu;
+    return vec4(h ^ (h >> 16u)) * (1.0 / 4294967296.0);
+}
+
+float cloudNoise(vec3 p) {
+    ivec3 cell = ivec3(floor(p));
+    vec3 t = smoothstep(vec3(0.0), vec3(1.0), fract(p));
+    vec4 corners = mix(cloudCorners(cell), cloudCorners(cell + ivec3(0, 0, 1)), t.z);
+    vec2 rows = mix(corners.xz, corners.yw, t.x);
+    return mix(rows.x, rows.y, t.y);
+}
+
+// 低频决定云团分布，第二层在云缘形成圆润的起伏。
+float cloudMass(vec3 p) {
+    return .57 * cloudNoise(p) + .26 * cloudNoise(p * 2.21 + vec3(5.2, 3.1, .4));
+}
+
+vec3 cloudSky(vec3 sky, vec3 ray, vec3 sunDir, float warmth, float style) {
+    vec3 p = ray * vec3(4.68, 7.74, 4.68) + vec3(.7, .57, 3.4);
+    float mass = cloudMass(p);
+    float detail = .106 * cloudNoise(p * 4.61) + .052 * cloudNoise(p * 10.23)
+                 + .026 * cloudNoise(p * 22.1) + .012 * cloudNoise(p * 47.3);
+    float base = smoothstep(.01, .081, ray.y);
+    float top = smoothstep(.15, .68, ray.y);
+    float density = mass + detail - (.51 + .201 * top + .289 * (1.0 - base));
+    float edge = max(mix(.046, .012, style), .65 * fwidth(density));
+    float coverage = smoothstep(-edge, edge, density) * base;
+
+    // 沿太阳方向比较两处密度，近似云冠的亮边和背光面的冷色。
+    float relief = mass - cloudMass(p + sunDir * .54);
+    float lightness = smoothstep(-.073, .214, .58 * relief + .128 * top + detail - .117);
+    vec3 color = mix(vec3(.29, .574, 1.09), vec3(1.95, 2.22, 2.73), lightness);
+    color += vec3(.62, .39, .19) * warmth * lightness;
+    return mix(sky, color, coverage);
 }
 #endif
 
@@ -32,52 +62,10 @@ vec3 outdoorSky(vec3 ray) {
                         smoothstep(-.095, .31, altitude));
     clearSky = mix(clearSky, vec3(.025, .14, .57), smoothstep(.12, .97, altitude));
     clearSky += vec3(.23, .16, .06) * warmth;
-#ifdef MATERIAL_OUTDOOR_SKY
-    if (style < 1.0) {
-        // 把方向投影到倾斜的噪声平面。低频控制云团轮廓，高频打散边缘。
-        vec2 uv = vec2(ray.x * 4.7 - ray.z * 3.6, ray.y * 7.45 + ray.x * 1.35 + ray.z);
-        float shape = .58 * cloudField(uv) + .26 * cloudField(uv*2.25) + .11 * cloudField(uv*5.0) +
-            .05 * cloudField(uv*10.0);
-        float top = smoothstep(.08, .39, ray.y);
-        float cloud = shape + .067 - .24 * top + .036 * cloudField(uv * 21.0);
-        vec3 lightEdge = mix(vec3(.56, .87, 1.36), vec3(2.67, 2.91, 3.13),
-            smoothstep(.44, .665, shape + .078*top));
-        sky = mix(sky, lightEdge, smoothstep(.014, .094, ray.y) * smoothstep(.56, .586, cloud));
-    }
-    if (style > 0.0 && ray.y > .005 && ray.y < .62) {
-        // 将水平视角分成首尾相接的十六段。云团是扁球的并集，按相邻三段求值，
-        // 让云顶圆弧跨过分段边界。方向噪声只扰动边缘，不参与云团高度的缩放。
-        float turn = atan(ray.z, ray.x) * (16.0 / 6.2831853);
-        vec2 q = vec2(ray.x * 13.1 - ray.z * 9.4, ray.y * 18.0 + ray.z * 5.1);
-        float wisp = cloudField(q) - .5;
-        float detail = cloudField(q * 3.2) - .5;
-        float edge = .17 * wisp + .068 * detail + .03 * (cloudField(q * 7.9) - .5);
-        float density = -1.0;
-        float highlight = 0.0;
-        for (int i = -1; i <= 1; ++i) {
-            float cell = mod(floor(turn) + float(i), 16.0);
-            vec3 seed = fract(sin(cell * vec3(17.9, 41.7, 9.3) + vec3(.72, 1.67, 5.5)) * 5741.13);
-            float scale = .46 + .54 * seed.x;
-            float y = ray.y - (.045 + .093 * seed.y);
-            vec2 local = vec2(fract(turn) - float(i) - .5, y * 2.55) / scale;
-            // 宽底、主云冠及两侧小云冠。小云冠彼此覆盖，云底保留蓝灰色。
-            float base = length((local - vec2(.0, .018)) * vec2(.67, 3.3)) - .43;
-            float center = length(local - vec2(.12 - .24 * seed.z, .17)) - (.23 + .14 * seed.z);
-            float left = length(local - vec2(-.292, .102)) - .219;
-            float right = length(local - vec2(.31, .074)) - .182;
-            float cloud = edge - min(min(base, center), min(left, right));
-            density = max(density, cloud);
-            float side = dot(sunDir.xz, vec2(-ray.z, ray.x));
-            float lit = local.y + .24 * local.x * side + edge + .084 * wisp;
-            highlight = max(highlight, smoothstep(-.024, .034, cloud) * smoothstep(.03, .33, lit));
-        }
-        float coverage = smoothstep(-.025, .032, density) * smoothstep(.01, .108, ray.y);
-        vec3 cloudColor = mix(vec3(.44, .84, 1.42), vec3(2.42, 2.6, 2.73), highlight);
-        cloudColor += vec3(.57, .37, .14) * warmth * highlight;
-        clearSky = mix(clearSky, cloudColor, coverage);
-    }
-#endif
     sky = mix(sky, clearSky, style);
+#ifdef MATERIAL_OUTDOOR_SKY
+    sky = cloudSky(sky, ray, sunDir, warmth, style);
+#endif
     if (light.intensity > 0.0 && dot(light.direction, light.direction) > 1e-8) {
         float sun = toward;
         float disk = smoothstep(.99965, .99978, sun);
