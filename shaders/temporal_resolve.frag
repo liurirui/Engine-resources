@@ -51,10 +51,68 @@ vec3 movingEdgeColor(ivec2 pixel, ivec2 size, vec4 current, vec2 velocityUV)
 }
 #endif
 
-#ifdef ENGINE_STATIC_COVERAGE
-uniform sampler2D stationaryHistory;
+#if defined(ENGINE_STATIC_COVERAGE) || defined(ENGINE_MOVING_COVERAGE)
+uniform sampler2D coverageHistory;
 uniform sampler2D surfaceMotion;
 uniform sampler2D surfaceValidity;
+#endif
+
+#ifdef ENGINE_MOVING_COVERAGE
+// 轮廓像素的颜色包含两层覆盖率，而深度只记录当前采样到的一层。
+// 跟随前景回查，要求前后两帧都存在同一条边，并限制两侧的相对滑动。
+bool movingCoverage(ivec2 pixel, ivec2 size, ivec2 sceneSize, vec4 current,
+                    vec4 front, vec2 previousUV, out vec3 color)
+{
+    ivec2 previousPixel = ivec2(floor(previousUV * vec2(size)));
+    if (any(lessThan(previousPixel, ivec2(1))) || any(greaterThanEqual(previousPixel, size - 1))) return false;
+    ivec2 farPixel = pixel;
+    float farDepth = front.a;
+    vec3 low = current.rgb;
+    vec3 high = current.rgb;
+    for (int y = -1; y <= 1; ++y) {
+        for (int x = -1; x <= 1; ++x) {
+            ivec2 p = clamp(pixel + ivec2(x, y), ivec2(0), size - 1);
+            vec4 sampleNow = texelFetch(currentHistory, p, 0);
+            if (sampleNow.a > farDepth) {
+                farDepth = sampleNow.a;
+                farPixel = p;
+            }
+            low = min(low, sampleNow.rgb);
+            high = max(high, sampleNow.rgb);
+        }
+    }
+    if (sameLayer(farDepth, front.a) ||
+        (!sameLayer(current.a, front.a) && !sameLayer(current.a, farDepth))) return false;
+
+    vec2 uv = (vec2(farPixel) + 0.5) / vec2(size) + jitterUV;
+    ivec2 tap = clamp(ivec2(floor(uv * vec2(sceneSize))), ivec2(0), sceneSize - 1);
+    vec4 valid = texelFetch(surfaceValidity, tap, 0);
+    vec2 farMotion = texelFetch(surfaceMotion, tap, 0).rg;
+    // 两层相对移动超过半个输出像素时，旧覆盖关系不再可靠。
+    if (valid.r < 0.5 || length((front.rg - farMotion) * vec2(size)) > 0.5) return false;
+    uvec3 bytes = uvec3(round(valid.gba * 255.0));
+    float previousFar = uintBitsToFloat((bytes.x << 24u) | (bytes.y << 16u) | (bytes.z << 8u));
+    if (previousFar <= front.b || sameLayer(previousFar, front.b)) return false;
+    bool nearFound = false;
+    bool farFound = false;
+    for (int y = -1; y <= 1; ++y) {
+        for (int x = -1; x <= 1; ++x) {
+            float depth = texelFetch(coverageHistory, previousPixel + ivec2(x, y), 0).a;
+            bool nearLayer = sameLayer(depth, front.b);
+            bool farLayer = sameLayer(depth, previousFar);
+            // 双线性足迹内不能混入第三个深度层或未写入的背景。
+            if (!nearLayer && !farLayer) return false;
+            nearFound = nearFound || nearLayer;
+            farFound = farFound || farLayer;
+        }
+    }
+    if (!nearFound || !farFound) return false;
+    color = clamp(textureLod(coverageHistory, previousUV, 0.0).rgb, low, high);
+    return true;
+}
+#endif
+
+#ifdef ENGINE_STATIC_COVERAGE
 
 bool stationarySurface(ivec2 p, ivec2 size, ivec2 sceneSize, float currentDepth)
 {
@@ -73,7 +131,7 @@ bool stationarySurface(ivec2 p, ivec2 size, ivec2 sceneSize, float currentDepth)
 // 同一个稳定像素可以被前后两层轮流覆盖。只累积颜色，绝不把混合深度留给下一帧。
 bool stationaryCoverage(ivec2 pixel, ivec2 size, ivec2 sceneSize, vec4 current, float limit, out vec3 historyColor)
 {
-    vec4 prior = texelFetch(stationaryHistory, pixel, 0);
+    vec4 prior = texelFetch(coverageHistory, pixel, 0);
     vec3 delta = current.rgb - prior.rgb;
     // 分层处前一帧可能刚好只覆盖半个像素。还要对照已累积的颜色，
     // 防止一块板移走时借用旁边同深度物体的历史。
@@ -91,7 +149,7 @@ bool stationaryCoverage(ivec2 pixel, ivec2 size, ivec2 sceneSize, vec4 current, 
         for (int x = -1; x <= 1; ++x) {
             ivec2 p = clamp(pixel + ivec2(x, y), ivec2(0), size - 1);
             vec4 sampleNow = texelFetch(currentHistory, p, 0);
-            vec4 sampleThen = texelFetch(stationaryHistory, p, 0);
+            vec4 sampleThen = texelFetch(coverageHistory, p, 0);
             singleLayer = singleLayer && sameLayer(current.a, sampleNow.a) && sameLayer(prior.a, sampleThen.a);
             vec3 difference = sampleNow.rgb - sampleThen.rgb;
             stableNeighbor = stableNeighbor || dot(difference, difference) <= threshold;
@@ -193,6 +251,15 @@ void main()
     bool wasCovered = usePreviousCoverage ? textureLod(previousCoverage, previousUV, 0.0).r > 0.0 :
         insideBounds(previousUV, previousReactiveMin, previousReactiveMax);
     bool transparent = covered || wasCovered;
+#ifdef ENGINE_MOVING_COVERAGE
+    vec3 edgeHistory;
+    if (!transparent && motion.b > 0.0 && speed >= stationarySpeed &&
+        movingCoverage(pixel, size, sceneSize, current, motion, previousUV, edgeHistory)) {
+        resolvedHistory.rgb = mix(current.rgb, edgeHistory, baseWeight);
+        feedback.rg = vec2(baseWeight, samples + 1.0);
+        return;
+    }
+#endif
 #ifdef ENGINE_STATIC_COVERAGE
     // 有效的最近前景不一定落在 TAAU 的输出邻域内，必须单独检查。
     if (!transparent && speed < stationarySpeed && motion.b > 0.0 && sameLayer(motion.a, motion.b)) {
