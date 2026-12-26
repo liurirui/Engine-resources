@@ -1,0 +1,397 @@
+{
+  "asset": {
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "岸松",
+      "mesh": 0,
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Pine",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2
+          },
+          "indices": 3,
+          "material": 0,
+          "extras": {
+            "renderEngine": {
+              "name": "Pine / Bark",
+              "windBend": 0.022,
+              "lods": [
+                {
+                  "indices": 0,
+                  "error": 0.0497918501
+                }
+              ]
+            }
+          }
+        },
+        {
+          "attributes": {
+            "POSITION": 5,
+            "NORMAL": 6
+          },
+          "indices": 7,
+          "material": 1,
+          "extras": {
+            "renderEngine": {
+              "name": "Pine / Deep needles",
+              "windBend": 0.022,
+              "lods": [
+                {
+                  "indices": 4,
+                  "error": 0.167468265
+                }
+              ]
+            }
+          }
+        },
+        {
+          "attributes": {
+            "POSITION": 9,
+            "NORMAL": 10
+          },
+          "indices": 11,
+          "material": 2,
+          "extras": {
+            "renderEngine": {
+              "name": "Pine / New needles",
+              "windBend": 0.022,
+              "lods": [
+                {
+                  "indices": 8,
+                  "error": 0.169974864
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "Pine / Bark",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.155000001,
+          0.0790000036,
+          0.0450000018,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.910000026
+      },
+      "emissiveFactor": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Pine / Deep needles",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.0189999994,
+          0.115000002,
+          0.104999997,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.910000026
+      },
+      "emissiveFactor": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Pine / New needles",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.0450000018,
+          0.216999993,
+          0.165999994,
+          1
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.910000026
+      },
+      "emissiveFactor": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5125,
+      "count": 24,
+      "type": "SCALAR",
+      "min": [
+        48
+      ],
+      "max": [
+        71
+      ]
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 72,
+      "type": "VEC3",
+      "min": [
+        -0.17000000178813934,
+        0.0,
+        -0.17000000178813934
+      ],
+      "max": [
+        0.17000000178813934,
+        3.799999952316284,
+        0.17000000178813934
+      ]
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 72,
+      "type": "VEC3",
+      "min": [
+        -0.923091471195221,
+        -1.0,
+        -0.923091471195221
+      ],
+      "max": [
+        0.923091471195221,
+        0.04129619896411896,
+        0.923091471195221
+      ]
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5125,
+      "count": 48,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        47
+      ]
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5125,
+      "count": 144,
+      "type": "SCALAR",
+      "min": [
+        288
+      ],
+      "max": [
+        431
+      ]
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5126,
+      "count": 432,
+      "type": "VEC3",
+      "min": [
+        -1.2198717594146729,
+        0.7899999618530273,
+        -1.2198718786239624
+      ],
+      "max": [
+        1.2198717594146729,
+        4.170000076293945,
+        1.2198717594146729
+      ]
+    },
+    {
+      "bufferView": 6,
+      "componentType": 5126,
+      "count": 432,
+      "type": "VEC3",
+      "min": [
+        -0.9344418048858643,
+        -0.9923713207244873,
+        -0.9196900725364685
+      ],
+      "max": [
+        0.9534156322479248,
+        0.603864312171936,
+        0.9205437302589417
+      ]
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5125,
+      "count": 288,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        287
+      ]
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5125,
+      "count": 120,
+      "type": "SCALAR",
+      "min": [
+        240
+      ],
+      "max": [
+        359
+      ]
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 360,
+      "type": "VEC3",
+      "min": [
+        -0.8888877034187317,
+        2.569999933242798,
+        -0.8591281175613403
+      ],
+      "max": [
+        0.8888877034187317,
+        5.599999904632568,
+        0.8591279983520508
+      ]
+    },
+    {
+      "bufferView": 10,
+      "componentType": 5126,
+      "count": 360,
+      "type": "VEC3",
+      "min": [
+        -0.9534526467323303,
+        -0.9846582412719727,
+        -0.9736754894256592
+      ],
+      "max": [
+        0.9734115600585938,
+        0.4690518379211426,
+        0.946064293384552
+      ]
+    },
+    {
+      "bufferView": 11,
+      "componentType": 5125,
+      "count": 240,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        239
+      ]
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 96,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 96,
+      "byteLength": 864,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 960,
+      "byteLength": 864,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1824,
+      "byteLength": 192,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2016,
+      "byteLength": 576,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2592,
+      "byteLength": 5184,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 7776,
+      "byteLength": 5184,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 12960,
+      "byteLength": 1152,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 14112,
+      "byteLength": 480,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 14592,
+      "byteLength": 4320,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 18912,
+      "byteLength": 4320,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 23232,
+      "byteLength": 960,
+      "target": 34963
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Pine.bin",
+      "byteLength": 24192
+    }
+  ]
+}

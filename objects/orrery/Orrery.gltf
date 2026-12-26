@@ -1,0 +1,1193 @@
+{
+  "asset": {
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "星仪",
+      "children": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "青金星核",
+      "mesh": 0,
+      "translation": [
+        0.0,
+        1.74000001,
+        0.0
+      ]
+    },
+    {
+      "name": "星图金丝",
+      "mesh": 1,
+      "translation": [
+        0.0,
+        1.74000001,
+        0.0
+      ]
+    },
+    {
+      "name": "黄铜子午环",
+      "mesh": 2,
+      "translation": [
+        0.0,
+        1.74000001,
+        0.0
+      ]
+    },
+    {
+      "name": "子午环珐琅",
+      "mesh": 3,
+      "translation": [
+        0.0,
+        1.74000001,
+        0.0
+      ]
+    },
+    {
+      "name": "黄道刻盘",
+      "mesh": 4,
+      "translation": [
+        0.0,
+        1.74000001,
+        0.0
+      ]
+    },
+    {
+      "name": "黄道分度",
+      "mesh": 5,
+      "translation": [
+        0.0,
+        1.74000001,
+        0.0
+      ]
+    },
+    {
+      "name": "极轴与配重",
+      "mesh": 6,
+      "translation": [
+        0.0,
+        1.74000001,
+        0.0
+      ]
+    },
+    {
+      "name": "繁星镶嵌",
+      "mesh": 7,
+      "translation": [
+        0.0,
+        1.74000001,
+        0.0
+      ]
+    },
+    {
+      "name": "琉璃伴星",
+      "mesh": 8,
+      "translation": [
+        -1.00833273,
+        2.08352399,
+        0.634709775
+      ]
+    },
+    {
+      "name": "黑曜石底座",
+      "mesh": 9,
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "环形台阶与支承",
+      "mesh": 10,
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "name": "青金星核",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1
+          },
+          "indices": 2,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "name": "星图金丝",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 3,
+            "NORMAL": 4
+          },
+          "indices": 5,
+          "material": 1,
+          "extras": {
+            "renderEngine": {
+              "castShadows": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "黄铜子午环",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7
+          },
+          "indices": 8,
+          "material": 2
+        }
+      ]
+    },
+    {
+      "name": "子午环珐琅",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 9,
+            "NORMAL": 10
+          },
+          "indices": 11,
+          "material": 3,
+          "extras": {
+            "renderEngine": {
+              "castShadows": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "黄道刻盘",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 12,
+            "NORMAL": 13
+          },
+          "indices": 14,
+          "material": 4
+        }
+      ]
+    },
+    {
+      "name": "黄道分度",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 15,
+            "NORMAL": 16
+          },
+          "indices": 17,
+          "material": 5,
+          "extras": {
+            "renderEngine": {
+              "castShadows": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "极轴与配重",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 18,
+            "NORMAL": 19
+          },
+          "indices": 20,
+          "material": 6
+        }
+      ]
+    },
+    {
+      "name": "繁星镶嵌",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 21,
+            "NORMAL": 22
+          },
+          "indices": 23,
+          "material": 7,
+          "extras": {
+            "renderEngine": {
+              "castShadows": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "琉璃伴星",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 24,
+            "NORMAL": 25
+          },
+          "indices": 26,
+          "material": 8,
+          "extras": {
+            "renderEngine": {
+              "castShadows": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "黑曜石底座",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 27,
+            "NORMAL": 28
+          },
+          "indices": 29,
+          "material": 9
+        }
+      ]
+    },
+    {
+      "name": "环形台阶与支承",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 30,
+            "NORMAL": 31
+          },
+          "indices": 32,
+          "material": 10
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "青金星核",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.00300000003,
+          0.063000001,
+          0.229000002,
+          1
+        ],
+        "metallicFactor": 0.5,
+        "roughnessFactor": 0.234999999
+      },
+      "emissiveFactor": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "星图金丝",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.819999993,
+          0.479999989,
+          0.150000006,
+          1
+        ],
+        "metallicFactor": 0.870000005,
+        "roughnessFactor": 0.239999995
+      },
+      "emissiveFactor": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "黄铜子午环",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.819999993,
+          0.479999989,
+          0.150000006,
+          1
+        ],
+        "metallicFactor": 0.939999998,
+        "roughnessFactor": 0.215000004
+      },
+      "emissiveFactor": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "子午环珐琅",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.00800000038,
+          0.0460000001,
+          0.0599999987,
+          1
+        ],
+        "metallicFactor": 0.600000024,
+        "roughnessFactor": 0.289999992
+      },
+      "emissiveFactor": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "黄道刻盘",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.340000004,
+          0.158000007,
+          0.0520000011,
+          1
+        ],
+        "metallicFactor": 0.860000014,
+        "roughnessFactor": 0.25999999
+      },
+      "emissiveFactor": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "黄道分度",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.819999993,
+          0.479999989,
+          0.150000006,
+          1
+        ],
+        "metallicFactor": 0.819999993,
+        "roughnessFactor": 0.200000003
+      },
+      "emissiveFactor": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "极轴与配重",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.819999993,
+          0.479999989,
+          0.150000006,
+          1
+        ],
+        "metallicFactor": 0.779999971,
+        "roughnessFactor": 0.230000004
+      },
+      "emissiveFactor": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "繁星镶嵌",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.860000014,
+          0.620000005,
+          0.200000003,
+          1
+        ],
+        "metallicFactor": 0.550000012,
+        "roughnessFactor": 0.25
+      },
+      "emissiveFactor": [
+        0.970000029,
+        0.560000002,
+        0.104999997
+      ]
+    },
+    {
+      "name": "琉璃伴星",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.150000006,
+          0.680000007,
+          0.839999974,
+          0.84
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.119999997
+      },
+      "emissiveFactor": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "alphaMode": "BLEND"
+    },
+    {
+      "name": "黑曜石底座",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.0250000004,
+          0.0430000015,
+          0.0540000014,
+          1
+        ],
+        "metallicFactor": 0.289999992,
+        "roughnessFactor": 0.280000001
+      },
+      "emissiveFactor": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "环形台阶与支承",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.819999993,
+          0.479999989,
+          0.150000006,
+          1
+        ],
+        "metallicFactor": 0.879999995,
+        "roughnessFactor": 0.25
+      },
+      "emissiveFactor": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 6384,
+      "type": "VEC3",
+      "min": [
+        -0.550000011920929,
+        -0.550000011920929,
+        -0.550000011920929
+      ],
+      "max": [
+        0.550000011920929,
+        0.550000011920929,
+        0.550000011920929
+      ]
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 6384,
+      "type": "VEC3",
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5125,
+      "count": 36960,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        6383
+      ]
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 16016,
+      "type": "VEC3",
+      "min": [
+        -0.5535579919815063,
+        -0.5532740354537964,
+        -0.5534651875495911
+      ],
+      "max": [
+        0.5535579919815063,
+        0.5532739758491516,
+        0.5534651875495911
+      ]
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 16016,
+      "type": "VEC3",
+      "min": [
+        -0.9995052814483643,
+        -0.9995917081832886,
+        -0.9999369978904724
+      ],
+      "max": [
+        0.9995052814483643,
+        0.9995917081832886,
+        0.9999369978904724
+      ]
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5125,
+      "count": 88704,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        16015
+      ]
+    },
+    {
+      "bufferView": 6,
+      "componentType": 5126,
+      "count": 9328,
+      "type": "VEC3",
+      "min": [
+        -1.1843596696853638,
+        -1.2599999904632568,
+        -1.04888117313385
+      ],
+      "max": [
+        1.1843596696853638,
+        1.2599999904632568,
+        1.04888117313385
+      ]
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 9328,
+      "type": "VEC3",
+      "min": [
+        -0.9991406798362732,
+        -1.0,
+        -0.990364134311676
+      ],
+      "max": [
+        0.9991406798362732,
+        1.0,
+        0.990364134311676
+      ]
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5125,
+      "count": 46464,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        9327
+      ]
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 2880,
+      "type": "VEC3",
+      "min": [
+        -1.172371745109558,
+        -1.2400000095367432,
+        -0.5206067562103271
+      ],
+      "max": [
+        1.1289173364639282,
+        1.2400000095367432,
+        0.4130534529685974
+      ]
+    },
+    {
+      "bufferView": 10,
+      "componentType": 5126,
+      "count": 2880,
+      "type": "VEC3",
+      "min": [
+        -0.9271838068962097,
+        -1.0,
+        -0.9271838665008545
+      ],
+      "max": [
+        0.9271838068962097,
+        1.0,
+        0.9271838665008545
+      ]
+    },
+    {
+      "bufferView": 11,
+      "componentType": 5125,
+      "count": 4320,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        2879
+      ]
+    },
+    {
+      "bufferView": 12,
+      "componentType": 5126,
+      "count": 1536,
+      "type": "VEC3",
+      "min": [
+        -1.1366671323776245,
+        -0.6955515742301941,
+        -1.2212448120117188
+      ],
+      "max": [
+        1.1366671323776245,
+        0.6955515146255493,
+        1.2212448120117188
+      ]
+    },
+    {
+      "bufferView": 13,
+      "componentType": 5126,
+      "count": 1536,
+      "type": "VEC3",
+      "min": [
+        -0.9508423209190369,
+        -0.9722476005554199,
+        -0.9659258127212524
+      ],
+      "max": [
+        0.9508423209190369,
+        0.9722476005554199,
+        0.9659258127212524
+      ]
+    },
+    {
+      "bufferView": 14,
+      "componentType": 5125,
+      "count": 4608,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        1535
+      ]
+    },
+    {
+      "bufferView": 15,
+      "componentType": 5126,
+      "count": 6368,
+      "type": "VEC3",
+      "min": [
+        -1.1433053016662598,
+        -0.7074934244155884,
+        -1.22555673122406
+      ],
+      "max": [
+        1.1433051824569702,
+        0.7074934840202332,
+        1.2252472639083862
+      ]
+    },
+    {
+      "bufferView": 16,
+      "componentType": 5126,
+      "count": 6368,
+      "type": "VEC3",
+      "min": [
+        -0.9983664155006409,
+        -0.9996660351753235,
+        -0.965925931930542
+      ],
+      "max": [
+        0.9983663558959961,
+        0.9996660351753235,
+        0.9659258723258972
+      ]
+    },
+    {
+      "bufferView": 17,
+      "componentType": 5125,
+      "count": 21312,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        6367
+      ]
+    },
+    {
+      "bufferView": 18,
+      "componentType": 5126,
+      "count": 5984,
+      "type": "VEC3",
+      "min": [
+        -0.497156023979187,
+        -1.267971396446228,
+        -0.3509867787361145
+      ],
+      "max": [
+        1.2473852634429932,
+        1.4588066339492798,
+        0.2917843461036682
+      ]
+    },
+    {
+      "bufferView": 19,
+      "componentType": 5126,
+      "count": 5984,
+      "type": "VEC3",
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "bufferView": 20,
+      "componentType": 5125,
+      "count": 26304,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        5983
+      ]
+    },
+    {
+      "bufferView": 21,
+      "componentType": 5126,
+      "count": 6720,
+      "type": "VEC3",
+      "min": [
+        -0.564042866230011,
+        -0.5550503730773926,
+        -0.5539719462394714
+      ],
+      "max": [
+        0.5539593696594238,
+        0.553504228591919,
+        0.5531504154205322
+      ]
+    },
+    {
+      "bufferView": 22,
+      "componentType": 5126,
+      "count": 6720,
+      "type": "VEC3",
+      "min": [
+        -0.9510565400123596,
+        -1.0,
+        -0.9045085310935974
+      ],
+      "max": [
+        0.9510565400123596,
+        1.0,
+        0.9045085906982422
+      ]
+    },
+    {
+      "bufferView": 23,
+      "componentType": 5125,
+      "count": 26880,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        6719
+      ]
+    },
+    {
+      "bufferView": 24,
+      "componentType": 5126,
+      "count": 1624,
+      "type": "VEC3",
+      "min": [
+        -0.1720000058412552,
+        -0.1720000058412552,
+        -0.1720000058412552
+      ],
+      "max": [
+        0.1720000058412552,
+        0.1720000058412552,
+        0.1720000058412552
+      ]
+    },
+    {
+      "bufferView": 25,
+      "componentType": 5126,
+      "count": 1624,
+      "type": "VEC3",
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "bufferView": 26,
+      "componentType": 5125,
+      "count": 9072,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        1623
+      ]
+    },
+    {
+      "bufferView": 27,
+      "componentType": 5126,
+      "count": 2048,
+      "type": "VEC3",
+      "min": [
+        -1.1200000047683716,
+        0.0,
+        -1.1200000047683716
+      ],
+      "max": [
+        1.1200000047683716,
+        0.31200000643730164,
+        1.1200000047683716
+      ]
+    },
+    {
+      "bufferView": 28,
+      "componentType": 5126,
+      "count": 2048,
+      "type": "VEC3",
+      "min": [
+        -1.0,
+        -0.8411786556243896,
+        -1.0
+      ],
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "bufferView": 29,
+      "componentType": 5125,
+      "count": 5760,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        2047
+      ]
+    },
+    {
+      "bufferView": 30,
+      "componentType": 5126,
+      "count": 7344,
+      "type": "VEC3",
+      "min": [
+        -1.1260000467300415,
+        0.12099999189376831,
+        -1.1260000467300415
+      ],
+      "max": [
+        1.1260000467300415,
+        0.5099999904632568,
+        1.1260000467300415
+      ]
+    },
+    {
+      "bufferView": 31,
+      "componentType": 5126,
+      "count": 7344,
+      "type": "VEC3",
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "bufferView": 32,
+      "componentType": 5125,
+      "count": 30576,
+      "type": "SCALAR",
+      "min": [
+        0
+      ],
+      "max": [
+        7343
+      ]
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 76608,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 76608,
+      "byteLength": 76608,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 153216,
+      "byteLength": 147840,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 301056,
+      "byteLength": 192192,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 493248,
+      "byteLength": 192192,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 685440,
+      "byteLength": 354816,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1040256,
+      "byteLength": 111936,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1152192,
+      "byteLength": 111936,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1264128,
+      "byteLength": 185856,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1449984,
+      "byteLength": 34560,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1484544,
+      "byteLength": 34560,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1519104,
+      "byteLength": 17280,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1536384,
+      "byteLength": 18432,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1554816,
+      "byteLength": 18432,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1573248,
+      "byteLength": 18432,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1591680,
+      "byteLength": 76416,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1668096,
+      "byteLength": 76416,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1744512,
+      "byteLength": 85248,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1829760,
+      "byteLength": 71808,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1901568,
+      "byteLength": 71808,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1973376,
+      "byteLength": 105216,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2078592,
+      "byteLength": 80640,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2159232,
+      "byteLength": 80640,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2239872,
+      "byteLength": 107520,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2347392,
+      "byteLength": 19488,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2366880,
+      "byteLength": 19488,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2386368,
+      "byteLength": 36288,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2422656,
+      "byteLength": 24576,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2447232,
+      "byteLength": 24576,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2471808,
+      "byteLength": 23040,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2494848,
+      "byteLength": 88128,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2582976,
+      "byteLength": 88128,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2671104,
+      "byteLength": 122304,
+      "target": 34963
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Orrery.bin",
+      "byteLength": 2793408
+    }
+  ]
+}

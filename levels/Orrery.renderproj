@@ -1,0 +1,165 @@
+render-project-v4 "viewer-orrery" 2
+70b5b9cace46c60720b74762dfd71cec "resources/objects/orrery/Orrery.gltf" "" 1
+a2e996e2f4eee98262f9641fb56126bc "resources/objects/orrery/Gallery.gltf" "" 1
+lighting 1 5
+"preset/展台主光" 1 -2.29999995 5.80000019 2.0999999 0 0 0 1 1 1 1 1 2 1 1 0.75 0.479999989 15 0.401965231 -0.838883996 -0.367011726 13 0 1 0.0900000036 0.0320000015 10 18 1 800 600 38 12 75 1 40 1 0.5 0.100000001 0 1 0.25 0.75 0
+"preset/斜窗暖光" 1 -3.25 3.97000003 -3.91000009 0 0 0 1 1 1 1 1 2 1 1 0.60799998 0.219999999 188 0.643815696 -0.52893883 0.552924097 13 0 1 0.0900000036 0.0320000015 3.29999995 7.5 1 800 600 38 12 75 1 40 1 0.5 0.100000001 0 1 0.25 0.75 0
+"preset/冷调轮廓" 1 2.5 3.5 -2 0 0 0 1 1 1 1 1 2 1 0.209999993 0.540000021 1 15 -0.68428725 -0.48173821 0.5474298 13 0 1 0.0900000036 0.0320000015 11 24 1 800 600 38 12 75 1 40 1 0.5 0.100000001 0 1 0.25 0.75 0
+"preset/穹壁洗光" 1 -0.400000006 0.200000003 -3.72000003 0 0 0 1 1 1 1 1 2 1 0.0399999991 0.289999992 1 5 0.1420791 0.959033966 -0.245086387 13 0 1 0.0900000036 0.0320000015 12 38 1 800 600 38 12 75 1 40 1 0.5 0.100000001 0 1 0.25 0.75 0
+"preset/室内微尘" 1 0 2.4000001 -0.5 0 0 0 5 3 3.4000001 1 0 1 0 0.0160000008 0.839999974 0.889999986 0.959999979 0.180000007 6 1 0.159999996 0 0 0 0
+nodes 1 21
+node "instance/70b5b9cace46c60720b74762dfd71cec" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/70b5b9cace46c60720b74762dfd71cec/12:星图金丝/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 1.74000001 0 1
+node "instance/70b5b9cace46c60720b74762dfd71cec/12:琉璃伴星/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 -1.00833273 2.08352399 0.634709775 1
+node "instance/70b5b9cace46c60720b74762dfd71cec/12:繁星镶嵌/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 1.74000001 0 1
+node "instance/70b5b9cace46c60720b74762dfd71cec/12:青金星核/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 1.74000001 0 1
+node "instance/70b5b9cace46c60720b74762dfd71cec/12:黄道分度/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 1.74000001 0 1
+node "instance/70b5b9cace46c60720b74762dfd71cec/12:黄道刻盘/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 1.74000001 0 1
+node "instance/70b5b9cace46c60720b74762dfd71cec/15:子午环珐琅/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 1.74000001 0 1
+node "instance/70b5b9cace46c60720b74762dfd71cec/15:极轴与配重/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 1.74000001 0 1
+node "instance/70b5b9cace46c60720b74762dfd71cec/15:黄铜子午环/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 1.74000001 0 1
+node "instance/70b5b9cace46c60720b74762dfd71cec/15:黑曜石底座/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/70b5b9cace46c60720b74762dfd71cec/21:环形台阶与支承/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/a2e996e2f4eee98262f9641fb56126bc" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/a2e996e2f4eee98262f9641fb56126bc/12:展厅壁柱/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/a2e996e2f4eee98262f9641fb56126bc/12:拱廊石柱/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/a2e996e2f4eee98262f9641fb56126bc/12:板岩地坪/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/a2e996e2f4eee98262f9641fb56126bc/12:深蓝展墙/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/a2e996e2f4eee98262f9641fb56126bc/12:西窗余晖/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/a2e996e2f4eee98262f9641fb56126bc/12:高窗天光/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/a2e996e2f4eee98262f9641fb56126bc/15:地坪铜嵌线/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/a2e996e2f4eee98262f9641fb56126bc/15:格栅与窗框/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+hierarchy 1 26
+link "lighting/preset/展台主光" "root"
+link "lighting/preset/斜窗暖光" "root"
+link "lighting/preset/冷调轮廓" "root"
+link "lighting/preset/穹壁洗光" "root"
+link "lighting/preset/室内微尘" "root"
+link "instance/70b5b9cace46c60720b74762dfd71cec" "root"
+link "instance/70b5b9cace46c60720b74762dfd71cec/12:青金星核/0" "instance/70b5b9cace46c60720b74762dfd71cec"
+link "instance/70b5b9cace46c60720b74762dfd71cec/12:星图金丝/0" "instance/70b5b9cace46c60720b74762dfd71cec"
+link "instance/70b5b9cace46c60720b74762dfd71cec/15:黄铜子午环/0" "instance/70b5b9cace46c60720b74762dfd71cec"
+link "instance/70b5b9cace46c60720b74762dfd71cec/15:子午环珐琅/0" "instance/70b5b9cace46c60720b74762dfd71cec"
+link "instance/70b5b9cace46c60720b74762dfd71cec/12:黄道刻盘/0" "instance/70b5b9cace46c60720b74762dfd71cec"
+link "instance/70b5b9cace46c60720b74762dfd71cec/12:黄道分度/0" "instance/70b5b9cace46c60720b74762dfd71cec"
+link "instance/70b5b9cace46c60720b74762dfd71cec/15:极轴与配重/0" "instance/70b5b9cace46c60720b74762dfd71cec"
+link "instance/70b5b9cace46c60720b74762dfd71cec/12:繁星镶嵌/0" "instance/70b5b9cace46c60720b74762dfd71cec"
+link "instance/70b5b9cace46c60720b74762dfd71cec/12:琉璃伴星/0" "instance/70b5b9cace46c60720b74762dfd71cec"
+link "instance/70b5b9cace46c60720b74762dfd71cec/15:黑曜石底座/0" "instance/70b5b9cace46c60720b74762dfd71cec"
+link "instance/70b5b9cace46c60720b74762dfd71cec/21:环形台阶与支承/0" "instance/70b5b9cace46c60720b74762dfd71cec"
+link "instance/a2e996e2f4eee98262f9641fb56126bc" "root"
+link "instance/a2e996e2f4eee98262f9641fb56126bc/12:深蓝展墙/0" "instance/a2e996e2f4eee98262f9641fb56126bc"
+link "instance/a2e996e2f4eee98262f9641fb56126bc/12:板岩地坪/0" "instance/a2e996e2f4eee98262f9641fb56126bc"
+link "instance/a2e996e2f4eee98262f9641fb56126bc/15:地坪铜嵌线/0" "instance/a2e996e2f4eee98262f9641fb56126bc"
+link "instance/a2e996e2f4eee98262f9641fb56126bc/12:展厅壁柱/0" "instance/a2e996e2f4eee98262f9641fb56126bc"
+link "instance/a2e996e2f4eee98262f9641fb56126bc/12:高窗天光/0" "instance/a2e996e2f4eee98262f9641fb56126bc"
+link "instance/a2e996e2f4eee98262f9641fb56126bc/12:西窗余晖/0" "instance/a2e996e2f4eee98262f9641fb56126bc"
+link "instance/a2e996e2f4eee98262f9641fb56126bc/12:拱廊石柱/0" "instance/a2e996e2f4eee98262f9641fb56126bc"
+link "instance/a2e996e2f4eee98262f9641fb56126bc/15:格栅与窗框/0" "instance/a2e996e2f4eee98262f9641fb56126bc"
+animation 1 0
+cameras 1 2
+view "25fb1a43ef448db63f2954902aed0b1c" 0.400000006 2.63000011 6.42000008 0 1 0 -93.5599976 -9.52000046 37
+camera "25fb1a43ef448db63f2954902aed0b1c" 0.400000006 2.63000011 6.42000008 0 1 0 -93.5599976 -9.52000046 37
+camera "9fec8f3f9cca647724cb8379235d9839" 1.27999997 2.1500001 3.47000003 0 1 0 -110.199997 -6.3499999 31
+effects 2 0
+meshes 1 19 0
+mesh "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/0/12:青金星核/0/22:/4:mesh12:青金星核" 5871047491230933884 1 0 0
+mesh "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/1/12:星图金丝/0/22:/4:mesh12:星图金丝" 13567994323707772816 1 0 0
+mesh "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/10/21:环形台阶与支承/0/31:/4:mesh21:环形台阶与支承" 13038646397882302008 1 0 0
+mesh "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/2/15:黄铜子午环/0/25:/4:mesh15:黄铜子午环" 13277257578917709624 1 0 0
+mesh "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/3/15:子午环珐琅/0/25:/4:mesh15:子午环珐琅" 12893112351060363424 1 0 0
+mesh "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/4/12:黄道刻盘/0/22:/4:mesh12:黄道刻盘" 14763312028942682176 1 0 0
+mesh "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/5/12:黄道分度/0/22:/4:mesh12:黄道分度" 8206428978809925568 1 0 0
+mesh "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/6/15:极轴与配重/0/25:/4:mesh15:极轴与配重" 10547130776557820893 1 0 0
+mesh "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/7/12:繁星镶嵌/0/22:/4:mesh12:繁星镶嵌" 14114251117064703624 1 0 0
+mesh "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/8/12:琉璃伴星/0/22:/4:mesh12:琉璃伴星" 6949312989115247062 1 0 0
+mesh "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/9/15:黑曜石底座/0/25:/4:mesh15:黑曜石底座" 5787896586717311505 1 0 0
+mesh "instance/a2e996e2f4eee98262f9641fb56126bc/12:星仪展厅/0/12:深蓝展墙/0/22:/4:mesh12:深蓝展墙" 7576473542633597436 1 0 0
+mesh "instance/a2e996e2f4eee98262f9641fb56126bc/12:星仪展厅/1/12:板岩地坪/0/22:/4:mesh12:板岩地坪" 15002885792971317911 1 0 0
+mesh "instance/a2e996e2f4eee98262f9641fb56126bc/12:星仪展厅/2/15:地坪铜嵌线/0/25:/4:mesh15:地坪铜嵌线" 13894688753845451125 1 0 0
+mesh "instance/a2e996e2f4eee98262f9641fb56126bc/12:星仪展厅/3/12:展厅壁柱/0/22:/4:mesh12:展厅壁柱" 5197815427800542303 1 0 0
+mesh "instance/a2e996e2f4eee98262f9641fb56126bc/12:星仪展厅/4/12:高窗天光/0/22:/4:mesh12:高窗天光" 16815062930663264374 1 0 0
+mesh "instance/a2e996e2f4eee98262f9641fb56126bc/12:星仪展厅/5/12:西窗余晖/0/22:/4:mesh12:西窗余晖" 7816333891106674740 1 0 0
+mesh "instance/a2e996e2f4eee98262f9641fb56126bc/12:星仪展厅/6/12:拱廊石柱/0/22:/4:mesh12:拱廊石柱" 5660703191029087855 1 0 0
+mesh "instance/a2e996e2f4eee98262f9641fb56126bc/12:星仪展厅/7/15:格栅与窗框/0/25:/4:mesh15:格栅与窗框" 10085557183248521063 1 0 0
+materials 3 19 19
+asset "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:星图金丝"
+end
+asset "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:琉璃伴星"
+ior 1.46
+transmission 0.8
+thickness 0.23
+absorption 1 0.14 0.03
+end
+asset "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:繁星镶嵌"
+end
+asset "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:青金星核"
+end
+asset "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:黄道分度"
+end
+asset "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:黄道刻盘"
+end
+asset "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/29:/8:material15:子午环珐琅"
+end
+asset "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/29:/8:material15:极轴与配重"
+end
+asset "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/29:/8:material15:黄铜子午环"
+end
+asset "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/29:/8:material15:黑曜石底座"
+end
+asset "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/35:/8:material21:环形台阶与支承"
+end
+asset "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:展厅壁柱"
+end
+asset "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:拱廊石柱"
+end
+asset "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:板岩地坪"
+end
+asset "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:深蓝展墙"
+end
+asset "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:西窗余晖"
+end
+asset "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:高窗天光"
+end
+asset "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/29:/8:material15:地坪铜嵌线"
+end
+asset "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/29:/8:material15:格栅与窗框"
+end
+slot "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/0/12:青金星核/0/22:/4:mesh12:青金星核" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:青金星核" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:青金星核"
+end
+slot "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/1/12:星图金丝/0/22:/4:mesh12:星图金丝" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:星图金丝" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:星图金丝"
+end
+slot "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/10/21:环形台阶与支承/0/31:/4:mesh21:环形台阶与支承" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/35:/8:material21:环形台阶与支承" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/35:/8:material21:环形台阶与支承"
+end
+slot "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/2/15:黄铜子午环/0/25:/4:mesh15:黄铜子午环" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/29:/8:material15:黄铜子午环" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/29:/8:material15:黄铜子午环"
+end
+slot "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/3/15:子午环珐琅/0/25:/4:mesh15:子午环珐琅" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/29:/8:material15:子午环珐琅" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/29:/8:material15:子午环珐琅"
+end
+slot "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/4/12:黄道刻盘/0/22:/4:mesh12:黄道刻盘" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:黄道刻盘" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:黄道刻盘"
+end
+slot "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/5/12:黄道分度/0/22:/4:mesh12:黄道分度" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:黄道分度" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:黄道分度"
+end
+slot "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/6/15:极轴与配重/0/25:/4:mesh15:极轴与配重" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/29:/8:material15:极轴与配重" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/29:/8:material15:极轴与配重"
+end
+slot "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/7/12:繁星镶嵌/0/22:/4:mesh12:繁星镶嵌" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:繁星镶嵌" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:繁星镶嵌"
+end
+slot "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/8/12:琉璃伴星/0/22:/4:mesh12:琉璃伴星" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:琉璃伴星" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/26:/8:material12:琉璃伴星"
+end
+slot "instance/70b5b9cace46c60720b74762dfd71cec/6:星仪/9/15:黑曜石底座/0/25:/4:mesh15:黑曜石底座" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/29:/8:material15:黑曜石底座" "source/uri/36:resources/objects/orrery/Orrery.gltf/flip/29:/8:material15:黑曜石底座"
+end
+slot "instance/a2e996e2f4eee98262f9641fb56126bc/12:星仪展厅/0/12:深蓝展墙/0/22:/4:mesh12:深蓝展墙" "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:深蓝展墙" "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:深蓝展墙"
+end
+slot "instance/a2e996e2f4eee98262f9641fb56126bc/12:星仪展厅/1/12:板岩地坪/0/22:/4:mesh12:板岩地坪" "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:板岩地坪" "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:板岩地坪"
+end
+slot "instance/a2e996e2f4eee98262f9641fb56126bc/12:星仪展厅/2/15:地坪铜嵌线/0/25:/4:mesh15:地坪铜嵌线" "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/29:/8:material15:地坪铜嵌线" "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/29:/8:material15:地坪铜嵌线"
+end
+slot "instance/a2e996e2f4eee98262f9641fb56126bc/12:星仪展厅/3/12:展厅壁柱/0/22:/4:mesh12:展厅壁柱" "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:展厅壁柱" "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:展厅壁柱"
+end
+slot "instance/a2e996e2f4eee98262f9641fb56126bc/12:星仪展厅/4/12:高窗天光/0/22:/4:mesh12:高窗天光" "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:高窗天光" "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:高窗天光"
+end
+slot "instance/a2e996e2f4eee98262f9641fb56126bc/12:星仪展厅/5/12:西窗余晖/0/22:/4:mesh12:西窗余晖" "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:西窗余晖" "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:西窗余晖"
+end
+slot "instance/a2e996e2f4eee98262f9641fb56126bc/12:星仪展厅/6/12:拱廊石柱/0/22:/4:mesh12:拱廊石柱" "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:拱廊石柱" "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/26:/8:material12:拱廊石柱"
+end
+slot "instance/a2e996e2f4eee98262f9641fb56126bc/12:星仪展厅/7/15:格栅与窗框/0/25:/4:mesh15:格栅与窗框" "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/29:/8:material15:格栅与窗框" "source/uri/37:resources/objects/orrery/Gallery.gltf/flip/29:/8:material15:格栅与窗框"
+end
