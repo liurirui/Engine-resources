@@ -5,6 +5,29 @@ float pcfWeight(int offset, int radius, float fraction) {
     return 1.0;
 }
 
+// 核完全落入瓦片时，每次读取相邻的 2×2 深度。按纹素中心逐点修正接收深度，
+// 再对比较结果加权。不能先插值深度，否则会在前后遮挡物之间引入假表面。
+float pcfInterior(sampler2D depthMap, ivec2 center, int radius, vec2 fraction, vec2 texelSize,
+    vec2 atlasUV, float tileScale, float depth, float bias, vec2 gradient) {
+    float sum = 0.0;
+    for (int x = -radius; x <= radius; x += 2) {
+        vec2 wx = vec2(x == -radius ? 1.0 - fraction.x : 1.0, x == radius ? fraction.x : 1.0);
+        for (int y = -radius; y <= radius; y += 2) {
+            vec2 wy = vec2(y == -radius ? 1.0 - fraction.y : 1.0, y == radius ? fraction.y : 1.0);
+            vec2 base = vec2(center + ivec2(x, y));
+            vec4 stored = textureGather(depthMap, (base + 1.0) * texelSize).wzxy;
+            // 从左下到右上按行排列，四个位置共用两列和两行的深度增量。
+            vec2 dx = ((base.x + vec2(.5, 1.5)) * texelSize.x - atlasUV.x) / tileScale;
+            vec2 dy = ((base.y + vec2(.5, 1.5)) * texelSize.y - atlasUV.y) / tileScale;
+            vec4 receiver = depth + (gradient.x * dx.xyxy + gradient.y * dy.xxyy);
+            vec4 blocked = vec4(greaterThan(receiver - bias, stored));
+            blocked *= step(0.0, receiver) * step(receiver, vec4(1.0));
+            sum += dot(blocked, wx.xyxy * wy.xxyy);
+        }
+    }
+    return sum;
+}
+
 // 统一深度图的裁剪、图集取样和 PCF 比较。接收者提供自己的深度偏置与平面梯度。
 float directionalShadowPcf(sampler2D depthMap, vec4 receiverClip, vec2 tileOrigin, float tileScale,
     float bias, int requestedRadius, vec2 depthGradient) {
@@ -26,6 +49,13 @@ float directionalShadowPcf(sampler2D depthMap, vec4 receiverClip, vec2 tileOrigi
     if (radius == 0) centerTexel = clamp(centerTexel, tileFirst, tileLast);
     vec2 fraction = fract(position);
     int last = radius > 0 ? radius + 1 : 0;
+    int tapsAcross = 2 * radius + 1;
+    if (radius > 0 && all(greaterThanEqual(centerTexel - radius, tileFirst)) &&
+        all(lessThanEqual(centerTexel + last, tileLast))) {
+        return pcfInterior(depthMap, centerTexel, radius, fraction, texelSize, atlasUV, tileScale,
+            projCoords.z, bias, depthGradient) / float(tapsAcross * tapsAcross);
+    }
+    // 硬边和瓦片边界逐点处理，避免跨瓦片读取。
     for (int x = -radius; x <= last; ++x) {
         float weightX = pcfWeight(x, radius, fraction.x);
         for (int y = -radius; y <= last; ++y) {
@@ -45,6 +75,5 @@ float directionalShadowPcf(sampler2D depthMap, vec4 receiverClip, vec2 tileOrigi
             shadow += receiverDepth - bias > storedDepth ? weight : 0.0;
         }
     }
-    int tapsAcross = 2 * radius + 1;
     return shadow / float(tapsAcross * tapsAcross);
 }
