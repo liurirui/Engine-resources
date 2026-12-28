@@ -103,14 +103,13 @@ void main() {
     float pixelLength = max(abs(delta.x), abs(delta.y));
     if (pixelLength <= 1.0) return;
     vec2 inverseDepth = 1.0 / vec2(-start.z, -end.z);
-    float epsilon = .001 / pixelLength;
+    ivec2 texel = ivec2(floor(origin));
     int coarseLevel = min(textureQueryLevels(sceneDepthHierarchy) - 1, MAX_TRACE_LEVEL);
     int level = coarseLevel;
     float exitAtLevel[MAX_TRACE_LEVEL + 1];
     float begin = 0.0;
     for (int step = 0; step < 160; ++step) {
-        vec2 rayPixel = origin + begin * delta;
-        if (begin >= 1.0 || any(lessThan(rayPixel, vec2(0.0))) || any(greaterThanEqual(rayPixel, vec2(extent)))) break;
+        if (begin >= 1.0 || any(lessThan(texel, ivec2(0))) || any(greaterThanEqual(texel, extent))) break;
         // 父格仍覆盖当前位置时直接检查同层的下一个子格，只在离开父格时上升。
         while (level < coarseLevel) {
             if (begin < exitAtLevel[level + 1]) break;
@@ -118,7 +117,7 @@ void main() {
         }
 
         ivec2 levelExtent = textureSize(sceneDepthHierarchy, level);
-        ivec2 cell = min(ivec2(rayPixel) >> level, levelExtent - 1);
+        ivec2 cell = min(texel >> level, levelExtent - 1);
         ivec2 lower = cell << level;
         // 末格覆盖奇数尾纹素，退出边界必须和 Hi-Z 的归约范围一致。
         ivec2 upper = (cell + 1) << level;
@@ -132,7 +131,7 @@ void main() {
         float startDepth = rayDepth(inverseDepth, begin);
         float finishDepth = rayDepth(inverseDepth, finish);
         // 厚度沿视线延伸到表面后方。整段仍在表面前方时不能命中。
-        bool overlaps = depthBounds.r > 0.0 &&
+        bool overlaps = finish > begin && depthBounds.r > 0.0 &&
             max(startDepth, finishDepth) >= depthBounds.r && min(startDepth, finishDepth) <= depthBounds.g + thickness;
         if (overlaps && level > 0) {
             exitAtLevel[level] = finish;
@@ -159,7 +158,13 @@ void main() {
                 }
             }
         }
-        begin = finish + epsilon;
+        if (finish >= 1.0) break;
+        // 直接跨入出口另一侧的整数格。近乎平行的射线只加浮点步长会被舍回原格。
+        // 未出界的轴留在当前格，过角点时两轴一起前进。
+        texel = clamp(ivec2(floor(origin + finish * delta)), lower, upper - 1);
+        if (exitX <= exitY) texel.x = delta.x < 0.0 ? lower.x - 1 : upper.x;
+        if (exitY <= exitX) texel.y = delta.y < 0.0 ? lower.y - 1 : upper.y;
+        begin = finish;
     }
 }
 
