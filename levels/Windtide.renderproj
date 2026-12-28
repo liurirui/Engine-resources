@@ -1,4 +1,4 @@
-render-project-v4 "viewer-harbor" 73
+render-project-v4 "viewer-harbor" 99
 94cab2c101174554b1d2171fc734705a "resources/objects/windtide/Windtide.gltf" "" 1
 group 4296bed80037ab151708d07d59a15c39 "岸林与高地花园"
 818d88735cf1abcbc3f5c1f54d03aa95 "resources/objects/windtide/Pine.gltf" "" 1
@@ -72,6 +72,32 @@ a01b002242738315bc16a2a767372427 "resources/objects/windtide/Pine.gltf" "" 1
 a4469f9c1a3f2a524712d63286911487 "resources/objects/windtide/Pine.gltf" "" 1
 4632b8c6f90c9458d05eb338bdb88057 "resources/objects/windtide/Broadleaf.gltf" "" 1
 2da225d3da775d3afd6daaea5793e3c5 "resources/objects/windtide/Broadleaf.gltf" "" 1
+group dabda8c013e44fc28ead463fe5707730 "天气"
+group dabda8c013e44fc28ead463fe5707731 "下雨"
+group dabda8c013e44fc28ead463fe5707732 "下雪"
+group dabda8c013e44fc28ead463fe5707733 "冰雹"
+weather dabda8c013e44fc28ead463fe5707734 "大雾" 4 1
+group dabda8c013e44fc28ead463fe5707735 "大风"
+weather dabda8c013e44fc28ead463fe5707701 "雨丝" 1 1 1 1
+weather dabda8c013e44fc28ead463fe5707702 "阴天 · 雨幕" 8 1
+weather dabda8c013e44fc28ead463fe5707703 "雪花" 2 1 1 1
+weather dabda8c013e44fc28ead463fe5707704 "雪雾" 9 1
+weather dabda8c013e44fc28ead463fe5707705 "冰粒" 3 1 1 1
+weather dabda8c013e44fc28ead463fe5707706 "阴天 · 雹云" 8 1
+weather dabda8c013e44fc28ead463fe5707707 "风场 · 吹动降水" 5 1
+weather dabda8c013e44fc28ead463fe5707708 "飘叶" 6 1 1 1
+weather dabda8c013e44fc28ead463fe5707709 "风痕" 7 1 1 1
+group dabda8c013e44fc28ead463fe570770a "日晷泉 · 水景"
+group dabda8c013e44fc28ead463fe570770b "神像 · 祈风浮光"
+emitter dabda8c013e44fc28ead463fe570770c "十二道水流" 4 1 2 12 1103 1760 0.745 1.675 0.012 1.675 0 0.36 1.45 0 -9.8 0 0 0 0.04 0.15 0.25 0.063 0.51 0.19 0.45 0.63 0.26 0.32 0.77 0.97 0.44 1 1 "resources/textures/particles/spray.png"
+emitter dabda8c013e44fc28ead463fe570770d "落水涟漪" 4 1 3 12 1301 46 0.61 2.72 0.01 2.72 0 0 0 0 0 0 0 2 0.02 0.31 0.32 1.19 1.22 0.76 1.31 1.55 0.61 0.55 0.91 1.35 0.08 1 1 "resources/textures/particles/ripple.png"
+emitter dabda8c013e44fc28ead463fe570770e "水面泡沫" 4 1 3 12 1503 111 0.42 2.72 0.028 2.72 0 0.05 0.11 0 0 0 0 7 0.025 0.29 0.28 0.76 0.69 0.72 1.28 1.44 0.69 0.54 1.13 1.32 0.1 1 1 "resources/textures/particles/foam.png"
+emitter dabda8c013e44fc28ead463fe570770f "薄雾" 4 1 0 12 221 70 0.42 2.72 0.02 2.72 0.02 0.85 0.08 0 -2.45 0 0 3 0.02 0.31 0.14 0.81 0.55 0.68 1.15 1.31 0.34 0.82 1.16 1.41 0.01 1 1 "resources/textures/particles/foam.png"
+emitter dabda8c013e44fc28ead463fe5707710 "外翻飞沫" 4 1 2 12 1143 970 0.47 2.72 0.04 2.72 0.34 2.42 0.46 0 -10.4 0 0 0 0.022 0.052 0.112 0.024 0.069 0.72 1.38 1.69 0.78 0.67 1.47 2.03 0.61 1 1 "resources/textures/particles/spray.png"
+emitter dabda8c013e44fc28ead463fe5707711 "回落水珠" 4 1 2 12 1163 745 0.385 2.72 0.04 2.72 -0.68 1.94 -0.6 0 -10.55 0 0 0 0.035 0.035 0.072 0.015 0.048 1.37 2.67 3.15 0.95 0.74 1.36 1.62 0.48 1 1 "resources/textures/particles/spray.png"
+emitter dabda8c013e44fc28ead463fe5707712 "祈愿星芒" 4 1 0 0 1109 19 3.6 3.48 0.22 3.48 0.84 1.15 0.04 0.04 -0.16 0 0 0.27 0.17 0.87 1.21 0.21 0.32 6.74 3.45 0.55 0.93 2.7 1.02 0.21 0.1 1 1 "resources/textures/particles/glimmer.png"
+emitter dabda8c013e44fc28ead463fe5707713 "金色微尘" 4 1 0 0 1447 30 3.9 4.37 0.29 4.37 0.67 0.54 0 0 0.44 0 0 0.9 0.1 0.078 0.093 0.03 0.04 5.31 2.31 0.54 0.91 4.22 1.92 0.51 0.21 1 1 ""
+emitter dabda8c013e44fc28ead463fe5707714 "青色光带" 4 1 0 3 1471 32 3.53 3.29 0.23 3.29 1.25 1.94 -0.46 0 -0.51 0 0 0.88 0.1 0.54 0.61 0.145 0.17 1.05 4.31 4.12 0.8 0.68 3.91 3.37 0.18 1 1 "resources/textures/particles/glimmer.png"
 lighting 1 19
 "preset/斜阳 · 主光" 1 -15 48 24 0 0 0 1 1 1 1 1 0 1 1 0.925000012 0.829999983 4.80999994 0.269106418 -0.778486431 -0.567045629 8 0 1 0.0900000036 0.0320000015 20 28 1 2048 2048 38 12 75 1 301 3 0.811999977 0.100000001 0 2 0.419999987 1.10000002 0
 "preset/琥珀灯光 1" 1 8.32 6.59000015 12.2 0 0 0 1 1 1 1 1 1 1 1 0.444999993 0.104999997 8.39999962 0 0 -1 7.5 1 1 0.0900000036 0.0320000015 20 28 0 800 600 38 12 75 1 40 1 0.5 0.100000001 0 1 0.25 0.75 0
@@ -92,7 +118,33 @@ lighting 1 19
 "preset/琥珀灯光 16" 1 25.3568 6.59000015 114.68 0 0 0 1 1 1 1 1 1 1 1 0.444999993 0.104999997 8.39999962 0 0 -1 7.5 1 1 0.0900000036 0.0320000015 20 28 0 800 600 38 12 75 1 40 1 0.5 0.100000001 0 1 0.25 0.75 0
 "preset/琥珀灯光 17" 1 15.6032 6.59000015 128.1 0 0 0 1 1 1 1 1 1 1 1 0.444999993 0.104999997 8.39999962 0 0 -1 7.5 1 1 0.0900000036 0.0320000015 20 28 0 800 600 38 12 75 1 40 1 0.5 0.100000001 0 1 0.25 0.75 0
 "preset/琥珀灯光 18" 1 25.3568 6.59000015 128.1 0 0 0 1 1 1 1 1 1 1 1 0.444999993 0.104999997 8.39999962 0 0 -1 7.5 1 1 0.0900000036 0.0320000015 20 28 0 800 600 38 12 75 1 40 1 0.5 0.100000001 0 1 0.25 0.75 0
-nodes 1 818
+nodes 1 844
+node "instance/dabda8c013e44fc28ead463fe5707730" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707731" 0 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707732" 0 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707733" 0 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707734" 0 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707735" 0 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707701" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707702" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707703" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707704" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707705" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707706" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707707" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707708" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707709" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe570770a" 1 20.48 4.05 18.3 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe570770b" 1 4 32.28 -61.75 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe570770c" 1 0 2.38 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe570770d" 1 0 0.033 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe570770e" 1 0 0.034 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe570770f" 1 0 0.033 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707710" 1 0 0.018 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707711" 1 0 0.024 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707712" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707713" 1 0 0.04 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707714" 1 0 0.03 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/0ad7c814f967532abd36dc57b5e31c1c" 1 -27 21.95 -59 0 8800.48535 0 1.24219787 1.24219787 1.24219787 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/129362515c101b7c0baeeefa5ebc9c2f" 1 -73.3184 3.46 12.8832 0 5087.78076 0 1.03640985 1.03640985 1.03640985 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/13abdc656d670ba5633c629753003c85" 1 -63.34511 3.5 30.52696 0 1375.07581 0 0.860882521 0.860882521 0.860882521 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
@@ -519,7 +571,7 @@ node "instance/94cab2c101174554b1d2171fc734705a/16:南市 · 商街/0/8:街屋 9
 node "instance/94cab2c101174554b1d2171fc734705a/16:南市 · 商街/0/8:街屋 9/0/24:街屋 9 · 青灰石座/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/94cab2c101174554b1d2171fc734705a/16:南市 · 商街/0/9:日晷泉/0" 1 0 0 0 0 0 0 1 1 1 1.07000005 0 0 0 0 1.07000005 0 0 0 0 1.07000005 0 20.4799995 3.5 18.2999992 1
 node "instance/94cab2c101174554b1d2171fc734705a/16:南市 · 商街/0/9:日晷泉/0/19:日晷泉 · 泉水/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
-node "instance/94cab2c101174554b1d2171fc734705a/16:南市 · 商街/0/9:日晷泉/0/22:日晷喷泉 · 水柱/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/94cab2c101174554b1d2171fc734705a/16:南市 · 商街/0/9:日晷泉/0/22:日晷喷泉 · 水柱/0" 0 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/94cab2c101174554b1d2171fc734705a/16:南市 · 商街/0/9:日晷泉/0/25:日晷泉 · 日晷铜饰/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/94cab2c101174554b1d2171fc734705a/16:南市 · 商街/0/9:街屋 11/0" 1 0 0 0 0 0 0 1 1 1 0.958741784 0 -0.147357464 0 0 1.41129994 0 0 0.147357464 0 0.958741784 0 -6.5999999 3.5 7.9000001 1
 node "instance/94cab2c101174554b1d2171fc734705a/16:南市 · 商街/0/9:街屋 11/0/19:街屋 11 · 暖窗/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
@@ -911,7 +963,33 @@ node "instance/f8d4b91f822cba74c8377cb5e1f1a47e" 1 66.86 10.92 -30.23 0 7562.916
 node "preset/25:湖区 · 天际与山脉/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "preset/25:湖区 · 天际与山脉/0/19:碧风湖 · 水面/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "preset/25:湖区 · 天际与山脉/0/6:晴空/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
-hierarchy 1 837
+hierarchy 1 863
+link "instance/dabda8c013e44fc28ead463fe5707730" "root"
+link "instance/dabda8c013e44fc28ead463fe5707731" "instance/dabda8c013e44fc28ead463fe5707730"
+link "instance/dabda8c013e44fc28ead463fe5707732" "instance/dabda8c013e44fc28ead463fe5707730"
+link "instance/dabda8c013e44fc28ead463fe5707733" "instance/dabda8c013e44fc28ead463fe5707730"
+link "instance/dabda8c013e44fc28ead463fe5707734" "instance/dabda8c013e44fc28ead463fe5707730"
+link "instance/dabda8c013e44fc28ead463fe5707735" "instance/dabda8c013e44fc28ead463fe5707730"
+link "instance/dabda8c013e44fc28ead463fe5707701" "instance/dabda8c013e44fc28ead463fe5707731"
+link "instance/dabda8c013e44fc28ead463fe5707702" "instance/dabda8c013e44fc28ead463fe5707731"
+link "instance/dabda8c013e44fc28ead463fe5707703" "instance/dabda8c013e44fc28ead463fe5707732"
+link "instance/dabda8c013e44fc28ead463fe5707704" "instance/dabda8c013e44fc28ead463fe5707732"
+link "instance/dabda8c013e44fc28ead463fe5707705" "instance/dabda8c013e44fc28ead463fe5707733"
+link "instance/dabda8c013e44fc28ead463fe5707706" "instance/dabda8c013e44fc28ead463fe5707733"
+link "instance/dabda8c013e44fc28ead463fe5707707" "instance/dabda8c013e44fc28ead463fe5707735"
+link "instance/dabda8c013e44fc28ead463fe5707708" "instance/dabda8c013e44fc28ead463fe5707735"
+link "instance/dabda8c013e44fc28ead463fe5707709" "instance/dabda8c013e44fc28ead463fe5707735"
+link "instance/dabda8c013e44fc28ead463fe570770a" "root"
+link "instance/dabda8c013e44fc28ead463fe570770b" "root"
+link "instance/dabda8c013e44fc28ead463fe570770c" "instance/dabda8c013e44fc28ead463fe570770a"
+link "instance/dabda8c013e44fc28ead463fe570770d" "instance/dabda8c013e44fc28ead463fe570770a"
+link "instance/dabda8c013e44fc28ead463fe570770e" "instance/dabda8c013e44fc28ead463fe570770a"
+link "instance/dabda8c013e44fc28ead463fe570770f" "instance/dabda8c013e44fc28ead463fe570770a"
+link "instance/dabda8c013e44fc28ead463fe5707710" "instance/dabda8c013e44fc28ead463fe570770a"
+link "instance/dabda8c013e44fc28ead463fe5707711" "instance/dabda8c013e44fc28ead463fe570770a"
+link "instance/dabda8c013e44fc28ead463fe5707712" "instance/dabda8c013e44fc28ead463fe570770b"
+link "instance/dabda8c013e44fc28ead463fe5707713" "instance/dabda8c013e44fc28ead463fe570770b"
+link "instance/dabda8c013e44fc28ead463fe5707714" "instance/dabda8c013e44fc28ead463fe570770b"
 link "preset/25:湖区 · 天际与山脉/0" "root"
 link "preset/25:湖区 · 天际与山脉/0/6:晴空/0" "preset/25:湖区 · 天际与山脉/0"
 link "preset/25:湖区 · 天际与山脉/0/19:碧风湖 · 水面/0" "preset/25:湖区 · 天际与山脉/0"
@@ -1750,7 +1828,7 @@ link "instance/a4469f9c1a3f2a524712d63286911487" "instance/4296bed80037ab151708d
 link "instance/4632b8c6f90c9458d05eb338bdb88057" "instance/4296bed80037ab151708d07d59a15c39"
 link "instance/2da225d3da775d3afd6daaea5793e3c5" "instance/4296bed80037ab151708d07d59a15c39"
 animation 1 0
-cameras 1 14
+cameras 1 16
 view "7548bcc6742e9a4c9d06fe2d14ba7a3e" 152 68 177 0 1 0 -125.485779 -10.160404 42
 camera "7548bcc6742e9a4c9d06fe2d14ba7a3e" 152 68 177 0 1 0 -125.485779 -10.160404 42
 camera "04a710e9a7f1913d1eba9add861b12cc" 20.5 6 48 0 1 0 -90.0 1.388717 59
@@ -1766,13 +1844,15 @@ camera "47de69c1fd1a44ee9238a539e7831f06" 31.5 50.42 -47.44 0 1 0 -145.556293 1.
 camera "47de69c1fd1a44ee9238a539e7831f07" 4 56.7 -99.1 0 1 0 90.0 -19.372742 57
 camera "47de69c1fd1a44ee9238a539e7831f08" 14.64 37.81 -53.35 0 1 0 -140.390669 -26.493858 51
 camera "47de69c1fd1a44ee9238a539e7831f09" -168 155 99 0 1 0 -39.0194 -31.268545 48
+camera "dabda8c013e44fc28ead463fe5707736" 26.3 7.35 29.6 0 1 0 -117.26 -2.8 47
+camera "dabda8c013e44fc28ead463fe5707737" 27.6 44 -33 0 1 0 -129.38 3.3 54
 effects 2 1
 background 0.449999988 0.550000012 0.600000024 1
 style 1 0.899999976 0.125 0.469999999 0.709999979 1
 grid 8 64 0 1 16 4 0 1 0.850000024
 occlusion 1 1.70000005 3.04999995 0
 reflection 0 12 0.119999997 0.800000012
-post 0 0 1 0 1 0.5
+post 0 1 0.15 0 1 0.5
 radial 0.5 0.5 0.300000012 0 0 0 48 0.5 10
 ripple 0 0.5 0.5 4 32 64 96
 shutter 0.00833333377 24 17
@@ -1786,10 +1866,6 @@ tone 0 0 11.1999998 0
 grade 0 1 1 1 1 1.13999999 -0.180000007 -0.0250000004 0.140000001 0.0299999993 0.0250000004 0.00999999978 0.0399999991 0.00999999978 -0.0900000036
 depthOfField 0 0 4 2.79999995 24 20
 lens 0 0 0 0.649999976 0 0 1 0
-particles 1 3
-emitter 1 3 0 2 1103 240 1.12 20.48 6.32 18.3 0 0 0 0 3.7 0 0 -10.2 0 44 0 0.12 0.049 0.071 0.031 0.135 0.83 1.55 1.9 0.73 0.45 1.16 1.68 0.61 1 1 ""
-emitter 1 2 1 0 317 60 1.85 20.48 4.05 18.3 2.9 0.09 2.9 0.25 1.05 0.16 0 -0.8 0 0 0 0.08 0.08 0.08 0.025 0.025 1.1 2.35 3.2 0.72 0.5 1.0 1.45 0.2 1 1 ""
-emitter 1 2 1 0 1109 54 4.3 2.04 32.55 -63.71 5.3 0.3 5.3 0.35 1.05 -0.14 -0.11 0.08 0.05 0 0 0.2 0.22 0.22 0.072 0.072 5.3 2.2 0.38 0.90 2.0 1.10 0.17 0.2 1 1 ""
 meshes 1 936 0
 mesh "instance/0ad7c814f967532abd36dc57b5e31c1c/6:岸松/0/21:/4:mesh11:Pine / Bark" 12996417356067221423 1 0 0
 mesh "instance/0ad7c814f967532abd36dc57b5e31c1c/6:岸松/1/29:/4:mesh19:Pine / Deep needles" 2031087405113094501 1 0 0

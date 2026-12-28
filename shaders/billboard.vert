@@ -6,6 +6,10 @@ layout(location = 3) in vec3 sizeAlignment;
 layout(location = 4) in vec4 tint;
 layout(location = 5) in vec4 uvRect;
 
+#include "analytic_fog.glsl"
+uniform vec3 fogParameters;
+uniform vec3 fogColor;
+uniform bool additive;
 uniform mat4 view;
 uniform mat4 projection;
 uniform vec2 inverseExtent;
@@ -34,6 +38,10 @@ void main() {
             up = vec3(normalize(direction), 0.0);
             right = vec3(up.y, -up.x, 0.0);
         }
+    } else if (sizeAlignment.z == 3.0) {
+        // 水面和地面的贴花沿世界 XZ 展开，逐顶点保留视深。
+        right = mat3(view)[0];
+        up = -mat3(view)[2];
     }
     float c = cos(centerAngle.w), s = sin(centerAngle.w);
     // 远处小于像素的粒子按覆盖面积摊到相邻像素，避免细小光点只在命中像素中心时突然点亮。
@@ -46,6 +54,13 @@ void main() {
     local = corner;
     atlasUV = uvRect.xy + (corner * 0.5 + 0.5) * uvRect.zw;
     color = tint;
+    // 小精灵用中心点到相机的光程。加法光只衰减自身，雾的入射散射已在底图中。
+    float distanceToEye = length(center);
+    if (fogParameters.z > 0.0 && distanceToEye > 0.0) {
+        float directionY = dot(center, mat3(view)[1]) / distanceToEye;
+        float opacity = analyticFogOpacity(min(distanceToEye, fogParameters.z), directionY, fogParameters.x, fogParameters.y);
+        color.rgb = mix(color.rgb, additive ? vec3(0.0) : fogColor, opacity);
+    }
     color.a *= (sizeAlignment.x * sizeAlignment.y) / max(size.x * size.y, 1e-12);
     softness = velocitySoftness.w;
 }

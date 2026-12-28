@@ -1,4 +1,5 @@
-#ifdef MATERIAL_OUTDOOR_SKY
+uniform float outdoorOvercast;
+
 // 在视线球面上取三维值噪声，绕过方位角接缝和天顶奇点。
 vec4 cloudCorners(ivec3 cell) {
     uvec4 h = uint(cell.x) + uint(cell.y) * 131u + uint(cell.z) * 1733u + uvec4(0, 1, 131, 132);
@@ -20,6 +21,7 @@ float cloudMass(vec3 p) {
     return .57 * cloudNoise(p) + .26 * cloudNoise(p * 2.21 + vec3(5.2, 3.1, .4));
 }
 
+#ifdef MATERIAL_OUTDOOR_SKY
 vec3 cloudSky(vec3 sky, vec3 ray, vec3 sunDir, float warmth, float style) {
     vec3 p = ray * vec3(4.68, 7.74, 4.68) + vec3(.7, .57, 3.4);
     float mass = cloudMass(p);
@@ -40,6 +42,17 @@ vec3 cloudSky(vec3 sky, vec3 ray, vec3 sunDir, float warmth, float style) {
 }
 #endif
 
+// 阴云罩层对天空和湖面使用相同的球面坐标，低频形成云底，细节只调制中高空。
+vec3 applyCloudCover(vec3 clear, vec3 ray) {
+    if (outdoorOvercast <= 0.0) return clear;
+    vec3 p = ray * vec3(5.4, 8.6, 5.4);
+    float height = smoothstep(0.0, .42, ray.y);
+    float cloud = cloudMass(p) + .11 * cloudNoise(p * 4.6) + .043 * cloudNoise(p * 9.1);
+    float density = smoothstep(.21, .82, cloud) * (.46 + .54 * height);
+    vec3 overcast = mix(vec3(.56, .67, .78), vec3(.09, .135, .22), density);
+    return mix(clear, overcast, clamp(outdoorOvercast, 0.0, 1.0));
+}
+
 // 方向从观察点指向天空。线性 HDR 太阳的颜色、强度与场景方向光相同。
 vec3 outdoorSky(vec3 ray) {
     vec3 sky = mix(vec3(.56, 1.15, 1.62), vec3(.011, .275, .816), sqrt(clamp(ray.y*2.6, 0.0, 1.0)));
@@ -52,7 +65,7 @@ vec3 outdoorSky(vec3 ray) {
     // 天空和镜面反射共用同一张线性环境图。太阳直射由方向光提供。
     if (hasIBL) {
         vec3 environment = textureLod(prefilterMap, ray, 0.0).rgb * iblIntensity;
-        return environment + light.color * light.intensity * smoothstep(.99996, .99999, toward);
+        return applyCloudCover(environment + light.color * light.intensity * smoothstep(.99996, .99999, toward), ray);
     }
 #endif
     float warmth = toward * toward * smoothstep(0.0, 2.0, light.intensity);
@@ -71,7 +84,7 @@ vec3 outdoorSky(vec3 ray) {
         float disk = smoothstep(.99965, .99978, sun);
         sky += light.color * light.intensity * (.24 * pow(sun, 18.0) + .4 * pow(sun, 230.0) + 3.5 * disk);
     }
-    return sky;
+    return applyCloudCover(sky, ray);
 }
 
 #ifdef MATERIAL_LAKE
