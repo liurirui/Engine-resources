@@ -15,11 +15,14 @@
 #ifdef ENGINE_RIGID_VELOCITY
 layout (location = 0) out vec2 SurfaceVelocity;
 layout (location = 1) out vec4 VelocityValidity;
-#elif defined(ENGINE_NORMAL_ROUGHNESS)
-layout (location = 0) out vec4 SurfaceNormalRoughness;
 #elif defined(ENGINE_REFLECTION_TERMS)
 layout (location = 0) out vec4 SurfaceProbeSpecular;
 layout (location = 1) out vec4 SurfaceReflectionResponse;
+#ifdef ENGINE_NORMAL_ROUGHNESS
+layout (location = 2) out vec4 SurfaceNormalRoughness;
+#endif
+#elif defined(ENGINE_NORMAL_ROUGHNESS)
+layout (location = 0) out vec4 SurfaceNormalRoughness;
 #else
 #define ENGINE_FORWARD
 layout (location = 0) out vec4 SceneColor;
@@ -483,6 +486,19 @@ Lighting indirectLighting(Surface surface, LightFootprint footprint) {
 }
 #endif
 
+#ifdef ENGINE_NORMAL_ROUGHNESS
+vec4 encodeNormalRoughness(vec3 N, float roughness) {
+    // 投影到八面体表面，将下半球折到方形的四角。零分量选正侧，使负 Z 极点可逆。
+    float normalL1 = abs(N.x) + abs(N.y) + abs(N.z);
+    if (!(normalL1 > 0.0) || isinf(normalL1) || isnan(roughness)) {
+        return vec4(0.0);
+    }
+    vec2 oct = N.xy / normalL1;
+    if (N.z < 0.0) oct = (1.0 - abs(oct.yx)) * mix(vec2(-1.0), vec2(1.0), greaterThanEqual(oct, vec2(0.0)));
+    return vec4(oct * 0.5 + 0.5, roughness, 1.0);
+}
+#endif
+
 void main() {
 #ifndef ENGINE_RIGID_VELOCITY
     // 在遮罩丢弃片元前求导，避免相邻片元走不同分支。
@@ -499,6 +515,12 @@ void main() {
 #endif
     float alpha = base.a;
     if (alphaMode == 1 && alpha < alphaCutoff) discard;
+#ifdef ENGINE_NORMAL_ROUGHNESS
+    SurfaceNormalRoughness = encodeNormalRoughness(N, mr.y);
+#ifndef ENGINE_REFLECTION_TERMS
+    return;
+#endif
+#endif
 #ifdef ENGINE_TOON_OUTLINE_CAPTURE
     // 只有通过不透明深度测试并实际写颜色的片元才写轮廓。使用几何法线，忽略法线贴图细节。
     vec3 outlineNormal = normalize(mat3(view) * fs_in.Normal);
@@ -522,16 +544,6 @@ void main() {
             VelocityValidity = vec4(1.0, vec3(bytes) / 255.0);
         }
     }
-#elif defined(ENGINE_NORMAL_ROUGHNESS)
-    // 投影到八面体表面，将下半球折到方形的四角。零分量选正侧，使负 Z 极点可逆。
-    float normalL1 = abs(N.x) + abs(N.y) + abs(N.z);
-    if (!(normalL1 > 0.0) || isinf(normalL1) || isnan(mr.y)) {
-        SurfaceNormalRoughness = vec4(0.0);
-        return;
-    }
-    vec2 oct = N.xy / normalL1;
-    if (N.z < 0.0) oct = (1.0 - abs(oct.yx)) * mix(vec2(-1.0), vec2(1.0), greaterThanEqual(oct, vec2(0.0)));
-    SurfaceNormalRoughness = vec4(oct * 0.5 + 0.5, mr.y, 1.0);
 #elif defined(ENGINE_REFLECTION_TERMS)
 #ifdef MATERIAL_TOON
     // Toon 的环境项只有漫反射和边缘光。SSR 无需替换 Toon 表面的探针镜面项。
@@ -547,7 +559,7 @@ void main() {
     SurfaceProbeSpecular = vec4(specular.probe * scale, 0.0);
     SurfaceReflectionResponse = vec4(specular.response * scale, 0.0);
 #endif
-#else
+#elif defined(ENGINE_FORWARD)
     if (alphaMode != 2) alpha = 1.0;
     // 不透明和裁剪表面只贡献发光 RGB。混合表面即使完全不透光，也没有自己的刚体速度。
     float transparentCoverage = alphaMode == 2 ? clamp(alpha, 0.0, 1.0) : 0.0;
