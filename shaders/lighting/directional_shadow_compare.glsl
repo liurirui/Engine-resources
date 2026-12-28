@@ -1,3 +1,10 @@
+float pcfWeight(int offset, int radius, float fraction) {
+    if (radius == 0) return 1.0;
+    if (offset == -radius) return 1.0 - fraction;
+    if (offset == radius + 1) return fraction;
+    return 1.0;
+}
+
 // 统一深度图的裁剪、图集取样和 PCF 比较。接收者提供自己的深度偏置与平面梯度。
 float directionalShadowPcf(sampler2D depthMap, vec4 receiverClip, vec2 tileOrigin, float tileScale,
     float bias, int requestedRadius, vec2 depthGradient) {
@@ -11,10 +18,17 @@ float directionalShadowPcf(sampler2D depthMap, vec4 receiverClip, vec2 tileOrigi
     vec2 atlasUV = tileOrigin + projCoords.xy * tileScale;
     ivec2 tileFirst = ivec2(tileOrigin * vec2(extent));
     ivec2 tileLast = tileFirst + ivec2(tileScale * vec2(extent)) - ivec2(1);
-    ivec2 centerTexel = clamp(ivec2(floor(atlasUV * vec2(extent))), tileFirst, tileLast);
     int radius = clamp(requestedRadius, 0, 2);
-    for (int x = -radius; x <= radius; ++x) {
-        for (int y = -radius; y <= radius; ++y) {
+    // 硬边只比较最近的一个纹素。PCF 在相邻两个等宽窗口之间插值，
+    // 内部重合的采样权重仍为 1，每轴只需多读一个边界纹素。
+    vec2 position = atlasUV * vec2(extent) - (radius > 0 ? 0.5 : 0.0);
+    ivec2 centerTexel = ivec2(floor(position));
+    if (radius == 0) centerTexel = clamp(centerTexel, tileFirst, tileLast);
+    vec2 fraction = fract(position);
+    int last = radius > 0 ? radius + 1 : 0;
+    for (int x = -radius; x <= last; ++x) {
+        float weightX = pcfWeight(x, radius, fraction.x);
+        for (int y = -radius; y <= last; ++y) {
             ivec2 tap = centerTexel + ivec2(x, y);
             // 级联不跨瓦片。独立深度图之外的采样沿用无阴影边界。
             if (tileScale < 1.0) {
@@ -27,7 +41,8 @@ float directionalShadowPcf(sampler2D depthMap, vec4 receiverClip, vec2 tileOrigi
             float receiverDepth = projCoords.z + dot(depthGradient, (sampleCenter - atlasUV) / tileScale);
             if (receiverDepth < 0.0 || receiverDepth > 1.0) continue;
             float storedDepth = texelFetch(depthMap, tap, 0).r;
-            shadow += receiverDepth - bias > storedDepth ? 1.0 : 0.0;
+            float weight = weightX * pcfWeight(y, radius, fraction.y);
+            shadow += receiverDepth - bias > storedDepth ? weight : 0.0;
         }
     }
     int tapsAcross = 2 * radius + 1;
