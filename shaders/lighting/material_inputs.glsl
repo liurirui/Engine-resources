@@ -78,5 +78,6 @@ vec3 getF0(vec3 albedo, float metalness) {
         dielectricF0 = clamp(dielectricF0, vec3(0.0), vec3(1.0));
     }
 
-    return mix(dielectricF0, albedo, metalness);
+    vec3 f0 = mix(dielectricF0, albedo, metalness);
+    return mix(mix(f0, vec3(.04), snowLayer), vec3(.02), puddleLayer);
 }

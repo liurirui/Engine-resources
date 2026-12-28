@@ -1,4 +1,4 @@
-render-project-v4 "viewer-harbor" 99
+render-project-v4 "viewer-harbor" 101
 94cab2c101174554b1d2171fc734705a "resources/objects/windtide/Windtide.gltf" "" 1
 group 4296bed80037ab151708d07d59a15c39 "岸林与高地花园"
 818d88735cf1abcbc3f5c1f54d03aa95 "resources/objects/windtide/Pine.gltf" "" 1
@@ -80,8 +80,10 @@ weather dabda8c013e44fc28ead463fe5707734 "大雾" 4 1
 group dabda8c013e44fc28ead463fe5707735 "大风"
 weather dabda8c013e44fc28ead463fe5707701 "雨丝" 1 1 1 1
 weather dabda8c013e44fc28ead463fe5707702 "阴天 · 雨幕" 8 1
+weather dabda8c013e44fc28ead463fe5707715 "地表湿润与积水" 10 1 1 6 18 .87 1 1
 weather dabda8c013e44fc28ead463fe5707703 "雪花" 2 1 1 1
 weather dabda8c013e44fc28ead463fe5707704 "雪雾" 9 1
+weather dabda8c013e44fc28ead463fe5707716 "地表积雪" 11 1 1 9 28 72
 weather dabda8c013e44fc28ead463fe5707705 "冰粒" 3 1 1 1
 weather dabda8c013e44fc28ead463fe5707706 "阴天 · 雹云" 8 1
 weather dabda8c013e44fc28ead463fe5707707 "风场 · 吹动降水" 5 1
@@ -118,7 +120,7 @@ lighting 1 19
 "preset/琥珀灯光 16" 1 25.3568 6.59000015 114.68 0 0 0 1 1 1 1 1 1 1 1 0.444999993 0.104999997 8.39999962 0 0 -1 7.5 1 1 0.0900000036 0.0320000015 20 28 0 800 600 38 12 75 1 40 1 0.5 0.100000001 0 1 0.25 0.75 0
 "preset/琥珀灯光 17" 1 15.6032 6.59000015 128.1 0 0 0 1 1 1 1 1 1 1 1 0.444999993 0.104999997 8.39999962 0 0 -1 7.5 1 1 0.0900000036 0.0320000015 20 28 0 800 600 38 12 75 1 40 1 0.5 0.100000001 0 1 0.25 0.75 0
 "preset/琥珀灯光 18" 1 25.3568 6.59000015 128.1 0 0 0 1 1 1 1 1 1 1 1 0.444999993 0.104999997 8.39999962 0 0 -1 7.5 1 1 0.0900000036 0.0320000015 20 28 0 800 600 38 12 75 1 40 1 0.5 0.100000001 0 1 0.25 0.75 0
-nodes 1 844
+nodes 1 846
 node "instance/dabda8c013e44fc28ead463fe5707730" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/dabda8c013e44fc28ead463fe5707731" 0 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/dabda8c013e44fc28ead463fe5707732" 0 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
@@ -127,8 +129,10 @@ node "instance/dabda8c013e44fc28ead463fe5707734" 0 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1
 node "instance/dabda8c013e44fc28ead463fe5707735" 0 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/dabda8c013e44fc28ead463fe5707701" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/dabda8c013e44fc28ead463fe5707702" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707715" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/dabda8c013e44fc28ead463fe5707703" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/dabda8c013e44fc28ead463fe5707704" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/dabda8c013e44fc28ead463fe5707716" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/dabda8c013e44fc28ead463fe5707705" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/dabda8c013e44fc28ead463fe5707706" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/dabda8c013e44fc28ead463fe5707707" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
@@ -963,7 +967,7 @@ node "instance/f8d4b91f822cba74c8377cb5e1f1a47e" 1 66.86 10.92 -30.23 0 7562.916
 node "preset/25:湖区 · 天际与山脉/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "preset/25:湖区 · 天际与山脉/0/19:碧风湖 · 水面/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "preset/25:湖区 · 天际与山脉/0/6:晴空/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
-hierarchy 1 863
+hierarchy 1 865
 link "instance/dabda8c013e44fc28ead463fe5707730" "root"
 link "instance/dabda8c013e44fc28ead463fe5707731" "instance/dabda8c013e44fc28ead463fe5707730"
 link "instance/dabda8c013e44fc28ead463fe5707732" "instance/dabda8c013e44fc28ead463fe5707730"
@@ -972,8 +976,10 @@ link "instance/dabda8c013e44fc28ead463fe5707734" "instance/dabda8c013e44fc28ead4
 link "instance/dabda8c013e44fc28ead463fe5707735" "instance/dabda8c013e44fc28ead463fe5707730"
 link "instance/dabda8c013e44fc28ead463fe5707701" "instance/dabda8c013e44fc28ead463fe5707731"
 link "instance/dabda8c013e44fc28ead463fe5707702" "instance/dabda8c013e44fc28ead463fe5707731"
+link "instance/dabda8c013e44fc28ead463fe5707715" "instance/dabda8c013e44fc28ead463fe5707731"
 link "instance/dabda8c013e44fc28ead463fe5707703" "instance/dabda8c013e44fc28ead463fe5707732"
 link "instance/dabda8c013e44fc28ead463fe5707704" "instance/dabda8c013e44fc28ead463fe5707732"
+link "instance/dabda8c013e44fc28ead463fe5707716" "instance/dabda8c013e44fc28ead463fe5707732"
 link "instance/dabda8c013e44fc28ead463fe5707705" "instance/dabda8c013e44fc28ead463fe5707733"
 link "instance/dabda8c013e44fc28ead463fe5707706" "instance/dabda8c013e44fc28ead463fe5707733"
 link "instance/dabda8c013e44fc28ead463fe5707707" "instance/dabda8c013e44fc28ead463fe5707735"
@@ -2815,6 +2821,7 @@ end
 asset "source/uri/36:resources/objects/windtide/Pine.gltf/flip/33:/8:material19:Pine / Deep needles"
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/19:/8:material6:冬青"
+weatherResponse 0.8
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/19:/8:material6:包边"
 end
@@ -2834,22 +2841,29 @@ end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/19:/8:material6:支架"
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/19:/8:material6:暖窗"
+weatherResponse 0
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/19:/8:material6:柑橘"
+weatherResponse 0.65
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/19:/8:material6:泉水"
+weatherResponse 0
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/19:/8:material6:湖床"
+weatherResponse 0
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/19:/8:material6:灯柱"
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/19:/8:material6:灯芯"
+weatherResponse 0
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/19:/8:material6:灯铜"
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/19:/8:material6:玫瑰"
+weatherResponse 0.65
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/19:/8:material6:百合"
+weatherResponse 0.65
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/19:/8:material6:竖窗"
 end
@@ -2869,18 +2883,25 @@ end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/19:/8:material6:金边"
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/19:/8:material6:黄杨"
+weatherResponse 0.8
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/20:/8:material7:釉瓦0"
+map.height relative "resources/objects/windtide/textures/tiles-height.png" "" 12982279278693446057 1 1 2 0 0
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/20:/8:material7:釉瓦1"
+map.height relative "resources/objects/windtide/textures/tiles-height.png" "" 12982279278693446057 1 1 2 0 0
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/20:/8:material7:釉瓦2"
+map.height relative "resources/objects/windtide/textures/tiles-height.png" "" 12982279278693446057 1 1 2 0 0
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/20:/8:material7:釉瓦3"
+map.height relative "resources/objects/windtide/textures/tiles-height.png" "" 12982279278693446057 1 1 2 0 0
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/20:/8:material7:釉瓦4"
+map.height relative "resources/objects/windtide/textures/tiles-height.png" "" 12982279278693446057 1 1 2 0 0
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/20:/8:material7:釉瓦5"
+map.height relative "resources/objects/windtide/textures/tiles-height.png" "" 12982279278693446057 1 1 2 0 0
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/22:/8:material9:乳白旗"
 shadingModel 1
@@ -2924,6 +2945,7 @@ toon.feather 0.063000001
 toon.outlineWidth 0
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/22:/8:material9:窗玻璃"
+weatherResponse 0
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/22:/8:material9:织蓝旗"
 shadingModel 1
@@ -3023,6 +3045,7 @@ end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/26:/8:material12:孔雀铜绿"
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/26:/8:material12:广场铺砖"
+map.height relative "resources/objects/windtide/textures/cobbles-height.png" "" 8208908105332387264 1 1 2 0 0
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/26:/8:material12:拱桥砂岩"
 end
@@ -3043,6 +3066,7 @@ end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/26:/8:material12:桥缘浅石"
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/26:/8:material12:桥面铺石"
+map.height relative "resources/objects/windtide/textures/cobbles-height.png" "" 8208908105332387264 1 1 2 0 0
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/26:/8:material12:深蓝辉石"
 end
@@ -3067,11 +3091,13 @@ end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/26:/8:material12:红榉木门"
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/26:/8:material12:细叶野草"
+weatherResponse 0.95
 foliageLighting 1
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/26:/8:material12:花园护墙"
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/26:/8:material12:花园绿地"
+weatherResponse 0.96
 terrainDetail 1
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/26:/8:material12:苍青雕石"
@@ -3081,12 +3107,14 @@ end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/26:/8:material12:蜂蜜橡木"
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/26:/8:material12:街道石板"
+map.height relative "resources/objects/windtide/textures/cobbles-height.png" "" 8208908105332387264 1 1 2 0 0
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/26:/8:material12:鎏金檐线"
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/26:/8:material12:钟楼深龛"
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/26:/8:material12:阶沿白石"
+map.height relative "resources/objects/windtide/textures/ashlar-height.png" "" 17615224961358792632 1 1 2 0 0
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/26:/8:material12:青灰石座"
 end
@@ -3109,6 +3137,7 @@ asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/29:/8:materia
 terrainDetail 1
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/29:/8:material15:树冠调色板"
+weatherResponse 0.72
 foliageLighting 1
 end
 asset "source/uri/40:resources/objects/windtide/Windtide.gltf/flip/29:/8:material15:背光青砂岩"

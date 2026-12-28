@@ -197,6 +197,7 @@ struct Lighting {
     vec3 specular;
 };
 
+#include "surface_weather.glsl"
 #include "lighting/material_inputs.glsl"
 #include "lighting/pbr.glsl"
 
@@ -489,10 +490,13 @@ void main() {
     if (doubleSided && !gl_FrontFacing) N = -N;
     vec2 mr = sampleMetallicRoughness();
 #endif
+    vec4 base = sampleBaseColor();
+#ifndef ENGINE_RIGID_VELOCITY
+    applySurfaceWeather(base.rgb, N, mr);
+#endif
 #ifdef ENGINE_FORWARD
     LightFootprint footprint = lightFootprint(N);
 #endif
-    vec4 base = sampleBaseColor();
     float alpha = base.a;
     if (alphaMode == 1 && alpha < alphaCutoff) discard;
 #ifdef ENGINE_TOON_OUTLINE_CAPTURE
@@ -567,12 +571,12 @@ void main() {
     Lighting direct = directLighting(surface, footprint);
     Lighting indirect = indirectLighting(surface, footprint);
     float indirectScale = getAmbientOcclusion() * (hasIBL ? iblIntensity : 1.0);
-    vec3 emissive = getEmissiveColor();
+    vec3 emissive = getEmissiveColor() * (1.0 - snowLayer);
     vec3 diffuseLighting = direct.diffuse + indirect.diffuse * indirectScale;
 #ifdef MATERIAL_TERRAIN_DETAIL
     // 只调制漫反射。镜面 F0 和反射替换阶段仍使用同一份原始底色。
     if (engineSceneStyle.x > 0.0)
-        diffuseLighting *= mix(vec3(1.0), terrainTint(albedo, fs_in.FragPos, N, footprint.position), engineSceneStyle.x);
+        diffuseLighting *= mix(vec3(1.0), terrainTint(albedo, fs_in.FragPos, N, footprint.position), engineSceneStyle.x * (1.0 - snowLayer));
 #endif
     vec3 specularLighting = direct.specular + indirect.specular * indirectScale;
     if (hasEngineTransmissionInput && transmission > 0.0) diffuseLighting = applyTransmission(diffuseLighting, N, V, surface.metalness);

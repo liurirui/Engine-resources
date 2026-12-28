@@ -2,11 +2,12 @@
 layout(location = 0) in vec2 corner;
 layout(location = 1) in vec4 centerAngle;
 layout(location = 2) in vec4 velocitySoftness;
-layout(location = 3) in vec3 sizeAlignment;
+layout(location = 3) in vec4 sizeAlignment;
 layout(location = 4) in vec4 tint;
 layout(location = 5) in vec4 uvRect;
 
 #include "analytic_fog.glsl"
+#include "precipitation.glsl"
 uniform vec3 fogParameters;
 uniform vec3 fogColor;
 uniform bool additive;
@@ -62,5 +63,7 @@ void main() {
         color.rgb = mix(color.rgb, additive ? vec3(0.0) : fogColor, opacity);
     }
     color.a *= (sizeAlignment.x * sizeAlignment.y) / max(size.x * size.y, 1e-12);
+    if (hasPrecipitationDepth && sizeAlignment.w > 0.5)
+        color.a *= openSky(centerAngle.xyz, 0.0, false);
     softness = velocitySoftness.w;
 }

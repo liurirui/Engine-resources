@@ -43,7 +43,7 @@ vec3 coatNormal() {
 float coatWeight(vec3 V) {
     // 折射率 1.5 对应正入射反射率 0.04。
     if (!(clearcoat > 0.0)) return 0.0;
-    return clamp(clearcoat, 0.0, 1.0) * FresnelSchlick(abs(dot(coatNormal(), V)), vec3(.04)).r;
+    return (1.0 - snowLayer) * (1.0 - puddleLayer) * clamp(clearcoat, 0.0, 1.0) * FresnelSchlick(abs(dot(coatNormal(), V)), vec3(.04)).r;
 }
 
 float coatRoughness() {
