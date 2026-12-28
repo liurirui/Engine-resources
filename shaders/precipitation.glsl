@@ -11,12 +11,9 @@ float openSky(vec3 position, float bias, bool filterEdges) {
     // 先比较再插值，防止屋顶与街道两层深度混合出虚假的遮挡高度。
     vec2 texels = vec2(textureSize(precipitationDepth, 0));
     vec2 pixel = uvz.xy * texels - 0.5;
-    vec2 uv = (floor(pixel) + 0.5) / texels;
-    vec4 exposure = step(vec4(z), vec4(
-        textureLod(precipitationDepth, uv, 0.0).r,
-        textureLodOffset(precipitationDepth, uv, 0.0, ivec2(1, 0)).r,
-        textureLodOffset(precipitationDepth, uv, 0.0, ivec2(0, 1)).r,
-        textureLodOffset(precipitationDepth, uv, 0.0, ivec2(1, 1)).r));
+    // 在四个纹素的交点取一组深度，重排为下行左右、上行左右。插值仍使用原始位置。
+    vec2 center = (floor(pixel) + 1.0) / texels;
+    vec4 exposure = step(vec4(z), textureGather(precipitationDepth, center).wzxy);
     vec2 t = fract(pixel);
     return mix(mix(exposure.x, exposure.y, t.x), mix(exposure.z, exposure.w, t.x), t.y);
 }

@@ -74,8 +74,9 @@ void applySurfaceWeather(inout vec3 albedo, inout vec3 N, inout vec2 mr) {
 
     vec2 xz = position.xz;
     float broad = weatherNoise(xz * .41);
-    float detail = mix(weatherNoise(xz * 3.7), .5, smoothstep(.05, .3, footprint));
-    float grain = mix(weatherNoise(xz * 11.9), .5, smoothstep(.015, .09, footprint));
+    // 像素足迹已经盖住整层细节时，直接取淡出终值，避免远景继续计算噪声。
+    float detail = footprint >= .3 ? .5 : mix(weatherNoise(xz * 3.7), .5, smoothstep(.05, .3, footprint));
+    float grain = footprint >= .09 ? .5 : mix(weatherNoise(xz * 11.9), .5, smoothstep(.015, .09, footprint));
     float relief = broad * .62 + detail * .25 + grain * .13;
     float wet = groundWeather.x * exposed * weatherResponse * smoothstep(.05, .6, up);
     float flatArea = smoothstep(.955, .998, up);
@@ -113,8 +114,11 @@ void applySurfaceWeather(inout vec3 albedo, inout vec3 N, inout vec2 mr) {
     }
     // 厚覆盖时削弱砖纹，保留屋顶大坡度及雪面自身的细小起伏。
     if (snowLayer > 0.0) {
-        vec2 grains = vec2(detail, weatherNoise(xz * 3.7 + 19.0)) - .5;
-        grains *= .16 * (1.0 - smoothstep(.05, .3, footprint));
+        vec2 grains = vec2(0.0);
+        if (footprint < .3) {
+            grains = vec2(detail, weatherNoise(xz * 3.7 + 19.0)) - .5;
+            grains *= .16 * (1.0 - smoothstep(.05, .3, footprint));
+        }
         vec3 snowNormal = normalize(geometric + vec3(grains.x, .055, grains.y));
         N = normalize(mix(N, snowNormal, snowLayer * .94));
         albedo = mix(albedo, vec3(.78, .855, .94) * (.78 + .16 * detail + .09 * grain + .10 * broad), snowLayer);
