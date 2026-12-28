@@ -14,6 +14,9 @@ uniform sampler2D currentCoverage;
 uniform sampler2D previousCoverage;
 uniform bool useCurrentCoverage;
 uniform bool usePreviousCoverage;
+#ifdef ENGINE_MOVING_COVERAGE
+uniform bool slowTransparency;
+#endif
 uniform vec2 reactiveMin;
 uniform vec2 reactiveMax;
 uniform vec2 previousReactiveMin;
@@ -52,6 +55,10 @@ vec3 movingEdgeColor(ivec2 pixel, ivec2 size, vec4 current, vec2 velocityUV)
 #endif
 
 #if defined(ENGINE_STATIC_COVERAGE) || defined(ENGINE_MOVING_COVERAGE)
+uniform sampler2D phaseAverage;
+uniform bool phaseReady;
+uniform sampler2D currentPhase;
+uniform bool hasCurrentPhase;
 uniform sampler2D coverageHistory;
 uniform sampler2D surfaceMotion;
 uniform sampler2D surfaceValidity;
@@ -67,29 +74,40 @@ vec3 surfaceAt(ivec2 pixel, ivec2 size, ivec2 sceneSize)
     float expected = uintBitsToFloat((bytes.x << 24u) | (bytes.y << 16u) | (bytes.z << 8u));
     return vec3(texelFetch(surfaceMotion, tap, 0).rg, expected);
 }
-#endif
 
-#ifdef ENGINE_MOVING_COVERAGE
-// 对连续运动的覆盖历史用五次双线性采样近似 Catmull-Rom。
-// 中间两列/行合并，省去四角很小的权重后归一化，避免反复双线性过滤抹平窗棂。
+// 每个轴取 [-2, 3] 上的六点拉格朗日插值。外侧两对分别在距中央区间一、两个像素处。
+// 中央两点由权重和与一阶矩反推，合并为一次双线性采样。这样即使加强旁瓣，
+// 常量仍为常量，线性斜坡也恰好落在 t，避免连续重投影时位置误差逐帧积累。
 vec3 sampleCoverage(vec2 uv, vec2 size)
 {
     vec2 pos = uv * size - 0.5;
     vec2 base = floor(pos) + 0.5;
     vec2 t = fract(pos);
-    vec2 left = -0.5 * t * (1.0 - t) * (1.0 - t);
-    vec2 right = -0.5 * t * t * (1.0 - t);
-    vec2 mid = 1.0 - left - right;
-    vec2 offset = t * (0.5 + t * (2.0 - 1.5 * t)) / mid;
+    vec2 u = t * (1.0 - t);
+    vec2 inner = u * (6.0 + u) / 24.0;
+    vec2 outer = u * (2.0 + u) / 120.0;
+    // 对称的四阶差分补偿重复插值损失，反对称的五阶差分修正非对称相位。
+    // 整数位置无需补偿，半像素处只保留对称项。增益受移动细线覆盖误差和条纹对比度约束。
+    vec2 detail = 0.037 * u;
+    vec2 skew = 0.01 * u * (0.5 - t);
+    vec2 farLeft = outer * (3.0 - t) + detail + skew;
+    vec2 farRight = outer * (2.0 + t) + detail - skew;
+    vec2 left = -inner * (2.0 - t) - 3.0 * detail - 5.0 * skew;
+    vec2 right = -inner * (1.0 + t) - 3.0 * detail + 5.0 * skew;
+    vec2 mid = 1.0 - left - right - farLeft - farRight;
+    vec2 offset = (t + left - 2.0 * right + 2.0 * farLeft - 3.0 * farRight) / mid;
     vec2 c = (base + offset) / size;
-    vec2 a = (base - 1.0) / size;
-    vec2 b = (base + 2.0) / size;
-    vec3 sum = mid.x * mid.y * textureLod(coverageHistory, c, 0.0).rgb;
-    sum += mid.y * (left.x * textureLod(coverageHistory, vec2(a.x, c.y), 0.0).rgb +
-                   right.x * textureLod(coverageHistory, vec2(b.x, c.y), 0.0).rgb);
-    sum += mid.x * (left.y * textureLod(coverageHistory, vec2(c.x, a.y), 0.0).rgb +
-                   right.y * textureLod(coverageHistory, vec2(c.x, b.y), 0.0).rgb);
-    return sum / (mid.x + mid.y - mid.x * mid.y);
+    // 两轴分别补偿，扣除重复的中心项。共九次采样，斜向运动不会把两轴的增益相乘。
+    vec3 sum = (mid.x + mid.y - 1.0) * textureLod(coverageHistory, c, 0.0).rgb;
+    sum += left.x * textureLod(coverageHistory, vec2((base.x - 1.0) / size.x, c.y), 0.0).rgb;
+    sum += right.x * textureLod(coverageHistory, vec2((base.x + 2.0) / size.x, c.y), 0.0).rgb;
+    sum += left.y * textureLod(coverageHistory, vec2(c.x, (base.y - 1.0) / size.y), 0.0).rgb;
+    sum += right.y * textureLod(coverageHistory, vec2(c.x, (base.y + 2.0) / size.y), 0.0).rgb;
+    sum += farLeft.x * textureLod(coverageHistory, vec2((base.x - 2.0) / size.x, c.y), 0.0).rgb;
+    sum += farRight.x * textureLod(coverageHistory, vec2((base.x + 3.0) / size.x, c.y), 0.0).rgb;
+    sum += farLeft.y * textureLod(coverageHistory, vec2(c.x, (base.y - 2.0) / size.y), 0.0).rgb;
+    sum += farRight.y * textureLod(coverageHistory, vec2(c.x, (base.y + 3.0) / size.y), 0.0).rgb;
+    return sum;
 }
 
 // 轮廓沿最近前景回查。超过半个输出像素的相对位移会改变前后景的覆盖关系。
@@ -98,30 +116,47 @@ bool followsForeground(vec3 surface, vec2 motion, ivec2 size)
     return surface.z > 0.0 && length((surface.xy - motion) * vec2(size)) <= 0.5;
 }
 
-bool hasCenterHistory(ivec2 previousPixel, float expected, float expectedFront)
+// 连续几何也可能突然熄灯。只在亮度突变超过既有波幅时，检查同层邻点是否一起变亮或变暗。
+// 只变化一两个采样点的亚像素线条仍走覆盖率累积。
+bool lightingChanged(ivec2 pixel, ivec2 previousPixel, ivec2 size, vec4 current, float expected, vec4 state)
 {
-    float previousZ = texelFetch(coverageHistory, previousPixel, 0).a;
-    if (sameLayer(previousZ, expected)) return true;
-    // 旧遮挡物比当前表面更近，且当前前景也无法解释它，视为真实解除遮挡。
-    if (previousZ < expected && !sameLayer(previousZ, expectedFront)) return false;
-    // 抖动可能让中心换层。只查中心表面自身的对应点，邻域可以同时出现窗棂、栏杆和墙面。
+    float nowY = dot(current.rgb, luma);
+    float delta = nowY - state.b;
+    if (abs(delta) <= max(1.5 * state.a, 0.02 + 0.5 * max(nowY, state.b))) return false;
+    int count = 0;
     for (int y = -1; y <= 1; ++y) {
         for (int x = -1; x <= 1; ++x) {
-            float z = texelFetch(coverageHistory, previousPixel + ivec2(x, y), 0).a;
-            if (sameLayer(z, expected)) return true;
+            ivec2 offset = ivec2(x, y);
+            vec4 now = texelFetch(currentHistory, clamp(pixel + offset, ivec2(0), size - 1), 0);
+            if (!sameLayer(now.a, current.a) ||
+                !sameLayer(texelFetch(coverageHistory, previousPixel + offset, 0).a, expected)) continue;
+            vec4 old = texelFetch(previousFeedback, previousPixel + offset, 0);
+            float change = (dot(now.rgb, luma) - old.b) * sign(delta);
+            if (change <= max(0.5 * abs(delta), 1.5 * old.a)) return false;
+            ++count;
         }
     }
-    return false;
+    return count >= 4;
 }
 
 bool movingCoverage(ivec2 pixel, ivec2 size, ivec2 sceneSize, vec4 current,
-                    vec4 front, vec2 previousUV, out vec3 color)
+                    vec4 front, vec2 previousUV, vec4 state, out vec3 color, out float confidence, out bool reset)
 {
+    reset = false;
     ivec2 previousPixel = ivec2(floor(previousUV * vec2(size)));
     if (any(lessThan(previousPixel, ivec2(1))) || any(greaterThanEqual(previousPixel, size - 1))) return false;
     vec3 center = surfaceAt(pixel, size, sceneSize);
     if (current.a <= 0.0 || !followsForeground(center, front.rg, size)) return false;
-    if (!hasCenterHistory(previousPixel, center.z, front.b)) return false;
+    float previousZ = texelFetch(coverageHistory, previousPixel, 0).a;
+    bool foundCurrent = sameLayer(previousZ, center.z);
+    if (foundCurrent && lightingChanged(pixel, previousPixel, size, current, center.z, state)) {
+        reset = true;
+        return false;
+    }
+    // 窗格里可能同时出现栏杆、窗框和墙。上一帧中心的遮挡物未必是本帧最近的那一层。
+    // 让本帧邻点用自己的前视深证明旧层仍可见，不能只凭颜色接近放行。
+    bool oldVisible = foundCurrent || sameLayer(previousZ, front.b);
+    float separation = length((center.xy - front.rg) * vec2(size));
     vec3 low = current.rgb;
     vec3 high = current.rgb;
     float farDepth = current.a;
@@ -130,6 +165,13 @@ bool movingCoverage(ivec2 pixel, ivec2 size, ivec2 sceneSize, vec4 current,
         for (int x = -1; x <= 1; ++x) {
             ivec2 p = clamp(pixel + ivec2(x, y), ivec2(0), size - 1);
             vec4 sampleNow = texelFetch(currentHistory, p, 0);
+            // 中心在多层轮廓间切换时，在旧邻域里寻找当前表面。
+            if (!foundCurrent)
+                foundCurrent = sameLayer(texelFetch(coverageHistory, previousPixel + ivec2(x, y), 0).a, center.z);
+            if (!oldVisible && sampleNow.a > 0.0) {
+                vec3 neighbor = surfaceAt(p, size, sceneSize);
+                oldVisible = sameLayer(previousZ, neighbor.z) && followsForeground(neighbor, front.rg, size);
+            }
             if (sampleNow.a > farDepth) {
                 farDepth = sampleNow.a;
                 farPixel = p;
@@ -139,9 +181,23 @@ bool movingCoverage(ivec2 pixel, ivec2 size, ivec2 sceneSize, vec4 current,
         }
     }
     // 共面纹理细线也需要累积。有独立远层时，额外检查它相对前景的运动。
-    if (farDepth > current.a && !sameLayer(front.a, farDepth) &&
-        !followsForeground(surfaceAt(farPixel, size, sceneSize), front.rg, size)) return false;
-    color = clamp(sampleCoverage(previousUV, vec2(size)), low, high);
+    if (!oldVisible && previousZ < center.z) return false;
+    // 细线和缝隙都可能在前一帧完全漏采。只在旧层仍在、相对位移很小且有明暗边界时
+    // 重建覆盖率。新物体或瞬移会在前面的表面速度验证时被拒绝。
+    if (!foundCurrent && (!oldVisible || separation >= 0.125 || dot(high - low, luma) <= 0.02)) return false;
+    if (farDepth > current.a && !sameLayer(front.a, farDepth)) {
+        vec3 farSurface = surfaceAt(farPixel, size, sceneSize);
+        if (!followsForeground(farSurface, front.rg, size)) return false;
+        separation = max(separation, length((farSurface.xy - front.rg) * vec2(size)));
+    }
+    // 共同平移和旋转仍有可靠的重投影。决定可信度的是表面间相对速度和历史连续性。
+    // 慢速平移时，两层都几乎静止。以八分之一像素为下限，避免微小速度差被除法放大。
+    float referenceSpeed = clamp(length(front.rg * vec2(size)), 0.125, 1.0);
+    confidence = (1.0 - smoothstep(0.04, 0.22, separation / referenceSpeed)) * smoothstep(1.0, 8.0, state.g);
+    vec3 historyColor = max(sampleCoverage(previousUV, vec2(size)), vec3(0.0));
+    // 用已观测的波幅放宽颜色盒。当前邻域已变为纯色时不扩张，以免残留消失的细线。
+    vec3 margin = min(vec3(state.a), 0.5 * (high - low));
+    color = clamp(historyColor, max(low - confidence * margin, vec3(0.0)), high + confidence * margin);
     return true;
 }
 #endif
@@ -204,35 +260,6 @@ bool stationaryCoverage(ivec2 pixel, ivec2 size, ivec2 sceneSize, vec4 current, 
 }
 #endif
 
-#ifdef ENGINE_PHASE_WINDOW
-uniform sampler2D phase0;
-uniform sampler2D phase1;
-uniform sampler2D phase2;
-uniform sampler2D phase3;
-uniform sampler2D phase4;
-uniform sampler2D phase5;
-uniform sampler2D phase6;
-uniform sampler2D phase7;
-uniform bool phaseReady;
-
-// 采样位置每八帧重复一次。直接积最近一轮，避免指数反馈把刚刚采到的相位看得更重。
-bool phaseAverage(ivec2 pixel, out vec3 result)
-{
-    vec4 a = texelFetch(phase0, pixel, 0);
-    vec4 b = texelFetch(phase1, pixel, 0);
-    vec4 c = texelFetch(phase2, pixel, 0);
-    vec4 d = texelFetch(phase3, pixel, 0);
-    if (min(min(a.a, b.a), min(c.a, d.a)) < 0.0) return false;
-    vec4 e = texelFetch(phase4, pixel, 0);
-    vec4 f = texelFetch(phase5, pixel, 0);
-    vec4 g = texelFetch(phase6, pixel, 0);
-    vec4 h = texelFetch(phase7, pixel, 0);
-    if (min(min(e.a, f.a), min(g.a, h.a)) < 0.0) return false;
-    result = 0.125 * ((a.rgb + b.rgb) + (c.rgb + d.rgb) + (e.rgb + f.rgb) + (g.rgb + h.rgb));
-    return true;
-}
-#endif
-
 float luminanceChange(float current, vec3 history)
 {
     float previous = dot(history, luma);
@@ -249,12 +276,26 @@ void main()
     float sampleY = clamp(currentY, 0.0, 65504.0);
     feedback = vec4(0.0, 1.0, sampleY, 0.0);
 #ifdef ENGINE_USE_HISTORY
-#ifdef ENGINE_PHASE_WINDOW
-    vec3 meanColor;
-    if (phaseReady && phaseAverage(pixel, meanColor)) {
-        resolvedHistory.rgb = meanColor;
-        feedback.rg = vec2(0.875, 8.0);
-        return;
+#if defined(ENGINE_STATIC_COVERAGE) || defined(ENGINE_MOVING_COVERAGE)
+    if (phaseReady) {
+        vec4 meanColor = texelFetch(phaseAverage, pixel, 0);
+        if (meanColor.a > 0.0) {
+            resolvedHistory.rgb = meanColor.rgb;
+            feedback.rg = vec2(0.875, 8.0);
+#ifdef ENGINE_STATIC_COVERAGE
+            // 停下后，运动反馈最多还代表额外的 16 次采样。分四帧释放这部分权重，
+            // 避免刚凑齐静止窗口时，远景纹理在一帧内突然变锐。
+            float age = texelFetch(previousFeedback, pixel, 0).g;
+            if (age > 8.0) {
+                float remaining = max(0.0, age - 8.0 - 4.0);
+                float weight = remaining / (age - 8.0);
+                resolvedHistory.rgb = mix(meanColor.rgb, texelFetch(coverageHistory, pixel, 0).rgb, weight);
+                feedback.rg = vec2(mix(0.875, 1.0, weight), 8.0 + remaining);
+            }
+#endif
+            feedback.a = min(abs(sampleY - dot(meanColor.rgb, luma)), 65504.0);
+            return;
+        }
     }
 #endif
     vec4 history = texelFetch(clippedHistory, pixel, 0);
@@ -278,16 +319,41 @@ void main()
     bool wasCovered = usePreviousCoverage ? textureLod(previousCoverage, previousUV, 0.0).r > 0.0 :
         insideBounds(previousUV, previousReactiveMin, previousReactiveMax);
     bool transparent = covered || wasCovered;
-#ifdef ENGINE_MOVING_COVERAGE
+#if defined(ENGINE_STATIC_COVERAGE) || defined(ENGINE_MOVING_COVERAGE)
     vec3 edgeHistory;
-    if (!transparent && motion.b > 0.0 &&
-        movingCoverage(pixel, size, sceneSize, current, motion, previousUV, edgeHistory)) {
-        // 已通过几何验证且限于本帧邻域。单次亮度差可能来自细线采样相位，不能据此丢掉覆盖率。
-        float weight = baseWeight / (1.0 + speed / 8.0);
-        resolvedHistory.rgb = mix(current.rgb, edgeHistory, weight);
-        feedback.rg = vec2(weight, samples + 1.0);
+    float confidence;
+    bool reset = false;
+    // 停下时延续已收敛的运动历史，直到每个像素重新得到完整相位窗口。
+#ifdef ENGINE_STATIC_COVERAGE
+    bool accumulate = state.g > 8.0 && speed < stationarySpeed;
+#else
+    bool accumulate = true;
+    // 静态透明表面与背景都只移动了亚像素时，覆盖范围也可累积。缺少可见遮罩时保持保守行为。
+    if (slowTransparency && useCurrentCoverage && usePreviousCoverage && length(motion.rg * vec2(size)) < 0.25)
+        transparent = false;
+#endif
+    if (accumulate && !transparent && motion.b > 0.0 &&
+        movingCoverage(pixel, size, sceneSize, current, motion, previousUV, state, edgeHistory, confidence, reset)) {
+        // 稳定运动采用较长的时间常数。快速掠过和不同层的相对运动仍然降低历史权重。
+        float reliable = confidence * (1.0 - smoothstep(3.0, 12.0, speed));
+        float weight = mix(baseWeight / (1.0 + speed / 8.0), 0.955, reliable);
+        // 点样本离像素中心越远，直接混入引起的相位偏移越大。接近中心时多保留其细节。
+        vec4 phase = texelFetch(currentPhase, pixel, 0);
+        vec3 sampleColor = hasCurrentPhase && phase.a > -65504.0 ? phase.rgb : current.rgb;
+        vec2 jitter = abs(jitterUV * vec2(sceneSize));
+        float phaseWeight = 1.0 - smoothstep(0.0, 0.5, max(jitter.x, jitter.y));
+#ifdef ENGINE_STATIC_COVERAGE
+        // 停下后直接用静止相位样本。采满并核对两轮八相位期间，每帧至少更新 1/16，
+        // 避免继承过长的运动历史，也避免过度放大单个抖动相位。
+        weight = min(weight, 15.0 / 16.0);
+        phaseWeight = 1.0;
+#endif
+        resolvedHistory.rgb = mix(mix(current.rgb, sampleColor, phaseWeight * reliable), edgeHistory, weight);
+        feedback.rg = vec2(weight, min(state.g + 1.0, 24.0));
+        feedback.a = max(0.875 * state.a, abs(sampleY - state.b));
         return;
     }
+    if (reset) return;
 #endif
 #ifdef ENGINE_STATIC_COVERAGE
     // 有效的最近前景不一定落在 TAAU 的输出邻域内，必须单独检查。
