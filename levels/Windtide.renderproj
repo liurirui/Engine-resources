@@ -80,7 +80,7 @@ weather dabda8c013e44fc28ead463fe5707734 "大雾" 4 1
 group dabda8c013e44fc28ead463fe5707735 "大风"
 weather dabda8c013e44fc28ead463fe5707701 "雨丝" 1 1 1 1
 weather dabda8c013e44fc28ead463fe5707702 "阴天 · 雨幕" 8 1
-weather dabda8c013e44fc28ead463fe5707715 "地表湿润与积水" 10 1 1 6 18 .87 1 1
+weather dabda8c013e44fc28ead463fe5707715 "地表湿润与积水" 10 1 1 6 18 .87 1 0
 weather dabda8c013e44fc28ead463fe5707703 "雪花" 2 1 1 1
 weather dabda8c013e44fc28ead463fe5707704 "雪雾" 9 1
 weather dabda8c013e44fc28ead463fe5707716 "地表积雪" 11 1 1 9 28 72
