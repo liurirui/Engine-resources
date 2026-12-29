@@ -1,8 +1,8 @@
-// 在各个光照和反射阶段取相同的表面样本。速度、阴影和透明阶段不需要天气材质。
+// 同时输出速度和法线时也要采样天气材质，保证 AO、SSR 和前向照明使用相同的表面。
 float snowLayer = 0.0;
 float puddleLayer = 0.0;
 
-#if !defined(ENGINE_RIGID_VELOCITY) && !defined(MATERIAL_OUTDOOR_SKY) && !defined(MATERIAL_LAKE) && !defined(VULKAN)
+#if (!defined(ENGINE_RIGID_VELOCITY) || defined(ENGINE_NORMAL_ROUGHNESS)) && !defined(MATERIAL_OUTDOOR_SKY) && !defined(MATERIAL_LAKE) && !defined(VULKAN)
 #include "precipitation.glsl"
 uniform float weatherResponse;
 uniform sampler2D heightMap;

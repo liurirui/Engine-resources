@@ -15,6 +15,9 @@
 #ifdef ENGINE_RIGID_VELOCITY
 layout (location = 0) out vec2 SurfaceVelocity;
 layout (location = 1) out vec4 VelocityValidity;
+#ifdef ENGINE_NORMAL_ROUGHNESS
+layout (location = 2) out vec4 SurfaceNormalRoughness;
+#endif
 #elif defined(ENGINE_REFLECTION_TERMS)
 layout (location = 0) out vec4 SurfaceProbeSpecular;
 layout (location = 1) out vec4 SurfaceReflectionResponse;
@@ -500,14 +503,14 @@ vec4 encodeNormalRoughness(vec3 N, float roughness) {
 #endif
 
 void main() {
-#ifndef ENGINE_RIGID_VELOCITY
+#if !defined(ENGINE_RIGID_VELOCITY) || defined(ENGINE_NORMAL_ROUGHNESS)
     // 在遮罩丢弃片元前求导，避免相邻片元走不同分支。
     vec3 N = getNormal();
     if (doubleSided && !gl_FrontFacing) N = -N;
     vec2 mr = sampleMetallicRoughness();
 #endif
     vec4 base = sampleBaseColor();
-#ifndef ENGINE_RIGID_VELOCITY
+#if !defined(ENGINE_RIGID_VELOCITY) || defined(ENGINE_NORMAL_ROUGHNESS)
     applySurfaceWeather(base.rgb, N, mr);
 #endif
 #ifdef ENGINE_FORWARD
@@ -517,7 +520,7 @@ void main() {
     if (alphaMode == 1 && alpha < alphaCutoff) discard;
 #ifdef ENGINE_NORMAL_ROUGHNESS
     SurfaceNormalRoughness = encodeNormalRoughness(N, mr.y);
-#ifndef ENGINE_REFLECTION_TERMS
+#if !defined(ENGINE_REFLECTION_TERMS) && !defined(ENGINE_RIGID_VELOCITY)
     return;
 #endif
 #endif
