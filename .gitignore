@@ -1,1 +1,7 @@
 .vs/
+
+# 这两份角色原件和绑定版仅供项目内使用，不随资源仓分发。
+/objects/yuanshen/Venti.glb
+/objects/yuanshen/Furina.glb
+/objects/yuanshen/animated/Venti.glb
+/objects/yuanshen/animated/Furina.glb
