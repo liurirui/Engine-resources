@@ -4520,544 +4520,774 @@ end
 asset "source/uri/41:resources/objects/windtide/Broadleaf.gltf/flip/39:/8:material25:Broadleaf / Sunlit leaves"
 end
 asset "source/uri/45:resources/objects/windtide/townsfolk/Bard.glb/flip/19:/8:material6:内衬"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.86
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/45:resources/objects/windtide/townsfolk/Bard.glb/flip/19:/8:material6:外衣"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.95
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/45:resources/objects/windtide/townsfolk/Bard.glb/flip/19:/8:material6:头发"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.0219999999 0.0219999999 0.0219999999
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.69
+normalScale 0.25
+map.normal relative "resources/objects/windtide/townsfolk/LocksNormal.png" "" 13993544632946381942 1 1 2 0 0
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.029 0.025 0.026
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.72
+toon.highlightThreshold 0.928
+toon.threshold 0.34
+toon.feather 0.06
+toon.halfLambert 0
 end
 asset "source/uri/45:resources/objects/windtide/townsfolk/Bard.glb/flip/19:/8:material6:珐琅"
 weatherResponse 0
+roughness 0.27
+clearcoat 0.52
+clearcoatRoughness 0.19
 end
 asset "source/uri/45:resources/objects/windtide/townsfolk/Bard.glb/flip/19:/8:material6:皮肤"
-shadingModel 1
-toon.light 0.26 0.249 0.249
-toon.shadow 0.123 0.099 0.116
-toon.highlight 0.001 0.001 0.001
-toon.rim 0.017 0.014 0.016
-toon.threshold 0.53
-toon.feather 0.32
-toon.rimThreshold 0.76
-toon.halfLambert 1
-baseColor 0.794 0.704 0.683
 weatherResponse 0
+baseColor 0.89 0.824 0.8
+map.toonFace relative "resources/objects/windtide/townsfolk/FaceLight.png" "" 12289233013781576833 1 1 2 0 0
+shadingModel 1
+toon.light 0.275 0.273 0.287
+toon.shadow 0.171 0.134 0.151
+toon.highlight 0.001 0.001 0.001
+toon.rim 0.024 0.019 0.022
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.47
+toon.feather 0.17
+toon.halfLambert 1
 end
 asset "source/uri/45:resources/objects/windtide/townsfolk/Bard.glb/flip/19:/8:material6:皮革"
 weatherResponse 0
+roughness 0.74
+normalScale 0.73
 end
 asset "source/uri/45:resources/objects/windtide/townsfolk/Bard.glb/flip/26:/8:material12:金属饰件"
+weatherResponse 0
+metallic 0.88
+roughness 0.51
 end
 asset "source/uri/46:resources/objects/windtide/townsfolk/Baker.glb/flip/19:/8:material6:内衬"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.86
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/46:resources/objects/windtide/townsfolk/Baker.glb/flip/19:/8:material6:外衣"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.95
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/46:resources/objects/windtide/townsfolk/Baker.glb/flip/19:/8:material6:头发"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.0219999999 0.0219999999 0.0219999999
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.69
+normalScale 0.25
+map.normal relative "resources/objects/windtide/townsfolk/LocksNormal.png" "" 13993544632946381942 1 1 2 0 0
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.029 0.025 0.026
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.72
+toon.highlightThreshold 0.928
+toon.threshold 0.34
+toon.feather 0.06
+toon.halfLambert 0
 end
 asset "source/uri/46:resources/objects/windtide/townsfolk/Baker.glb/flip/19:/8:material6:珐琅"
 weatherResponse 0
+roughness 0.27
+clearcoat 0.52
+clearcoatRoughness 0.19
 end
 asset "source/uri/46:resources/objects/windtide/townsfolk/Baker.glb/flip/19:/8:material6:皮肤"
-shadingModel 1
-toon.light 0.26 0.249 0.249
-toon.shadow 0.123 0.099 0.116
-toon.highlight 0.001 0.001 0.001
-toon.rim 0.017 0.014 0.016
-toon.threshold 0.53
-toon.feather 0.32
-toon.rimThreshold 0.76
-toon.halfLambert 1
-baseColor 0.794 0.704 0.683
 weatherResponse 0
+baseColor 0.89 0.824 0.8
+map.toonFace relative "resources/objects/windtide/townsfolk/FaceLight.png" "" 12289233013781576833 1 1 2 0 0
+shadingModel 1
+toon.light 0.275 0.273 0.287
+toon.shadow 0.171 0.134 0.151
+toon.highlight 0.001 0.001 0.001
+toon.rim 0.024 0.019 0.022
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.47
+toon.feather 0.17
+toon.halfLambert 1
 end
 asset "source/uri/46:resources/objects/windtide/townsfolk/Baker.glb/flip/19:/8:material6:皮革"
 weatherResponse 0
+roughness 0.74
+normalScale 0.73
 end
 asset "source/uri/46:resources/objects/windtide/townsfolk/Baker.glb/flip/26:/8:material12:金属饰件"
+weatherResponse 0
+metallic 0.88
+roughness 0.51
 end
 asset "source/uri/46:resources/objects/windtide/townsfolk/Smith.glb/flip/19:/8:material6:内衬"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.86
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/46:resources/objects/windtide/townsfolk/Smith.glb/flip/19:/8:material6:外衣"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.95
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/46:resources/objects/windtide/townsfolk/Smith.glb/flip/19:/8:material6:头发"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.0219999999 0.0219999999 0.0219999999
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.69
+normalScale 0.25
+map.normal relative "resources/objects/windtide/townsfolk/LocksNormal.png" "" 13993544632946381942 1 1 2 0 0
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.029 0.025 0.026
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.72
+toon.highlightThreshold 0.928
+toon.threshold 0.34
+toon.feather 0.06
+toon.halfLambert 0
 end
 asset "source/uri/46:resources/objects/windtide/townsfolk/Smith.glb/flip/19:/8:material6:珐琅"
 weatherResponse 0
+roughness 0.27
+clearcoat 0.52
+clearcoatRoughness 0.19
 end
 asset "source/uri/46:resources/objects/windtide/townsfolk/Smith.glb/flip/19:/8:material6:皮肤"
-shadingModel 1
-toon.light 0.26 0.249 0.249
-toon.shadow 0.123 0.099 0.116
-toon.highlight 0.001 0.001 0.001
-toon.rim 0.017 0.014 0.016
-toon.threshold 0.53
-toon.feather 0.32
-toon.rimThreshold 0.76
-toon.halfLambert 1
-baseColor 0.794 0.704 0.683
 weatherResponse 0
+baseColor 0.85 0.759 0.71
+map.toonFace relative "resources/objects/windtide/townsfolk/FaceLight.png" "" 12289233013781576833 1 1 2 0 0
+shadingModel 1
+toon.light 0.275 0.273 0.287
+toon.shadow 0.171 0.134 0.151
+toon.highlight 0.001 0.001 0.001
+toon.rim 0.024 0.019 0.022
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.47
+toon.feather 0.17
+toon.halfLambert 1
 end
 asset "source/uri/46:resources/objects/windtide/townsfolk/Smith.glb/flip/19:/8:material6:皮革"
 weatherResponse 0
+roughness 0.74
+normalScale 0.73
 end
 asset "source/uri/46:resources/objects/windtide/townsfolk/Smith.glb/flip/26:/8:material12:金属饰件"
+weatherResponse 0
+metallic 0.88
+roughness 0.51
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Cantor.glb/flip/19:/8:material6:内衬"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.86
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.084 0.084 0.137
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.05 0.062 0.082
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Cantor.glb/flip/19:/8:material6:外衣"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.95
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.084 0.084 0.137
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.05 0.062 0.082
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Cantor.glb/flip/19:/8:material6:头发"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.0219999999 0.0219999999 0.0219999999
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.69
+normalScale 0.25
+map.normal relative "resources/objects/windtide/townsfolk/LocksNormal.png" "" 13993544632946381942 1 1 2 0 0
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.084 0.084 0.137
+toon.highlight 0.029 0.025 0.026
+toon.rim 0.05 0.062 0.082
+toon.rimThreshold 0.72
+toon.highlightThreshold 0.928
+toon.threshold 0.34
+toon.feather 0.06
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Cantor.glb/flip/19:/8:material6:珐琅"
 weatherResponse 0
+roughness 0.27
+clearcoat 0.52
+clearcoatRoughness 0.19
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Cantor.glb/flip/19:/8:material6:皮肤"
-shadingModel 1
-toon.light 0.26 0.249 0.249
-toon.shadow 0.123 0.099 0.116
-toon.highlight 0.001 0.001 0.001
-toon.rim 0.017 0.014 0.016
-toon.threshold 0.53
-toon.feather 0.32
-toon.rimThreshold 0.76
-toon.halfLambert 1
-baseColor 0.794 0.704 0.683
 weatherResponse 0
+baseColor 0.89 0.824 0.8
+map.toonFace relative "resources/objects/windtide/townsfolk/FaceLight.png" "" 12289233013781576833 1 1 2 0 0
+shadingModel 1
+toon.light 0.275 0.273 0.287
+toon.shadow 0.171 0.134 0.151
+toon.highlight 0.001 0.001 0.001
+toon.rim 0.024 0.019 0.022
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.47
+toon.feather 0.17
+toon.halfLambert 1
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Cantor.glb/flip/19:/8:material6:皮革"
 weatherResponse 0
+roughness 0.74
+normalScale 0.73
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Cantor.glb/flip/26:/8:material12:金属饰件"
+weatherResponse 0
+metallic 0.88
+roughness 0.51
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Grocer.glb/flip/19:/8:material6:内衬"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.86
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Grocer.glb/flip/19:/8:material6:外衣"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.95
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Grocer.glb/flip/19:/8:material6:头发"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.0219999999 0.0219999999 0.0219999999
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.69
+normalScale 0.25
+map.normal relative "resources/objects/windtide/townsfolk/LocksNormal.png" "" 13993544632946381942 1 1 2 0 0
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.029 0.025 0.026
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.72
+toon.highlightThreshold 0.928
+toon.threshold 0.34
+toon.feather 0.06
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Grocer.glb/flip/19:/8:material6:珐琅"
 weatherResponse 0
+roughness 0.27
+clearcoat 0.52
+clearcoatRoughness 0.19
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Grocer.glb/flip/19:/8:material6:皮肤"
-shadingModel 1
-toon.light 0.26 0.249 0.249
-toon.shadow 0.123 0.099 0.116
-toon.highlight 0.001 0.001 0.001
-toon.rim 0.017 0.014 0.016
-toon.threshold 0.53
-toon.feather 0.32
-toon.rimThreshold 0.76
-toon.halfLambert 1
-baseColor 0.794 0.704 0.683
 weatherResponse 0
+baseColor 0.89 0.824 0.8
+map.toonFace relative "resources/objects/windtide/townsfolk/FaceLight.png" "" 12289233013781576833 1 1 2 0 0
+shadingModel 1
+toon.light 0.275 0.273 0.287
+toon.shadow 0.171 0.134 0.151
+toon.highlight 0.001 0.001 0.001
+toon.rim 0.024 0.019 0.022
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.47
+toon.feather 0.17
+toon.halfLambert 1
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Grocer.glb/flip/19:/8:material6:皮革"
 weatherResponse 0
+roughness 0.74
+normalScale 0.73
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Grocer.glb/flip/26:/8:material12:金属饰件"
+weatherResponse 0
+metallic 0.88
+roughness 0.51
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:内衬"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.86
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.084 0.084 0.137
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.05 0.062 0.082
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:外衣"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.95
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.084 0.084 0.137
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.05 0.062 0.082
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:头发"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.0219999999 0.0219999999 0.0219999999
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.69
+normalScale 0.25
+map.normal relative "resources/objects/windtide/townsfolk/LocksNormal.png" "" 13993544632946381942 1 1 2 0 0
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.084 0.084 0.137
+toon.highlight 0.029 0.025 0.026
+toon.rim 0.05 0.062 0.082
+toon.rimThreshold 0.72
+toon.highlightThreshold 0.928
+toon.threshold 0.34
+toon.feather 0.06
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:珐琅"
 weatherResponse 0
+roughness 0.27
+clearcoat 0.52
+clearcoatRoughness 0.19
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:皮肤"
-shadingModel 1
-toon.light 0.26 0.249 0.249
-toon.shadow 0.123 0.099 0.116
-toon.highlight 0.001 0.001 0.001
-toon.rim 0.017 0.014 0.016
-toon.threshold 0.53
-toon.feather 0.32
-toon.rimThreshold 0.76
-toon.halfLambert 1
-baseColor 0.794 0.704 0.683
 weatherResponse 0
+baseColor 0.85 0.759 0.71
+map.toonFace relative "resources/objects/windtide/townsfolk/FaceLight.png" "" 12289233013781576833 1 1 2 0 0
+shadingModel 1
+toon.light 0.275 0.273 0.287
+toon.shadow 0.171 0.134 0.151
+toon.highlight 0.001 0.001 0.001
+toon.rim 0.024 0.019 0.022
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.47
+toon.feather 0.17
+toon.halfLambert 1
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:皮革"
 weatherResponse 0
+roughness 0.74
+normalScale 0.73
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/26:/8:material12:金属饰件"
+weatherResponse 0
+metallic 0.88
+roughness 0.51
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Walker.glb/flip/19:/8:material6:内衬"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.86
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Walker.glb/flip/19:/8:material6:外衣"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.95
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Walker.glb/flip/19:/8:material6:头发"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.0219999999 0.0219999999 0.0219999999
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.69
+normalScale 0.25
+map.normal relative "resources/objects/windtide/townsfolk/LocksNormal.png" "" 13993544632946381942 1 1 2 0 0
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.029 0.025 0.026
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.72
+toon.highlightThreshold 0.928
+toon.threshold 0.34
+toon.feather 0.06
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Walker.glb/flip/19:/8:material6:珐琅"
 weatherResponse 0
+roughness 0.27
+clearcoat 0.52
+clearcoatRoughness 0.19
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Walker.glb/flip/19:/8:material6:皮肤"
-shadingModel 1
-toon.light 0.26 0.249 0.249
-toon.shadow 0.123 0.099 0.116
-toon.highlight 0.001 0.001 0.001
-toon.rim 0.017 0.014 0.016
-toon.threshold 0.53
-toon.feather 0.32
-toon.rimThreshold 0.76
-toon.halfLambert 1
-baseColor 0.794 0.704 0.683
 weatherResponse 0
+baseColor 0.89 0.824 0.8
+map.toonFace relative "resources/objects/windtide/townsfolk/FaceLight.png" "" 12289233013781576833 1 1 2 0 0
+shadingModel 1
+toon.light 0.275 0.273 0.287
+toon.shadow 0.171 0.134 0.151
+toon.highlight 0.001 0.001 0.001
+toon.rim 0.024 0.019 0.022
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.47
+toon.feather 0.17
+toon.halfLambert 1
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Walker.glb/flip/19:/8:material6:皮革"
 weatherResponse 0
+roughness 0.74
+normalScale 0.73
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Walker.glb/flip/26:/8:material12:金属饰件"
+weatherResponse 0
+metallic 0.88
+roughness 0.51
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Warden.glb/flip/19:/8:material6:内衬"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.86
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.084 0.084 0.137
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.05 0.062 0.082
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Warden.glb/flip/19:/8:material6:外衣"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.95
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.084 0.084 0.137
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.05 0.062 0.082
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Warden.glb/flip/19:/8:material6:头发"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.0219999999 0.0219999999 0.0219999999
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.69
+normalScale 0.25
+map.normal relative "resources/objects/windtide/townsfolk/LocksNormal.png" "" 13993544632946381942 1 1 2 0 0
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.084 0.084 0.137
+toon.highlight 0.029 0.025 0.026
+toon.rim 0.05 0.062 0.082
+toon.rimThreshold 0.72
+toon.highlightThreshold 0.928
+toon.threshold 0.34
+toon.feather 0.06
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Warden.glb/flip/19:/8:material6:珐琅"
 weatherResponse 0
+roughness 0.27
+clearcoat 0.52
+clearcoatRoughness 0.19
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Warden.glb/flip/19:/8:material6:皮肤"
-shadingModel 1
-toon.light 0.26 0.249 0.249
-toon.shadow 0.123 0.099 0.116
-toon.highlight 0.001 0.001 0.001
-toon.rim 0.017 0.014 0.016
-toon.threshold 0.53
-toon.feather 0.32
-toon.rimThreshold 0.76
-toon.halfLambert 1
-baseColor 0.794 0.704 0.683
 weatherResponse 0
+baseColor 0.85 0.759 0.71
+map.toonFace relative "resources/objects/windtide/townsfolk/FaceLight.png" "" 12289233013781576833 1 1 2 0 0
+shadingModel 1
+toon.light 0.275 0.273 0.287
+toon.shadow 0.171 0.134 0.151
+toon.highlight 0.001 0.001 0.001
+toon.rim 0.024 0.019 0.022
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.47
+toon.feather 0.17
+toon.halfLambert 1
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Warden.glb/flip/19:/8:material6:皮革"
 weatherResponse 0
+roughness 0.74
+normalScale 0.73
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Warden.glb/flip/26:/8:material12:金属饰件"
+weatherResponse 0
+metallic 0.88
+roughness 0.51
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Weaver.glb/flip/19:/8:material6:内衬"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.86
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Weaver.glb/flip/19:/8:material6:外衣"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.95
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Weaver.glb/flip/19:/8:material6:头发"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.0219999999 0.0219999999 0.0219999999
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.69
+normalScale 0.25
+map.normal relative "resources/objects/windtide/townsfolk/LocksNormal.png" "" 13993544632946381942 1 1 2 0 0
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.105 0.077 0.114
+toon.highlight 0.029 0.025 0.026
+toon.rim 0.069 0.046 0.042
+toon.rimThreshold 0.72
+toon.highlightThreshold 0.928
+toon.threshold 0.34
+toon.feather 0.06
+toon.halfLambert 0
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Weaver.glb/flip/19:/8:material6:珐琅"
 weatherResponse 0
+roughness 0.27
+clearcoat 0.52
+clearcoatRoughness 0.19
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Weaver.glb/flip/19:/8:material6:皮肤"
-shadingModel 1
-toon.light 0.26 0.249 0.249
-toon.shadow 0.123 0.099 0.116
-toon.highlight 0.001 0.001 0.001
-toon.rim 0.017 0.014 0.016
-toon.threshold 0.53
-toon.feather 0.32
-toon.rimThreshold 0.76
-toon.halfLambert 1
-baseColor 0.794 0.704 0.683
 weatherResponse 0
+baseColor 0.89 0.824 0.8
+map.toonFace relative "resources/objects/windtide/townsfolk/FaceLight.png" "" 12289233013781576833 1 1 2 0 0
+shadingModel 1
+toon.light 0.275 0.273 0.287
+toon.shadow 0.171 0.134 0.151
+toon.highlight 0.001 0.001 0.001
+toon.rim 0.024 0.019 0.022
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.47
+toon.feather 0.17
+toon.halfLambert 1
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Weaver.glb/flip/19:/8:material6:皮革"
 weatherResponse 0
+roughness 0.74
+normalScale 0.73
 end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Weaver.glb/flip/26:/8:material12:金属饰件"
+weatherResponse 0
+metallic 0.88
+roughness 0.51
 end
 asset "source/uri/48:resources/objects/windtide/townsfolk/Courier.glb/flip/19:/8:material6:内衬"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.86
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.084 0.084 0.137
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.05 0.062 0.082
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/48:resources/objects/windtide/townsfolk/Courier.glb/flip/19:/8:material6:外衣"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.95
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.084 0.084 0.137
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.05 0.062 0.082
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/48:resources/objects/windtide/townsfolk/Courier.glb/flip/19:/8:material6:头发"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.0219999999 0.0219999999 0.0219999999
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.69
+normalScale 0.25
+map.normal relative "resources/objects/windtide/townsfolk/LocksNormal.png" "" 13993544632946381942 1 1 2 0 0
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.084 0.084 0.137
+toon.highlight 0.029 0.025 0.026
+toon.rim 0.05 0.062 0.082
+toon.rimThreshold 0.72
+toon.highlightThreshold 0.928
+toon.threshold 0.34
+toon.feather 0.06
+toon.halfLambert 0
 end
 asset "source/uri/48:resources/objects/windtide/townsfolk/Courier.glb/flip/19:/8:material6:珐琅"
 weatherResponse 0
+roughness 0.27
+clearcoat 0.52
+clearcoatRoughness 0.19
 end
 asset "source/uri/48:resources/objects/windtide/townsfolk/Courier.glb/flip/19:/8:material6:皮肤"
-shadingModel 1
-toon.light 0.26 0.249 0.249
-toon.shadow 0.123 0.099 0.116
-toon.highlight 0.001 0.001 0.001
-toon.rim 0.017 0.014 0.016
-toon.threshold 0.53
-toon.feather 0.32
-toon.rimThreshold 0.76
-toon.halfLambert 1
-baseColor 0.794 0.704 0.683
 weatherResponse 0
+baseColor 0.89 0.824 0.8
+map.toonFace relative "resources/objects/windtide/townsfolk/FaceLight.png" "" 12289233013781576833 1 1 2 0 0
+shadingModel 1
+toon.light 0.275 0.273 0.287
+toon.shadow 0.171 0.134 0.151
+toon.highlight 0.001 0.001 0.001
+toon.rim 0.024 0.019 0.022
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.47
+toon.feather 0.17
+toon.halfLambert 1
 end
 asset "source/uri/48:resources/objects/windtide/townsfolk/Courier.glb/flip/19:/8:material6:皮革"
 weatherResponse 0
+roughness 0.74
+normalScale 0.73
 end
 asset "source/uri/48:resources/objects/windtide/townsfolk/Courier.glb/flip/26:/8:material12:金属饰件"
+weatherResponse 0
+metallic 0.88
+roughness 0.51
 end
 asset "source/uri/48:resources/objects/windtide/townsfolk/Foundry.glb/flip/19:/8:material6:炉石"
 weatherResponse 0
@@ -5071,58 +5301,81 @@ end
 asset "source/uri/48:resources/objects/windtide/townsfolk/Foundry.glb/flip/26:/8:material12:金属饰件"
 end
 asset "source/uri/48:resources/objects/windtide/townsfolk/Visitor.glb/flip/19:/8:material6:内衬"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.86
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.084 0.084 0.137
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.05 0.062 0.082
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/48:resources/objects/windtide/townsfolk/Visitor.glb/flip/19:/8:material6:外衣"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.00899999961 0.00899999961 0.00899999961
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.95
+normalScale 0.34
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.084 0.084 0.137
+toon.highlight 0.005 0.005 0.007
+toon.rim 0.05 0.062 0.082
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.34
+toon.feather 0.075
+toon.halfLambert 0
 end
 asset "source/uri/48:resources/objects/windtide/townsfolk/Visitor.glb/flip/19:/8:material6:头发"
-shadingModel 1
-toon.light 0.27700001 0.259000003 0.247999996
-toon.shadow 0.0680000037 0.0649999976 0.0920000002
-toon.highlight 0.0219999999 0.0219999999 0.0219999999
-toon.rim 0.0450000018 0.0320000015 0.0219999999
-toon.threshold 0.319999993
-toon.feather 0.0879999995
-toon.rimThreshold 0.75999999
 weatherResponse 0
+roughness 0.69
+normalScale 0.25
+map.normal relative "resources/objects/windtide/townsfolk/LocksNormal.png" "" 13993544632946381942 1 1 2 0 0
+shadingModel 1
+toon.light 0.313 0.305 0.3
+toon.shadow 0.084 0.084 0.137
+toon.highlight 0.029 0.025 0.026
+toon.rim 0.05 0.062 0.082
+toon.rimThreshold 0.72
+toon.highlightThreshold 0.928
+toon.threshold 0.34
+toon.feather 0.06
+toon.halfLambert 0
 end
 asset "source/uri/48:resources/objects/windtide/townsfolk/Visitor.glb/flip/19:/8:material6:珐琅"
 weatherResponse 0
+roughness 0.27
+clearcoat 0.52
+clearcoatRoughness 0.19
 end
 asset "source/uri/48:resources/objects/windtide/townsfolk/Visitor.glb/flip/19:/8:material6:皮肤"
-shadingModel 1
-toon.light 0.26 0.249 0.249
-toon.shadow 0.123 0.099 0.116
-toon.highlight 0.001 0.001 0.001
-toon.rim 0.017 0.014 0.016
-toon.threshold 0.53
-toon.feather 0.32
-toon.rimThreshold 0.76
-toon.halfLambert 1
-baseColor 0.794 0.704 0.683
 weatherResponse 0
+baseColor 0.85 0.759 0.71
+map.toonFace relative "resources/objects/windtide/townsfolk/FaceLight.png" "" 12289233013781576833 1 1 2 0 0
+shadingModel 1
+toon.light 0.275 0.273 0.287
+toon.shadow 0.171 0.134 0.151
+toon.highlight 0.001 0.001 0.001
+toon.rim 0.024 0.019 0.022
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.47
+toon.feather 0.17
+toon.halfLambert 1
 end
 asset "source/uri/48:resources/objects/windtide/townsfolk/Visitor.glb/flip/19:/8:material6:皮革"
 weatherResponse 0
+roughness 0.74
+normalScale 0.73
 end
 asset "source/uri/48:resources/objects/windtide/townsfolk/Visitor.glb/flip/26:/8:material12:金属饰件"
+weatherResponse 0
+metallic 0.88
+roughness 0.51
 end
 slot "instance/0ad7c814f967532abd36dc57b5e31c1c/6:岸松/0/21:/4:mesh11:Pine / Bark" "source/uri/36:resources/objects/windtide/Pine.gltf/flip/25:/8:material11:Pine / Bark" "source/uri/36:resources/objects/windtide/Pine.gltf/flip/25:/8:material11:Pine / Bark"
 end
