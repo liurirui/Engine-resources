@@ -152,7 +152,7 @@ lighting 1 20
 "preset/琥珀灯光 17" 1 15.6032 6.59000015 128.1 0 0 0 1 1 1 1 1 1 1 1 0.444999993 0.104999997 8.39999962 0 0 -1 7.5 1 1 0.0900000036 0.0320000015 20 28 0 800 600 38 12 75 1 40 1 0.5 0.100000001 0 1 0.25 0.75 0
 "preset/琥珀灯光 18" 1 25.3568 6.59000015 128.1 0 0 0 1 1 1 1 1 1 1 1 0.444999993 0.104999997 8.39999962 0 0 -1 7.5 1 1 0.0900000036 0.0320000015 20 28 0 800 600 38 12 75 1 40 1 0.5 0.100000001 0 1 0.25 0.75 0
 "ff267c1de9b97f404413be510000ff24" 1 13.728 4.865 51.546 0 0 0 1 1 1 1 1 1 1 1 0.245 0.048 2.6 0 0 -1 3.1 1 1 0.09 0.032 20 28 0 800 600 38 12 75 1 40 1 0.5 0.1 0 1 0.25 0.75 0
-nodes 1 1416
+nodes 1 1419
 node "instance/dabda8c013e44fc28ead463fe5707730" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/dabda8c013e44fc28ead463fe5707731" 0 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/dabda8c013e44fc28ead463fe5707732" 0 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
@@ -1260,6 +1260,7 @@ node "instance/ff267c1de9b97f404413be5100000011/6:外衣/0" 1 0 0 0 0 0 0 1 1 1 
 node "instance/ff267c1de9b97f404413be5100000011/6:头发/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/ff267c1de9b97f404413be5100000011/6:珐琅/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/ff267c1de9b97f404413be5100000011/6:皮肤/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ff267c1de9b97f404413be5100000011/6:手部/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/ff267c1de9b97f404413be5100000011/6:皮革/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/ff267c1de9b97f404413be5100000011/9:骨架根/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/ff267c1de9b97f404413be5100000011/9:骨架根/0/6:髋部/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0.925999999 0 1
@@ -1313,6 +1314,7 @@ node "instance/ff267c1de9b97f404413be5100000014/6:外衣/0" 1 0 0 0 0 0 0 1 1 1 
 node "instance/ff267c1de9b97f404413be5100000014/6:头发/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/ff267c1de9b97f404413be5100000014/6:珐琅/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/ff267c1de9b97f404413be5100000014/6:皮肤/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ff267c1de9b97f404413be5100000014/6:手部/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/ff267c1de9b97f404413be5100000014/6:皮革/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/ff267c1de9b97f404413be5100000014/9:骨架根/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/ff267c1de9b97f404413be5100000014/9:骨架根/0/6:髋部/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0.925999999 0 1
@@ -1366,6 +1368,7 @@ node "instance/ff267c1de9b97f404413be5100000017/6:外衣/0" 1 0 0 0 0 0 0 1 1 1 
 node "instance/ff267c1de9b97f404413be5100000017/6:头发/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/ff267c1de9b97f404413be5100000017/6:珐琅/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/ff267c1de9b97f404413be5100000017/6:皮肤/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
+node "instance/ff267c1de9b97f404413be5100000017/6:手部/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/ff267c1de9b97f404413be5100000017/6:皮革/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/ff267c1de9b97f404413be5100000017/9:骨架根/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
 node "instance/ff267c1de9b97f404413be5100000017/9:骨架根/0/6:髋部/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0.925999999 0 1
@@ -1569,7 +1572,7 @@ node "instance/ff267c1de9b97f404413be5100000020/9:骨架根/0/6:髋部/0/9:右�
 node "instance/ff267c1de9b97f404413be5100000020/9:骨架根/0/6:髋部/0/9:左大腿/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0.101999998 0.0109999999 0 1
 node "instance/ff267c1de9b97f404413be5100000020/9:骨架根/0/6:髋部/0/9:左大腿/0/9:左小腿/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0.00300000003 -0.432999998 0.0170000009 1
 node "instance/ff267c1de9b97f404413be5100000020/9:骨架根/0/6:髋部/0/9:左大腿/0/9:左小腿/0/6:左靴/0" 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 1 0 0 0 0 1 0 0 -0.39199999 -0.0170000009 1
-hierarchy 1 1436
+hierarchy 1 1439
 link "instance/dabda8c013e44fc28ead463fe5707730" "root"
 link "instance/dabda8c013e44fc28ead463fe5707731" "instance/dabda8c013e44fc28ead463fe5707730"
 link "instance/dabda8c013e44fc28ead463fe5707732" "instance/dabda8c013e44fc28ead463fe5707730"
@@ -2715,6 +2718,7 @@ link "instance/ff267c1de9b97f404413be5100000011/12:金属饰件/0" "instance/ff2
 link "instance/ff267c1de9b97f404413be5100000011/6:皮革/0" "instance/ff267c1de9b97f404413be5100000011"
 link "instance/ff267c1de9b97f404413be5100000011/6:珐琅/0" "instance/ff267c1de9b97f404413be5100000011"
 link "instance/ff267c1de9b97f404413be5100000011/6:皮肤/0" "instance/ff267c1de9b97f404413be5100000011"
+link "instance/ff267c1de9b97f404413be5100000011/6:手部/0" "instance/ff267c1de9b97f404413be5100000011"
 link "instance/ff267c1de9b97f404413be5100000011/6:头发/0" "instance/ff267c1de9b97f404413be5100000011"
 link "instance/ff267c1de9b97f404413be5100000012" "instance/ff267c1de9b97f404413be5100000010"
 link "instance/ff267c1de9b97f404413be5100000012/9:骨架根/0" "instance/ff267c1de9b97f404413be5100000012"
@@ -2768,6 +2772,7 @@ link "instance/ff267c1de9b97f404413be5100000014/12:金属饰件/0" "instance/ff2
 link "instance/ff267c1de9b97f404413be5100000014/6:皮革/0" "instance/ff267c1de9b97f404413be5100000014"
 link "instance/ff267c1de9b97f404413be5100000014/6:珐琅/0" "instance/ff267c1de9b97f404413be5100000014"
 link "instance/ff267c1de9b97f404413be5100000014/6:皮肤/0" "instance/ff267c1de9b97f404413be5100000014"
+link "instance/ff267c1de9b97f404413be5100000014/6:手部/0" "instance/ff267c1de9b97f404413be5100000014"
 link "instance/ff267c1de9b97f404413be5100000014/6:头发/0" "instance/ff267c1de9b97f404413be5100000014"
 link "instance/ff267c1de9b97f404413be5100000015" "instance/ff267c1de9b97f404413be5100000013"
 link "instance/ff267c1de9b97f404413be5100000015/9:骨架根/0" "instance/ff267c1de9b97f404413be5100000015"
@@ -2821,6 +2826,7 @@ link "instance/ff267c1de9b97f404413be5100000017/6:外衣/0" "instance/ff267c1de9
 link "instance/ff267c1de9b97f404413be5100000017/6:皮革/0" "instance/ff267c1de9b97f404413be5100000017"
 link "instance/ff267c1de9b97f404413be5100000017/6:珐琅/0" "instance/ff267c1de9b97f404413be5100000017"
 link "instance/ff267c1de9b97f404413be5100000017/6:皮肤/0" "instance/ff267c1de9b97f404413be5100000017"
+link "instance/ff267c1de9b97f404413be5100000017/6:手部/0" "instance/ff267c1de9b97f404413be5100000017"
 link "instance/ff267c1de9b97f404413be5100000017/6:头发/0" "instance/ff267c1de9b97f404413be5100000017"
 link "instance/ff267c1de9b97f404413be5100000018" "instance/ff267c1de9b97f404413be5100000016"
 link "instance/ff267c1de9b97f404413be5100000018/9:骨架根/0" "instance/ff267c1de9b97f404413be5100000018"
@@ -3016,11 +3022,11 @@ player "ff267c1de9b97f404413be510000000b" "assimp/4.1.3249070336/schema3/" 50488
 player "ff267c1de9b97f404413be510000000d" "assimp/4.1.3249070336/schema3/" 1838142154008422909 "clip/12:拢花交谈/0" 0.15000000596046448 "rest" 0 0.89999997615814209 1 1 0
 player "ff267c1de9b97f404413be510000000e" "assimp/4.1.3249070336/schema3/" 18036467701966101399 "clip/12:招手致意/0" 1.25 "rest" 0 1 1 1 0
 player "ff267c1de9b97f404413be510000000f" "assimp/4.1.3249070336/schema3/" 12892137217699617043 "clip/12:拨弦弹奏/0" 0.30000001192092896 "rest" 0 0.97000002861022949 1 1 0
-player "ff267c1de9b97f404413be5100000011" "assimp/4.1.3249070336/schema3/" 18258790801304981739 "clip/12:执笔登记/0" 0.10000000149011612 "rest" 0 1 1 1 0
+player "ff267c1de9b97f404413be5100000011" "assimp/4.1.3249070336/schema3/" 7905012510482003476 "clip/12:执笔登记/0" 0.10000000149011612 "rest" 0 1 1 1 0
 player "ff267c1de9b97f404413be5100000012" "assimp/4.1.3249070336/schema3/" 2794103225842909879 "clip/12:持盾警戒/0" 2.2999999523162842 "rest" 0 0.75 1 1 0
-player "ff267c1de9b97f404413be5100000014" "assimp/4.1.3249070336/schema3/" 18258790801304981739 "clip/12:执笔登记/0" 2.6700000762939453 "rest" 0 0.79000002145767212 1 1 0
+player "ff267c1de9b97f404413be5100000014" "assimp/4.1.3249070336/schema3/" 7905012510482003476 "clip/12:执笔登记/0" 2.6700000762939453 "rest" 0 0.79000002145767212 1 1 0
 player "ff267c1de9b97f404413be5100000015" "assimp/4.1.3249070336/schema3/" 8684697888322927570 "clip/12:提篮闲谈/0" 3.4100000858306885 "rest" 0 0.8399999737739563 1 1 0
-player "ff267c1de9b97f404413be5100000017" "assimp/4.1.3249070336/schema3/" 13851652068052323270 "clip/12:合掌祈祷/0" 2.7000000476837158 "rest" 0 0.93000000715255737 1 1 0
+player "ff267c1de9b97f404413be5100000017" "assimp/4.1.3249070336/schema3/" 7000439814512571781 "clip/12:合掌祈祷/0" 2.7000000476837158 "rest" 0 0.93000000715255737 1 1 0
 player "ff267c1de9b97f404413be5100000018" "assimp/4.1.3249070336/schema3/" 2794103225842909879 "clip/12:转头巡视/0" 0.15000000596046448 "rest" 0 0.75 1 1 0
 player "ff267c1de9b97f404413be5100000019" "assimp/4.1.3249070336/schema3/" 2794103225842909879 "clip/12:持盾警戒/0" 4.3600001335144043 "rest" 0 0.87999999523162842 1 1 0
 player "ff267c1de9b97f404413be510000001b" "assimp/4.1.3249070336/schema3/" 2794103225842909879 "clip/12:南门巡街/0" 9.380000114440918 "rest" 0 1 1 1 0
@@ -3079,7 +3085,7 @@ tone 0 0 11.1999998 0
 grade 0 1 1 1 1 1.13999999 -0.180000007 -0.0250000004 0.140000001 0.0299999993 0.0250000004 0.00999999978 0.0399999991 0.00999999978 -0.0900000036
 depthOfField 0 0 4 2.79999995 24 20
 lens 0 0 0 0.649999976 0 0 1 0
-meshes 1 1096 0
+meshes 1 1099 0
 mesh "instance/0ad7c814f967532abd36dc57b5e31c1c/6:岸松/0/21:/4:mesh11:Pine / Bark" 12960141322363226574 1 0 0
 mesh "instance/0ad7c814f967532abd36dc57b5e31c1c/6:岸松/1/29:/4:mesh19:Pine / Deep needles" 8553844912312455380 1 0 0
 mesh "instance/0ad7c814f967532abd36dc57b5e31c1c/6:岸松/2/28:/4:mesh18:Pine / New needles" 12938377162793748601 1 0 0
@@ -4090,13 +4096,14 @@ mesh "instance/ff267c1de9b97f404413be510000000f/12:街头乐师/4/6:皮革/0/15:
 mesh "instance/ff267c1de9b97f404413be510000000f/12:街头乐师/5/6:珐琅/0/15:/4:mesh6:珐琅" 9483774994078371658 1 0 0
 mesh "instance/ff267c1de9b97f404413be510000000f/12:街头乐师/6/6:皮肤/0/15:/4:mesh6:皮肤" 3457749824353998942 1 0 0
 mesh "instance/ff267c1de9b97f404413be510000000f/12:街头乐师/7/6:头发/0/15:/4:mesh6:头发" 14377561777933651333 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/1/6:内衬/0/15:/4:mesh6:内衬" 7186667536914501264 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/2/6:外衣/0/15:/4:mesh6:外衣" 10165033177131835317 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/3/12:金属饰件/0/22:/4:mesh12:金属饰件" 14495057671879148196 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/4/6:皮革/0/15:/4:mesh6:皮革" 13754629254046308276 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/5/6:珐琅/0/15:/4:mesh6:珐琅" 13400450929435238747 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/6/6:皮肤/0/15:/4:mesh6:皮肤" 627194299140335303 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/7/6:头发/0/15:/4:mesh6:头发" 13697680836910428846 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/1/6:内衬/0/15:/4:mesh6:内衬" 6399458691321241308 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/2/6:外衣/0/15:/4:mesh6:外衣" 13664378326767558736 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/3/12:金属饰件/0/22:/4:mesh12:金属饰件" 1328469649869710354 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/4/6:皮革/0/15:/4:mesh6:皮革" 4330189602486957505 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/5/6:珐琅/0/15:/4:mesh6:珐琅" 12099606273377977937 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/6/6:皮肤/0/15:/4:mesh6:皮肤" 10393965597397627882 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/8/6:手部/0/15:/4:mesh6:手部" 2118541604667433705 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/7/6:头发/0/15:/4:mesh6:头发" 4730626454901027135 1 0 0
 mesh "instance/ff267c1de9b97f404413be5100000012/12:城防卫兵/1/6:内衬/0/15:/4:mesh6:内衬" 15364657763515771304 1 0 0
 mesh "instance/ff267c1de9b97f404413be5100000012/12:城防卫兵/2/12:金属饰件/0/22:/4:mesh12:金属饰件" 8868539293290888201 1 0 0
 mesh "instance/ff267c1de9b97f404413be5100000012/12:城防卫兵/3/6:外衣/0/15:/4:mesh6:外衣" 13464880935912718833 1 0 0
@@ -4104,13 +4111,14 @@ mesh "instance/ff267c1de9b97f404413be5100000012/12:城防卫兵/4/6:皮革/0/15:
 mesh "instance/ff267c1de9b97f404413be5100000012/12:城防卫兵/5/6:珐琅/0/15:/4:mesh6:珐琅" 3304223211865519613 1 0 0
 mesh "instance/ff267c1de9b97f404413be5100000012/12:城防卫兵/6/6:皮肤/0/15:/4:mesh6:皮肤" 3006166520058370307 1 0 0
 mesh "instance/ff267c1de9b97f404413be5100000012/12:城防卫兵/7/6:头发/0/15:/4:mesh6:头发" 12293109258041898097 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/1/6:内衬/0/15:/4:mesh6:内衬" 5237958827706319265 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/2/6:外衣/0/15:/4:mesh6:外衣" 17110306827548104512 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/3/12:金属饰件/0/22:/4:mesh12:金属饰件" 17080120263228287009 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/4/6:皮革/0/15:/4:mesh6:皮革" 17032994985518286833 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/5/6:珐琅/0/15:/4:mesh6:珐琅" 17211664416858296612 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/6/6:皮肤/0/15:/4:mesh6:皮肤" 10037916656514909470 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/7/6:头发/0/15:/4:mesh6:头发" 2458254273257872667 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/1/6:内衬/0/15:/4:mesh6:内衬" 1496333710610006005 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/2/6:外衣/0/15:/4:mesh6:外衣" 16415488757743708385 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/3/12:金属饰件/0/22:/4:mesh12:金属饰件" 10713544471008775627 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/4/6:皮革/0/15:/4:mesh6:皮革" 11042676292409451392 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/5/6:珐琅/0/15:/4:mesh6:珐琅" 13506427155338233698 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/6/6:皮肤/0/15:/4:mesh6:皮肤" 896025054652473191 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/8/6:手部/0/15:/4:mesh6:手部" 1416653714975870880 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/7/6:头发/0/15:/4:mesh6:头发" 9922444009218424462 1 0 0
 mesh "instance/ff267c1de9b97f404413be5100000015/9:面包师/1/6:外衣/0/15:/4:mesh6:外衣" 10693802397328233803 1 0 0
 mesh "instance/ff267c1de9b97f404413be5100000015/9:面包师/2/6:内衬/0/15:/4:mesh6:内衬" 10562260359465209433 1 0 0
 mesh "instance/ff267c1de9b97f404413be5100000015/9:面包师/3/12:金属饰件/0/22:/4:mesh12:金属饰件" 16703818584796399226 1 0 0
@@ -4118,13 +4126,14 @@ mesh "instance/ff267c1de9b97f404413be5100000015/9:面包师/4/6:皮革/0/15:/4:m
 mesh "instance/ff267c1de9b97f404413be5100000015/9:面包师/5/6:珐琅/0/15:/4:mesh6:珐琅" 7762753607782970650 1 0 0
 mesh "instance/ff267c1de9b97f404413be5100000015/9:面包师/6/6:皮肤/0/15:/4:mesh6:皮肤" 17513509572650972213 1 0 0
 mesh "instance/ff267c1de9b97f404413be5100000015/9:面包师/7/6:头发/0/15:/4:mesh6:头发" 2573302178425883311 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/1/6:内衬/0/15:/4:mesh6:内衬" 16025228570307662510 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/2/12:金属饰件/0/22:/4:mesh12:金属饰件" 9362598627266411537 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/3/6:外衣/0/15:/4:mesh6:外衣" 10260124472486332832 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/4/6:皮革/0/15:/4:mesh6:皮革" 15901613944690527969 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/5/6:珐琅/0/15:/4:mesh6:珐琅" 16710697567944586520 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/6/6:皮肤/0/15:/4:mesh6:皮肤" 14001592434135788543 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/7/6:头发/0/15:/4:mesh6:头发" 12156686365454552790 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/1/6:内衬/0/15:/4:mesh6:内衬" 4280261362401159113 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/2/12:金属饰件/0/22:/4:mesh12:金属饰件" 11617452992329034917 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/3/6:外衣/0/15:/4:mesh6:外衣" 14046108395532756785 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/4/6:皮革/0/15:/4:mesh6:皮革" 1365020236077281564 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/5/6:珐琅/0/15:/4:mesh6:珐琅" 10723316679800701725 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/6/6:皮肤/0/15:/4:mesh6:皮肤" 11788798053921643528 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/8/6:手部/0/15:/4:mesh6:手部" 7567313337408055633 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/7/6:头发/0/15:/4:mesh6:头发" 8259577095494275114 1 0 0
 mesh "instance/ff267c1de9b97f404413be5100000018/12:城防卫兵/1/6:内衬/0/15:/4:mesh6:内衬" 4948930541800740298 1 0 0
 mesh "instance/ff267c1de9b97f404413be5100000018/12:城防卫兵/2/12:金属饰件/0/22:/4:mesh12:金属饰件" 13008395087083184363 1 0 0
 mesh "instance/ff267c1de9b97f404413be5100000018/12:城防卫兵/3/6:外衣/0/15:/4:mesh6:外衣" 10316889825018695879 1 0 0
@@ -4146,20 +4155,20 @@ mesh "instance/ff267c1de9b97f404413be510000001b/12:城防卫兵/4/6:皮革/0/15:
 mesh "instance/ff267c1de9b97f404413be510000001b/12:城防卫兵/5/6:珐琅/0/15:/4:mesh6:珐琅" 7267220206610330573 1 0 0
 mesh "instance/ff267c1de9b97f404413be510000001b/12:城防卫兵/6/6:皮肤/0/15:/4:mesh6:皮肤" 6735341878193866867 1 0 0
 mesh "instance/ff267c1de9b97f404413be510000001b/12:城防卫兵/7/6:头发/0/15:/4:mesh6:头发" 3746164636176452257 1 0 0
-mesh "instance/ff267c1de9b97f404413be510000001c/6:旅商/1/6:内衬/0/15:/4:mesh6:内衬" 8848357404686600916 1 0 0
-mesh "instance/ff267c1de9b97f404413be510000001c/6:旅商/2/6:外衣/0/15:/4:mesh6:外衣" 18424875809001840708 1 0 0
-mesh "instance/ff267c1de9b97f404413be510000001c/6:旅商/3/12:金属饰件/0/22:/4:mesh12:金属饰件" 18165285754985252514 1 0 0
-mesh "instance/ff267c1de9b97f404413be510000001c/6:旅商/4/6:皮革/0/15:/4:mesh6:皮革" 17585323133549946762 1 0 0
-mesh "instance/ff267c1de9b97f404413be510000001c/6:旅商/5/6:珐琅/0/15:/4:mesh6:珐琅" 1727619009512236396 1 0 0
-mesh "instance/ff267c1de9b97f404413be510000001c/6:旅商/6/6:皮肤/0/15:/4:mesh6:皮肤" 4378086023600740751 1 0 0
-mesh "instance/ff267c1de9b97f404413be510000001c/6:旅商/7/6:头发/0/15:/4:mesh6:头发" 7347076381536199252 1 0 0
-mesh "instance/ff267c1de9b97f404413be510000001d/6:旅客/1/6:内衬/0/15:/4:mesh6:内衬" 6259449697645270529 1 0 0
-mesh "instance/ff267c1de9b97f404413be510000001d/6:旅客/2/6:外衣/0/15:/4:mesh6:外衣" 2065988417501953872 1 0 0
-mesh "instance/ff267c1de9b97f404413be510000001d/6:旅客/3/12:金属饰件/0/22:/4:mesh12:金属饰件" 2621762500972995731 1 0 0
-mesh "instance/ff267c1de9b97f404413be510000001d/6:旅客/4/6:皮革/0/15:/4:mesh6:皮革" 2861262409801960121 1 0 0
-mesh "instance/ff267c1de9b97f404413be510000001d/6:旅客/5/6:珐琅/0/15:/4:mesh6:珐琅" 16856495705544380275 1 0 0
-mesh "instance/ff267c1de9b97f404413be510000001d/6:旅客/6/6:皮肤/0/15:/4:mesh6:皮肤" 7326200337513726092 1 0 0
-mesh "instance/ff267c1de9b97f404413be510000001d/6:旅客/7/6:头发/0/15:/4:mesh6:头发" 13694849280719711021 1 0 0
+mesh "instance/ff267c1de9b97f404413be510000001c/6:旅商/1/6:内衬/0/15:/4:mesh6:内衬" 1671916504159202628 1 0 0
+mesh "instance/ff267c1de9b97f404413be510000001c/6:旅商/2/6:外衣/0/15:/4:mesh6:外衣" 14620911773531172396 1 0 0
+mesh "instance/ff267c1de9b97f404413be510000001c/6:旅商/3/12:金属饰件/0/22:/4:mesh12:金属饰件" 8914440942889180470 1 0 0
+mesh "instance/ff267c1de9b97f404413be510000001c/6:旅商/4/6:皮革/0/15:/4:mesh6:皮革" 11511860860818370106 1 0 0
+mesh "instance/ff267c1de9b97f404413be510000001c/6:旅商/5/6:珐琅/0/15:/4:mesh6:珐琅" 12979576195337766660 1 0 0
+mesh "instance/ff267c1de9b97f404413be510000001c/6:旅商/6/6:皮肤/0/15:/4:mesh6:皮肤" 6027509020964934161 1 0 0
+mesh "instance/ff267c1de9b97f404413be510000001c/6:旅商/7/6:头发/0/15:/4:mesh6:头发" 82950849750428638 1 0 0
+mesh "instance/ff267c1de9b97f404413be510000001d/6:旅客/1/6:内衬/0/15:/4:mesh6:内衬" 15553295420708726545 1 0 0
+mesh "instance/ff267c1de9b97f404413be510000001d/6:旅客/2/6:外衣/0/15:/4:mesh6:外衣" 12116232524266001435 1 0 0
+mesh "instance/ff267c1de9b97f404413be510000001d/6:旅客/3/12:金属饰件/0/22:/4:mesh12:金属饰件" 3032471055779441460 1 0 0
+mesh "instance/ff267c1de9b97f404413be510000001d/6:旅客/4/6:皮革/0/15:/4:mesh6:皮革" 3675851323236043476 1 0 0
+mesh "instance/ff267c1de9b97f404413be510000001d/6:旅客/5/6:珐琅/0/15:/4:mesh6:珐琅" 18226019713443104461 1 0 0
+mesh "instance/ff267c1de9b97f404413be510000001d/6:旅客/6/6:皮肤/0/15:/4:mesh6:皮肤" 8877992377518062536 1 0 0
+mesh "instance/ff267c1de9b97f404413be510000001d/6:旅客/7/6:头发/0/15:/4:mesh6:头发" 7239787339721051357 1 0 0
 mesh "instance/ff267c1de9b97f404413be510000001f/12:城防卫兵/1/6:内衬/0/15:/4:mesh6:内衬" 18021792501975695756 1 0 0
 mesh "instance/ff267c1de9b97f404413be510000001f/12:城防卫兵/2/12:金属饰件/0/22:/4:mesh12:金属饰件" 3829643119501189469 1 0 0
 mesh "instance/ff267c1de9b97f404413be510000001f/12:城防卫兵/3/6:外衣/0/15:/4:mesh6:外衣" 9894702525472047877 1 0 0
@@ -4167,16 +4176,16 @@ mesh "instance/ff267c1de9b97f404413be510000001f/12:城防卫兵/4/6:皮革/0/15:
 mesh "instance/ff267c1de9b97f404413be510000001f/12:城防卫兵/5/6:珐琅/0/15:/4:mesh6:珐琅" 14670517870393130001 1 0 0
 mesh "instance/ff267c1de9b97f404413be510000001f/12:城防卫兵/6/6:皮肤/0/15:/4:mesh6:皮肤" 13538740749444307343 1 0 0
 mesh "instance/ff267c1de9b97f404413be510000001f/12:城防卫兵/7/6:头发/0/15:/4:mesh6:头发" 99881862570933149 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000020/6:旅商/1/6:内衬/0/15:/4:mesh6:内衬" 3272696639893958726 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000020/6:旅商/2/6:外衣/0/15:/4:mesh6:外衣" 5967737182161357930 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000020/6:旅商/3/12:金属饰件/0/22:/4:mesh12:金属饰件" 12081905893817650400 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000020/6:旅商/4/6:皮革/0/15:/4:mesh6:皮革" 6909434631592238348 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000020/6:旅商/5/6:珐琅/0/15:/4:mesh6:珐琅" 14760213350311599042 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000020/6:旅商/6/6:皮肤/0/15:/4:mesh6:皮肤" 16647103252222311533 1 0 0
-mesh "instance/ff267c1de9b97f404413be5100000020/6:旅商/7/6:头发/0/15:/4:mesh6:头发" 17514786369699236446 1 0 0
-mesh "preset/19:碧风湖 · 水面/0" 17706399180738323762 1 0 0
-mesh "preset/6:晴空/0" 14773738089681348960 1 0 0
-materials 3 184 1096
+mesh "instance/ff267c1de9b97f404413be5100000020/6:旅商/1/6:内衬/0/15:/4:mesh6:内衬" 5211049953621425122 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000020/6:旅商/2/6:外衣/0/15:/4:mesh6:外衣" 11708302521454705970 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000020/6:旅商/3/12:金属饰件/0/22:/4:mesh12:金属饰件" 17354798696852417208 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000020/6:旅商/4/6:皮革/0/15:/4:mesh6:皮革" 9652249597127607232 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000020/6:旅商/5/6:珐琅/0/15:/4:mesh6:珐琅" 12202890178910632934 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000020/6:旅商/6/6:皮肤/0/15:/4:mesh6:皮肤" 7477242829309871763 1 0 0
+mesh "instance/ff267c1de9b97f404413be5100000020/6:旅商/7/6:头发/0/15:/4:mesh6:头发" 14432967617945806792 1 0 0
+mesh "preset/19:碧风湖 · 水面/0" 1029458378135487287 1 0 0
+mesh "preset/6:晴空/0" 4046235826932036804 1 0 0
+materials 3 186 1099
 asset "preset/19:碧风湖 · 水面/0"
 end
 asset "preset/6:晴空/0"
@@ -4817,6 +4826,19 @@ toon.threshold 0.47
 toon.feather 0.17
 toon.halfLambert 1
 end
+asset "source/uri/47:resources/objects/windtide/townsfolk/Cantor.glb/flip/19:/8:material6:手部"
+weatherResponse 0
+shadingModel 1
+toon.light 0.275 0.273 0.287
+toon.shadow 0.171 0.134 0.151
+toon.highlight 0.001 0.001 0.001
+toon.rim 0.024 0.019 0.022
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.47
+toon.feather 0.17
+toon.halfLambert 1
+end
 asset "source/uri/47:resources/objects/windtide/townsfolk/Cantor.glb/flip/19:/8:material6:皮革"
 weatherResponse 0
 roughness 0.74
@@ -4960,6 +4982,19 @@ asset "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:
 weatherResponse 0
 baseColor 0.85 0.759 0.71
 map.toonFace relative "resources/objects/windtide/townsfolk/FaceLight.png" "" 12289233013781576833 1 1 2 0 0
+shadingModel 1
+toon.light 0.275 0.273 0.287
+toon.shadow 0.171 0.134 0.151
+toon.highlight 0.001 0.001 0.001
+toon.rim 0.024 0.019 0.022
+toon.rimThreshold 0.79
+toon.highlightThreshold 0.957
+toon.threshold 0.47
+toon.feather 0.17
+toon.halfLambert 1
+end
+asset "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:手部"
+weatherResponse 0
 shadingModel 1
 toon.light 0.275 0.273 0.287
 toon.shadow 0.171 0.134 0.151
@@ -7438,6 +7473,8 @@ slot "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/5/6:珐琅/0/
 end
 slot "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/6/6:皮肤/0/15:/4:mesh6:皮肤" "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:皮肤" "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:皮肤"
 end
+slot "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/8/6:手部/0/15:/4:mesh6:手部" "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:手部" "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:手部"
+end
 slot "instance/ff267c1de9b97f404413be5100000011/15:市政文书官/7/6:头发/0/15:/4:mesh6:头发" "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:头发" "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:头发"
 end
 slot "instance/ff267c1de9b97f404413be5100000012/12:城防卫兵/1/6:内衬/0/15:/4:mesh6:内衬" "source/uri/47:resources/objects/windtide/townsfolk/Warden.glb/flip/19:/8:material6:内衬" "source/uri/47:resources/objects/windtide/townsfolk/Warden.glb/flip/19:/8:material6:内衬"
@@ -7468,6 +7505,8 @@ slot "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/5/6:珐琅/0/
 end
 slot "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/6/6:皮肤/0/15:/4:mesh6:皮肤" "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:皮肤" "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:皮肤"
 end
+slot "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/8/6:手部/0/15:/4:mesh6:手部" "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:手部" "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:手部"
+end
 slot "instance/ff267c1de9b97f404413be5100000014/15:市政文书官/7/6:头发/0/15:/4:mesh6:头发" "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:头发" "source/uri/47:resources/objects/windtide/townsfolk/Scribe.glb/flip/19:/8:material6:头发"
 end
 slot "instance/ff267c1de9b97f404413be5100000015/9:面包师/1/6:外衣/0/15:/4:mesh6:外衣" "source/uri/46:resources/objects/windtide/townsfolk/Baker.glb/flip/19:/8:material6:外衣" "source/uri/46:resources/objects/windtide/townsfolk/Baker.glb/flip/19:/8:material6:外衣"
@@ -7497,6 +7536,8 @@ end
 slot "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/5/6:珐琅/0/15:/4:mesh6:珐琅" "source/uri/47:resources/objects/windtide/townsfolk/Cantor.glb/flip/19:/8:material6:珐琅" "source/uri/47:resources/objects/windtide/townsfolk/Cantor.glb/flip/19:/8:material6:珐琅"
 end
 slot "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/6/6:皮肤/0/15:/4:mesh6:皮肤" "source/uri/47:resources/objects/windtide/townsfolk/Cantor.glb/flip/19:/8:material6:皮肤" "source/uri/47:resources/objects/windtide/townsfolk/Cantor.glb/flip/19:/8:material6:皮肤"
+end
+slot "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/8/6:手部/0/15:/4:mesh6:手部" "source/uri/47:resources/objects/windtide/townsfolk/Cantor.glb/flip/19:/8:material6:手部" "source/uri/47:resources/objects/windtide/townsfolk/Cantor.glb/flip/19:/8:material6:手部"
 end
 slot "instance/ff267c1de9b97f404413be5100000017/12:圣堂圣女/7/6:头发/0/15:/4:mesh6:头发" "source/uri/47:resources/objects/windtide/townsfolk/Cantor.glb/flip/19:/8:material6:头发" "source/uri/47:resources/objects/windtide/townsfolk/Cantor.glb/flip/19:/8:material6:头发"
 end
