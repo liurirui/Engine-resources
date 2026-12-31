@@ -1,5 +1,3 @@
-uniform float outdoorOvercast;
-
 // 在视线球面上取三维值噪声，绕过方位角接缝和天顶奇点。
 vec4 cloudCorners(ivec3 cell) {
     uvec4 h = uint(cell.x) + uint(cell.y) * 131u + uint(cell.z) * 1733u + uvec4(0, 1, 131, 132);
@@ -44,6 +42,7 @@ vec3 cloudSky(vec3 sky, vec3 ray, vec3 sunDir, float warmth, float style) {
 
 // 阴云罩层对天空和湖面使用相同的球面坐标，低频形成云底，细节只调制中高空。
 vec3 applyCloudCover(vec3 clear, vec3 ray) {
+    float outdoorOvercast = engineViewEnvironment.y;
     if (outdoorOvercast <= 0.0) return clear;
     vec3 p = ray * vec3(5.4, 8.6, 5.4);
     float height = smoothstep(0.0, .42, ray.y);

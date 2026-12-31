@@ -208,12 +208,6 @@ struct Lighting {
 #include "lighting/pbr.glsl"
 
 #ifdef ENGINE_FORWARD
-#if defined(MATERIAL_LAKE) || defined(MATERIAL_OUTDOOR_SKY)
-#include "outdoor/sky.glsl"
-#include "outdoor/water.glsl"
-#endif
-#include "lighting/transmission.glsl"
-
 vec2 directionalReceiverDepthGradient(mat4 clipFromWorld) {
     vec3 x = vec3(clipFromWorld[0].x, clipFromWorld[1].x, clipFromWorld[2].x);
     vec3 y = vec3(clipFromWorld[0].y, clipFromWorld[1].y, clipFromWorld[2].y);
@@ -416,6 +410,8 @@ Lighting indirectLighting(Surface surface, LightFootprint footprint) {
     if (hasEngineScreenSpaceAo) indirect.diffuse *= texelFetch(engineScreenSpaceInput, ivec2(gl_FragCoord.xy), 0).r;
     return indirect;
 }
+
+#include "lighting/forward_surface.glsl"
 #endif
 
 #ifdef ENGINE_NORMAL_ROUGHNESS
@@ -500,40 +496,14 @@ void main() {
         BloomColor = vec4(0.0, 0.0, 0.0, transparentCoverage);
         return;
     }
-    vec3 albedo = base.rgb;
-    vec3 V = normalize(viewPos - fs_in.FragPos);
-#ifdef MATERIAL_OUTDOOR_SKY
-    SceneColor = vec4(outdoorSky(-V), 1.0);
-    BloomColor = vec4(0.0);
-    return;
-#endif
-#ifdef MATERIAL_LAKE
-    N = lakeNormal(fs_in.FragPos);
-#endif
-    // 材质在整次着色期间不变，F0 与贴图采样不随灯数重复。
-    Surface surface = Surface(albedo, N, V, mr.x, mr.y, getF0(albedo, mr.x));
-    Lighting direct = directLighting(surface, footprint);
-    Lighting indirect = indirectLighting(surface, footprint);
-    float indirectScale = getAmbientOcclusion() * (hasIBL ? iblIntensity : 1.0);
-    vec3 emissive = getEmissiveColor() * (1.0 - snowLayer);
-    vec3 diffuseLighting = direct.diffuse + indirect.diffuse * indirectScale;
-#ifdef MATERIAL_TERRAIN_DETAIL
-    // 只调制漫反射。镜面 F0 和反射替换阶段仍使用同一份原始底色。
-    if (engineSceneStyle.x > 0.0)
-        diffuseLighting *= mix(vec3(1.0), terrainTint(albedo, fs_in.FragPos, N, footprint.position), engineSceneStyle.x * (1.0 - snowLayer));
-#endif
-    vec3 specularLighting = direct.specular + indirect.specular * indirectScale;
-    if (hasEngineTransmissionInput && transmission > 0.0) diffuseLighting = applyTransmission(diffuseLighting, N, V, surface.metalness);
-#ifndef ENGINE_TOON_FORWARD
-    // 两层镜面已混合。漫反射、透射和自发光统一穿过一次清漆。
-    float baseWeight = 1.0 - coatWeight(V);
-    diffuseLighting *= baseWeight;
-    emissive *= baseWeight;
-#endif
-    vec3 rgb = diffuseLighting + specularLighting + emissive;
-#if defined(MATERIAL_LAKE) && !defined(MATERIAL_OUTDOOR_IBL)
-    rgb = lakeSurface(rgb, albedo, V, N);
-#endif
+    ForwardRadiance lit = shadeForwardSurface(base.rgb, N, mr, footprint);
+    if (lit.background) {
+        SceneColor = vec4(lit.color, 1.0);
+        BloomColor = vec4(0.0);
+        return;
+    }
+    vec3 rgb = lit.color;
+    vec3 emissive = lit.emissive;
 #if defined(ENGINE_TRANSPARENT_ANALYTIC_FOG) || defined(ENGINE_TRANSPARENT_FROXEL_FOG)
     // 透明表面的光沿自己的视线深度着雾，随后与已经着雾的目标按覆盖率混合。
     vec4 fragmentFog = fogAtTransparentFragment(ivec2(gl_FragCoord.xy), fs_in.FragPos);

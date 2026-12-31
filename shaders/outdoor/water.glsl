@@ -1,11 +1,11 @@
 #ifdef MATERIAL_LAKE
-uniform float lakeTime;
+
 
 #ifdef MATERIAL_OUTDOOR_IBL
 // 只叠加水面斜率，不移动顶点。波矢单位为弧度/米，深水重力波满足 ω² = g|k|。
 vec2 waveSlope(vec2 p, float footprint, vec2 k, float steepness) {
     float frequency = length(k);
-    float phase = dot(k, p) - sqrt(9.81 * frequency) * lakeTime;
+    float phase = dot(k, p) - sqrt(9.81 * frequency) * engineViewEnvironment.x;
     float weight = 1.0 - smoothstep(1.2, 3.14, frequency * footprint);
     return k * (steepness * weight * cos(phase) / frequency);
 }
@@ -13,6 +13,7 @@ vec2 waveSlope(vec2 p, float footprint, vec2 k, float steepness) {
 
 // 每个波分量独立按像素足迹衰减。
 vec3 lakeNormal(vec3 position) {
+    float lakeTime = engineViewEnvironment.x;
     vec2 p = position.xz;
     float footprint = max(length(dFdx(p)), length(dFdy(p)));
 #ifdef MATERIAL_OUTDOOR_IBL
@@ -62,6 +63,7 @@ float lakeDepth(float fallback) {
 
 #ifndef MATERIAL_OUTDOOR_IBL
 vec3 lakeSurface(vec3 lit, vec3 base, vec3 V, vec3 N) {
+    float lakeTime = engineViewEnvironment.x;
     float depth = lakeDepth(8.0);
     float shallow = exp(-.58 * depth);
     float fresnel = .02 + .98 * pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 5.0);
