@@ -127,6 +127,18 @@ vec3 lakeNormal(vec3 position) {
     return normalize(vec3(-slope.x, 1.0, -slope.y));
 }
 
+// 屏幕空间拿不到画面外的湖床。偏移超过到边界距离的一半后连续压缩，
+// 保持折射方向，采样点单调趋近边界，避免越界时突然跳回未折射的湖底。
+vec2 lakeRefractionUV(vec2 origin, vec2 projected) {
+    vec2 offset = projected - origin;
+    vec2 remaining = mix(origin, 1.0 - origin, greaterThan(offset, vec2(0.0)));
+    vec2 fraction = abs(offset) / remaining;
+    float ratio = max(fraction.x, fraction.y);
+    // 沿射线的相对距离 r 在前半程不变，后半程为 1 - 1/(4r)，交界处斜率也连续。
+    float t = .5 / max(.5, ratio);
+    return origin + offset * (t * (2.0 - t));
+}
+
 float lakeDepth(float fallback) {
     float depth = fallback;
     if (hasEngineTransmissionInput) {

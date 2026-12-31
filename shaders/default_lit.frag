@@ -235,7 +235,11 @@ vec3 transmissionRadiance(vec4 source, ivec2 pixel, float exitDepth) {
 vec3 sampleTransmissionBackground(vec4 exitClip, float exitDepth, float depthTolerance) {
     ivec2 extent = textureSize(engineScreenSpaceInput, 0);
     float cutoff = exitDepth - depthTolerance;
-    vec2 uv = exitClip.w > 0.0 && !isinf(exitClip.w) ? exitClip.xy / exitClip.w * .5 + .5 : vec2(-1.0);
+    bool projected = exitClip.w > 0.0 && !isinf(exitClip.w);
+    vec2 uv = projected ? exitClip.xy / exitClip.w * .5 + .5 : vec2(-1.0);
+#ifdef MATERIAL_LAKE
+    if (projected) uv = lakeRefractionUV(gl_FragCoord.xy / vec2(extent), uv);
+#endif
     if (all(greaterThanEqual(uv, vec2(0.0))) && all(lessThan(uv, vec2(1.0)))) {
         vec2 texel = uv * vec2(extent) - .5;
         ivec2 lower = ivec2(floor(texel));
