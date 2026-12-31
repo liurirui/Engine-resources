@@ -232,14 +232,9 @@ vec3 transmissionRadiance(vec4 source, ivec2 pixel, float exitDepth) {
 #endif
 }
 
-vec3 sampleTransmissionBackground(vec4 exitClip, float exitDepth, float depthTolerance) {
+vec3 sampleTransmissionBackground(vec2 uv, float exitDepth, float depthTolerance) {
     ivec2 extent = textureSize(engineScreenSpaceInput, 0);
     float cutoff = exitDepth - depthTolerance;
-    bool projected = exitClip.w > 0.0 && !isinf(exitClip.w);
-    vec2 uv = projected ? exitClip.xy / exitClip.w * .5 + .5 : vec2(-1.0);
-#ifdef MATERIAL_LAKE
-    if (projected) uv = lakeRefractionUV(gl_FragCoord.xy / vec2(extent), uv);
-#endif
     if (all(greaterThanEqual(uv, vec2(0.0))) && all(lessThan(uv, vec2(1.0)))) {
         vec2 texel = uv * vec2(extent) - .5;
         ivec2 lower = ivec2(floor(texel));
@@ -280,7 +275,19 @@ vec3 applyTransmission(vec3 diffuseLighting, vec3 N, vec3 V, float metalness) {
     vec4 exitView = surfaceView + view * vec4(inside * path, 0.0);
     float exitDepth = max(-surfaceView.z, -exitView.z);
     float depthTolerance = max(.002, exitDepth * .001);
-    vec3 background = sampleTransmissionBackground(projection * exitView, exitDepth, depthTolerance);
+    vec4 exitClip = projection * exitView;
+    bool projected = exitClip.w > 0.0 && !isinf(exitClip.w);
+    vec2 uv = projected ? exitClip.xy / exitClip.w * .5 + .5 : vec2(-1.0);
+    float backgroundWeight = 1.0;
+#ifdef MATERIAL_LAKE
+    // 屏外缺失的湖底用局部水色近似。保留吸收光程，不能直接切到未折射的岸线。
+    backgroundWeight = lakeRefractionWeight(uv, vec2(textureSize(engineScreenSpaceInput, 0)));
+#endif
+    vec3 background = diffuseLighting;
+    if (backgroundWeight > 0.0) {
+        vec3 sampleColor = sampleTransmissionBackground(uv, exitDepth, depthTolerance);
+        background = mix(diffuseLighting, sampleColor, backgroundWeight);
+    }
     vec3 transmitted = background * exp(-transmissionAbsorption * path);
     float iorRatio = (transmissionIor - 1.0) / (transmissionIor + 1.0);
     float fresnel = transmissionIor > 1.0 ? FresnelSchlick(max(dot(N, V), 0.0), vec3(iorRatio * iorRatio)).r : 0.0;

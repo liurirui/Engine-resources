@@ -127,16 +127,14 @@ vec3 lakeNormal(vec3 position) {
     return normalize(vec3(-slope.x, 1.0, -slope.y));
 }
 
-// 屏幕空间拿不到画面外的湖床。偏移超过到边界距离的一半后连续压缩，
-// 保持折射方向，采样点单调趋近边界，避免越界时突然跳回未折射的湖底。
-vec2 lakeRefractionUV(vec2 origin, vec2 projected) {
-    vec2 offset = projected - origin;
-    vec2 remaining = mix(origin, 1.0 - origin, greaterThan(offset, vec2(0.0)));
-    vec2 fraction = abs(offset) / remaining;
-    float ratio = max(fraction.x, fraction.y);
-    // 沿射线的相对距离 r 在前半程不变，后半程为 1 - 1/(4r)，交界处斜率也连续。
-    float t = .5 / max(.5, ratio);
-    return origin + offset * (t * (2.0 - t));
+// 保留真实折射坐标，只在采样点接近边界时淡出透射，避免拉长最后一排湖底纹素。
+float lakeRefractionWeight(vec2 uv, vec2 extent) {
+    vec2 margin = min(uv, 1.0 - uv) * extent;
+    vec2 offset = abs(uv * extent - gl_FragCoord.xy);
+    // 浅水的小偏移只需很窄的过渡区。大偏移按视口短边限宽，避免影响画面中央。
+    vec2 width = max(vec2(.5), min(offset, vec2(.08 * min(extent.x, extent.y))));
+    vec2 weight = smoothstep(vec2(0.0), width, margin);
+    return weight.x * weight.y;
 }
 
 float lakeDepth(float fallback) {
