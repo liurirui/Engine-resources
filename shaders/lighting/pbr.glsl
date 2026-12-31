@@ -64,7 +64,8 @@ Lighting evaluatePBRLight(Surface surface, vec3 L, vec3 radiance) {
     vec3 sumVL = V + L;
     if (dot(sumVL, sumVL) < 1e-12) return Lighting(vec3(0.0), vec3(0.0));
     vec3 H = normalize(sumVL);
-    float cosine = dot(N, V) > 0.0 ? max(dot(N, L), 0.0) : 0.0;
+    // 平滑或扰动后的法线可能背向视线。漫反射只看入射余弦，镜面项单独检查观察方向。
+    float cosine = max(dot(N, L), 0.0);
     vec3 F = FresnelSchlick(max(dot(H, V), 0.0), surface.f0);
     vec3 diffuse = (1.0 - F) * (1.0 - surface.metalness) * surface.albedo * (cosine / PI);
     vec3 specular = F * specularResponse(N, V, L, H, surface.roughness);
